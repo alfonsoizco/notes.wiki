@@ -281,3 +281,98 @@ Generar graficas a partir del fichero dump.
 
 [ https://fasterdata.es.net/performance-testing/network-troubleshooting-tools/tcpdump-tcptrace/]( https://fasterdata.es.net/performance-testing/network-troubleshooting-tools/tcpdump-tcptrace/)
 
+**Hacer rsync sobre ssh a traves de un puerto diferente a una maquina remota (mismo directorio de destino):**
+
+`rsync -avz -e 'ssh -p 23232' /var/www/magento/* 10.34.0.193:/var/www/magento/.`
+
+Para ficheros grandes usa la opcion: 
+
+`--partial`
+
+Si se corta en mitad de un fichero no lo borrara. Volvera a enviarlo donde se quedo.
+
+Cambiar permisos al sincronizar. Esta opcion no es compatible con -a o -p
+
+`rsync -r -og --chown=apache:apache --chmod=D755,F744 /source /dest`
+
+**Ver todo lo que llega al puerto 80.**
+
+`$ ngrep port 80`
+
+**NETCAT - NC**
+
+Netcat is a general toolbox for TCP and UDP connections. You can send data as well as listen to and serve up data with it. 
+This is a utility with tremendous potential, which we’ve yet to fully explore.
+
+Examples:
+
+HTTP request:
+
+`echo "GET /" | nc www.example.com 80`
+
+**Servir una pagina web en el puerto 8080:**
+
+`echo 'Hello, World!' | nc -l 8080`
+
+**Escanear puertos con netcat:**
+
+`nc -z 192.168.0.1 80-90`
+
+**Crear un servidor que escucha en el puerto 3333 y manda un fichero:**
+
+`cat backup.iso | nc -l 3333`
+
+**Recibir ese fichero en otra maquina de la red conectado al servidor:**
+
+`nc 192.168.0.1 3333 | pv -b > backup.iso`
+
+**Verificar que ssh en un servidor responde (timeout de 1 segundo):**
+
+nc -z -w 1s <servidor> 22
+
+Si tienes una version the netcat que no soporta -z puedes hacer:
+
+`nc -w 1s <servidor> 22 < /dev/null &>/dev/null`
+
+**Enviar un texto a un servidor puerto sobre TCP**
+```
+# echo "LBST" | nc hit-bool04.prodse.sth.basefarm.net 7008
+YESNcat: Connection reset by peer.
+```
+
+YES es la respuesta
+
+**CURL**
+
+**Peticion http mas simple**
+
+`curl http://127.0.0.1:5984/`
+
+**Peticion definiendo el metodo (GET|POST)**
+
+`curl -X PUT http://127.0.0.1:5984/baseball`
+
+**Para ver todo el dialogo http:**
+
+`curl -vX GET`
+
+**Ver solo las cabeceras:**
+
+`curl -I http://url`
+
+**Peticion ssl url**
+
+`Curl -k -I -h https://url`
+
+**TEST DHCP. Haces una solicitud de ip desde la mac 9C:8E:99:2B:89:1C al servidor dhcp: **
+
+`dhcping -h 9C:8E:99:2B:89:1C -s dhcp-server -v -V`
+
+**MTR: Diagnosticar la red desde una maquina. **
+
+`sudo mtr -P 80 -rw example.com`
+
+[https://www.linode.com/docs/networking/diagnostics/diagnosing-network-issues-with-mtr](https://www.linode.com/docs/networking/diagnostics/diagnosing-network-issues-with-mtr)
+
+
+
