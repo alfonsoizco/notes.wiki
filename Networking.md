@@ -45,6 +45,13 @@ Para sacar todas las ips de conexion hacia tu servicio apache y contar el numero
 % route
 % netstat -rn
 ```
+**Sobre rutas**
+
+Un servidor solo puede tener un único gateway (default gateway). Cuando defines gateway en un interfaz en /etc/network/interfaces éste será la ruta por defecto para todas las interfaces. El resto de interfaces no pueden tener un gateway. 
+
+Una máquina llega a cualquier ip que este en la red donde tiene un interfaz configurada... luego no necesita un gateway para llegar a máquinas de esa red. La ruta por defecto es por donde sacará todo el trafico a ips que no están en sus interfaces. Cuando intentes llegar a una ip que pertenece a una red donde tiene un interfaz automáticamente mandará la petición por esa interfaz.
+
+Si quieres que para una ip o rango concreto valla por una interfaz diferente o que no use la ruta por defecto usas las rutas.
 
 **Testear por telnet la web:**
 
@@ -135,7 +142,7 @@ Para ver mas información sobre en que procesos se ejecuta esa conexión:
 
 Sacar todas las conexiones al puerto 25 de la maquina y contar el numero de conexiones por ip de origen y ordenar la lista por numero de conexiones (de mas a menos)
  
-`netstat -n | grep 213.139.0.71:25 | awk '{ print  }' | sed 's/....$//' | sort | uniq -c | sort -k 1 | less`
+`netstat -puntal | grep 213.139.0.71:25 | awk '{ print $5 }' | cut -d":" -f1 | sort | uniq -c | sort -n -k 1`
 
 **LIMPIAR TABLA ARP**
 
@@ -144,3 +151,133 @@ Gestionar la tabla de rutas del servidor arp:
 arp -a -> ver las rutas cacheadas
 arp -d -> eliminar las rutas cacheadas
 ```
+
+Ver que ips de un rango responde a ping (están vivos)
+
+`nmap -sP 80.20.0.0/24`
+
+Listar puertos TCP/UDP abiertos:
+
+`$ lsof -i tcp -i udp`
+
+**HACER CONEXION HTTP VIA TELNET CON AUTENTIFICACION HTTP**
+
+Haces un telnet contra el puerto 80 de la web:
+`telnet localhost 8080`
+
+Después pides la url que quieres ver pero pasas los parámetros de autentificación:
+```
+GET /MyApp/myservice HTTP/1.0
+Authorization: BASIC Zm9vOmJhcg==
+```
+Dale a enter 2 veces!
+
+Zm9vOmJhcg== es el usuario y contraseña en base 64
+username:password
+
+For example:
+foo:bar
+
+Puedes codificar cualquier texto a base64 y viceversa en esta url:
+[http://www.motobit.com/util/base64-decoder-encoder.asp](http://www.motobit.com/util/base64-decoder-encoder.asp)
+
+Mas info en:
+[http://pragmaticintegration.blogspot.com/2009/09/sending-http-authentication-headers.html](http://pragmaticintegration.blogspot.com/2009/09/sending-http-authentication-headers.html)
+
+**WGET**
+
+Se usa para bajar documentos via HTTP. 
+
+`wget -e robots=off -E -H -k -K -p http://<page>`
+
+Testear una web esta arriba cada 10 segundos:
+/usr/bin/wget -t 10 -w 3 -S -O -T 15 - http://url/ &>/dev/null
+
+Bajar recursivamente todo el contenido de un sitio web:
+wget -r -H -l1 -np http://url/
+
+**Obtener el tamago de una pagina comprimida:**
+
+`curl www.something.it -L -w '%{size_download}' --compressed`
+
+**Ver conexiones en tiempo real:**
+
+`watch netstat -A inet`
+
+**Contar los ficheros abiertos por el usuario mysql**
+
+`lsof -u mysql | wc -l`
+
+`List all opened internet sockets and sockets related to port 80:`
+
+`lsof -i :80` 
+
+**FICHEROS Y SOCKETS ABIERTOS POR UN PROCESO**
+
+`lsof -p <pid>`
+
+Ejemplo de un proceso apache conectando por tcp a un sitio web ajeno:
+
+`apache2 10125 www-data  425u  IPv4 98492377               TCP mercantis1.priv:36845->president.gov.ua:www (ESTABLISHED)`
+
+**TCPDUMP**
+
+Monitorizar todo el trafico entrante web contra el interfaz eth1 en una expecifica ip:
+
+`tcpdump -v -i eth1 dst host 192.168.212.11 and dst port 80`
+
+Para volvar toda la informacion posible del trafico que viene a una expecifica ip:
+
+`tcpdump -vv -i eth1 dst host 192.168.212.11 and dst port 80`
+
+Para monitorizar todo el trafico que va a memcached y salcarlo a un fichero:
+
+`tcpdump -s 2048 -A -w /tmp/tcpdump_memcache port 11211`
+
+Despues less el contenido del fichero asi:
+
+`tcpdump -s 2048 -A -r /tmp/tcpdump_memcache | less`
+
+Tambien puedes leer la salida con:
+
+`tcpick -C -yP -r tcp_dump.pcap`
+
+Para leer la salida de un Wireshark:
+
+`tcpdump -qns 0 -X -r serverfault_request.pcap`
+
+Ver todo el trafico HTTP al puerto 80:
+
+`tcpdump 'tcp port 80 and (((ip[2:2] - ((ip[0]&0xf)<<2)) - ((tcp[12]&0xf0)>>2)) != 0)'`
+
+`tcpdump -n -S -s 0 -A 'tcp dst port 8080' | grep -B3 -A10 "GET /"`
+
+La mejor manera de depurar un servicio es hacer un dump de todo el trafico a un fichero y abrir el dump en wireshark y filtrar por el tipo de paquete y servicio que quieras:
+
+Volcar todo el trafico a un puerto a un fichero:
+
+`tcpdump -i <interface> -s 65535 -w <file>`
+
+[http://www.enrise.com/2012/12/debugging-your-webapplication-with-tcpdump-and-wireshark/](http://www.enrise.com/2012/12/debugging-your-webapplication-with-tcpdump-and-wireshark/)
+
+
+**TCPTRACE**
+
+```
+tcpdump -i ethN -s 100 -w /tmp/tcpdump.out host hostname
+tcptrace -Sl /tmp/tcpdump.out
+xplot /tmp/a2b_tsg.xpl
+```
+
+Tcptrace analizará la salida total del fichero (e.g. saca el contenido del tcpdump a un fichero con la opcion '-F'), y agrupara la salida  y agrupara la salida en diferentes grupos en el caso de que haya multiples intercambios. 
+
+Salida de analisis mas largo con informacion de periodos de congestion a partir del fichero dump.
+
+`tcptrace –lW ~/dump.dmp`
+
+Generar graficas a partir del fichero dump.
+
+`tcptrace –G ~/dump.dmp`
+
+[ https://fasterdata.es.net/performance-testing/network-troubleshooting-tools/tcpdump-tcptrace/]( https://fasterdata.es.net/performance-testing/network-troubleshooting-tools/tcpdump-tcptrace/)
+
