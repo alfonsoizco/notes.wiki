@@ -11,6 +11,7 @@
 `$ netstat -an | grep 22`
 
 `tcp        0      0 213.139.5.245:22        0.0.0.0:*               LISTEN     `
+
 `tcp        0     48 213.139.5.245:22        62.93.189.43:3161       ESTABLISHED`
 
 **Para sacar estadísticas de conexión:**
@@ -46,11 +47,17 @@ Para sacar todas las ips de conexion hacia tu servicio apache y contar el numero
 **Testear por telnet la web:**
 
 `telnet www.dominio.es 80`
+
 `>Trying...`
+
 `>Connected to www.dominio.es.`
+
 `>Escape character is '^]'.`
+
 `GET /pagina.html`
+
 `>HTTP/1.0 200 OKfile`
+
 `>Connection closed by foreign host.`
 
 **Crear un tunel SSH para salir a internet por un servidor remoto:**
@@ -76,11 +83,17 @@ Creas un fichero de configuracion (/etc/vpnc/nsa.conf).
 `sudo cat /etc/vpnc/nsa.conf`
 
 `IPSec gateway ipsec.hostname`
+
 `IPSec ID grupo-nsa`
+
 `IPSec secret ****** (Contraseña IPSEC, diferente te la contraseña de usuario)`
+
 `Xauth username <username>@<domain>`
+
 `Xauth password *********`
+
 `Target networks 192.168.0.0/16`
+
 
 Necesitas que en la cuenta <username>@<domain> tenga el atributo en LDAP:
 services: ipsec
