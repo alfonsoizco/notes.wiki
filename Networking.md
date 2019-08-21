@@ -328,7 +328,7 @@ HTTP request:
 
 **Verificar que ssh en un servidor responde (timeout de 1 segundo):**
 
-nc -z -w 1s <servidor> 22
+`nc -z -w 1s <servidor> 22`
 
 Si tienes una version the netcat que no soporta -z puedes hacer:
 
@@ -364,15 +364,130 @@ YES es la respuesta
 
 `Curl -k -I -h https://url`
 
-**TEST DHCP. Haces una solicitud de ip desde la mac 9C:8E:99:2B:89:1C al servidor dhcp: **
+** TEST DHCP. Haces una solicitud de ip desde la mac 9C:8E:99:2B:89:1C al servidor dhcp: **
 
 `dhcping -h 9C:8E:99:2B:89:1C -s dhcp-server -v -V`
 
-**MTR: Diagnosticar la red desde una maquina. **
+## Diagnostigar /(troubleshooting) problemas de red
+
+**MTR: Diagnosticar la red desde una maquina.**
 
 `sudo mtr -P 80 -rw example.com`
 
 [https://www.linode.com/docs/networking/diagnostics/diagnosing-network-issues-with-mtr](https://www.linode.com/docs/networking/diagnostics/diagnosing-network-issues-with-mtr)
 
+
+**TCP identificar perdida de paquetes y problemas de latencia**
+
+Ejecuta estos tests bidirecionalmente entre las IPs de las maquinas que envian el trafico y las IPs de las maquinas que reciben el trafico. 
+
+1. Usa MTR para identificar pedida de paquetes TCP y problemas de latencia.
+	Run the command 'mtr -n -T -c 200  --report'
+Este comando correra un trace con protocolo TCP en vez de ICMP porque la mayoria de los dispositvos de red de internet decrementan el trafico ICMP. 
+
+2. Hping3 to determine end-to-end TCP packet loss and latency problems. 
+	run 'hping3 -S -c 50 -V  -p '
+Hping3 is a command-line oriented TCP/IP packet assembler and analyzer that measures end-to-end packet loss and latency over a TCP connection.
+
+3. Tcpdump to analyze packet capture samples. (tcpdump -nnvvXSr > tcpdump.txt)
+
+## Conceptos de Red útiles
+
+**MTU - Maximun Transmition Unit**
+
+Es el tamaño del paquete se transmite por la red en bytes. Opera a nivel 2 de red y lo negocian los
+extremos. Cuanto mayor tamaño tenga mas bytes se trasnmiten en cada señal por lo que tiene un impacto
+importante en aplicaciones que envian mucha info. Es importante para bbdd o sistemas de ficheros que
+funcionan en red (iSCSI / NFS)
+
+Hay que configurarlo en el switch y en el servidor. A nivel vmware se puede puede configurar el parametro
+en vswitch
+
+**Anycast o ruta estática**
+
+Hay tres tipos de rutas establecidas en un router.
+B - BGP (Protocolo)
+S - Statica
+C - Connected  -> conectado fisicamente o con vlan a una red (rango de ips).
+
+Una ruta estatica o anycast es que una ip de una red (213.139.0.50) este 
+redireccionada a otra ip de otra red (62.93.189.50)
+
+La red 213.139.0.0/24 no esta disponible en ningun switch de la red como tal. 
+Simplemente es anunciada como que el switch principal la gestiona y luego hay
+un switch que es el que hace la ruta estatica.
+
+Como ver una ruta estatica: (**Switch CISCO**)
+`%show run | inc 213.139.0.50 `
+
+`inc es el grep de cisco`
+
+Para ver una descripcion completa de una ruta o rutas:
+`show running-config | inc 213.139.0`
+
+Como Quitar una ruta estatica:
+```
+%config t
+%no ip route 213.139.0.50 255.255.255.255 62.93.189.50
+```
+Como añadir una ruta estatica:
+`%ip route 213.139.0.50 255.255.255.255 62.93.189.50 `
+
+```
+%exit
+%wr
+```
+
+**IPV4**
+
+#                  +----------------------------------------------+
+#                  |addrs   bits   pref   class   mask            |
+#                  +----------------------------------------------+
+#                  |    1      0    /32           255.255.255.255 |
+#                  |    2      1    /31           255.255.255.254 |
+#                  |    4      2    /30           255.255.255.252 |
+#                  |    8      3    /29           255.255.255.248 |
+#                  |   16      4    /28           255.255.255.240 |
+#                  |   32      5    /27           255.255.255.224 |
+#                  |   64      6    /26           255.255.255.192 |
+#                  |  128      7    /25           255.255.255.128 |
+#                  |  256      8    /24      1C   255.255.255     |
+#                  |  512      9    /23      2C   255.255.254     |
+#                  |   1K     10    /22      4C   255.255.252     |
+#                  |   2K     11    /21      8C   255.255.248     |
+#                  |   4K     12    /20     16C   255.255.240     |
+#                  |   8K     13    /19     32C   255.255.224     |
+#                  |  16K     14    /18     64C   255.255.192     |
+#                  |  32K     15    /17    128C   255.255.128     |
+#                  |  64K     16    /16      1B   255.255         |
+#                  | 128K     17    /15      2B   255.254         |
+#                  | 256K     18    /14      4B   255.252         |
+#                  | 512K     19    /13      8B   255.248         |
+#                  |   1M     20    /12     16B   255.240         |
+#                  |   2M     21    /11     32B   255.224         |
+#                  |   4M     22    /10     64B   255.192         |
+#                  |   8M     23     /9    128B   255.128         |
+#                  |  16M     24     /8      1A   255             |
+#                  |  32M     25     /7      2A   254             |
+#                  |  64M     26     /6      4A   252             |
+#                  | 128M     27     /5      8A   248             |
+#                  | 256M     28     /4     16A   240             |
+#                  | 512M     29     /3     32A   224             |
+#                  |1024M     30     /2     64A   192             |
+#                  +----------------------------------------------+
+
+192.168.*.* siempre es privada... RFC1918
+
+hay tres prefijos que no se enrutan públicamente en IPv4:
+* 192.168.*.*
+* 172.16.0.0/16
+* 10.0.0.0/8
+
+```
+#show ip route 192.168.0.0
+% Network not in table
+```
+
+Esos rangos están reservados para redes privadas
 
 
