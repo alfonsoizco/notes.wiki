@@ -319,7 +319,7 @@ Si tienes una version the netcat que no soporta -z puedes hacer:
 
 **Enviar un texto a un servidor puerto sobre TCP**
 ```
-# echo "LBST" | nc hit-bool04.prodse.sth.basefarm.net 7008
+# echo "LBST" | nc h-bool04.prodse.fasefarm.net 7008
 YESNcat: Connection reset by peer.
 ```
 
