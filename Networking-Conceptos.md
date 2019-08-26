@@ -4,23 +4,23 @@
 |---    |---   |---   |---    |---   |
 | 1     | 0    | /32  |       | 255.255.255.255 |
 | 2     | 1    | /31  |       | 255.255.255.254 |
-| 4 | 2 | /30           255.255.255.252 |
-| 8 | 3 | /29           255.255.255.248 |
-| 16 | 4 | /28           255.255.255.240 |
-| 32 | 5 | /27           255.255.255.224 |
-| 64 | 6 | /26           255.255.255.192 |
-| 128 | 7 | /25           255.255.255.128 |
-| 256 | 8 | /24      1C   255.255.255     |
-| 512 | 9 | /23      2C   255.255.254     |
-| 1K | 10 | /22      4C   255.255.252     |
-| 2K | 11 | /21      8C   255.255.248     |
-| 4K | 12 | /20     16C   255.255.240     |
-| 8K | 13 | /19     32C   255.255.224     |
-| 16K | 14 | /18     64C   255.255.192     |
-| 32K | 15 | /17    128C   255.255.128     |
-| 64K | 16 | /16      1B   255.255         |
-| 128K | 17 | /15      2B   255.254         |
-| 256K | 18 | /14      4B   255.252         |
+| 4 | 2 | /30  | | 255.255.255.252 |
+| 8 | 3 | /29  | | 255.255.255.248 |
+| 16 | 4 | /28  | | 255.255.255.240 |
+| 32 | 5 | /27  | | 255.255.255.224 |
+| 64 | 6 | /26  | | 255.255.255.192 |
+| 128 | 7 | /25  | | 255.255.255.128 |
+| 256 | 8 | /24 |  1C | 255.255.255     |
+| 512 | 9 | /23 |  2C | 255.255.254     |
+| 1K | 10 | /22 |  4C | 255.255.252     |
+| 2K | 11 | /21 |  8C | 255.255.248     |
+| 4K | 12 | /20 | 16C | 255.255.240     |
+| 8K | 13 | /19 | 32C | 255.255.224     |
+| 16K | 14 | /18 | 64C | 255.255.192     |
+| 32K | 15 | /17  | 128C | 255.255.128 |
+| 64K | 16 | /16 |  1B | 255.255         |
+| 128K | 17 | /15 |  2B | 255.254         |
+| 256K | 18 | /14 |  4B | 255.252         |
 | 512K | 19 | /13 |  8B | 255.248         |
 | 1M | 20 | /12 | 16B | 255.240         |
 | 2M | 21 | /11 | 32B  255.224         |
@@ -83,4 +83,48 @@ Una máquina llega a cualquier ip que este en la red donde tiene un interfaz con
 
 Si quieres que para una ip o rango concreto valla por una interfaz diferente o que no use la ruta por defecto usas las rutas.
 
+**MTU - Maximun Transmition Unit**
+
+Es el tamaño del paquete se transmite por la red en bytes. Opera a nivel 2 de red y lo negocian los
+extremos. Cuanto mayor tamaño tenga mas bytes se trasnmiten en cada señal por lo que tiene un impacto
+importante en aplicaciones que envian mucha info. Es importante para bbdd o sistemas de ficheros que
+funcionan en red (iSCSI / NFS)
+
+Hay que configurarlo en el switch y en el servidor. A nivel vmware se puede puede configurar el parametro
+en vswitch
+
+**Anycast o ruta estática**
+
+Hay tres tipos de rutas establecidas en un router.
+B - BGP (Protocolo)
+S - Statica
+C - Connected  -> conectado fisicamente o con vlan a una red (rango de ips).
+
+Una ruta estatica o anycast es que una ip de una red (213.139.0.50) este 
+redireccionada a otra ip de otra red (62.93.189.50)
+
+La red 213.139.0.0/24 no esta disponible en ningun switch de la red como tal. 
+Simplemente es anunciada como que el switch principal la gestiona y luego hay
+un switch que es el que hace la ruta estatica.
+
+Como ver una ruta estatica: (**Switch CISCO**)
+`%show run | inc 213.139.0.50 `
+
+`inc es el grep de cisco`
+
+Para ver una descripcion completa de una ruta o rutas:
+`show running-config | inc 213.139.0`
+
+Como Quitar una ruta estatica:
+```
+%config t
+%no ip route 213.139.0.50 255.255.255.255 62.93.189.50
+```
+Como añadir una ruta estatica:
+`%ip route 213.139.0.50 255.255.255.255 62.93.189.50 `
+
+```
+%exit
+%wr
+```
 
