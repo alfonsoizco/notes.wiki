@@ -45,13 +45,6 @@ Para sacar todas las ips de conexion hacia tu servicio apache y contar el numero
 % route
 % netstat -rn
 ```
-**Sobre rutas**
-
-Un servidor solo puede tener un único gateway (default gateway). Cuando defines gateway en un interfaz en /etc/network/interfaces éste será la ruta por defecto para todas las interfaces. El resto de interfaces no pueden tener un gateway. 
-
-Una máquina llega a cualquier ip que este en la red donde tiene un interfaz configurada... luego no necesita un gateway para llegar a máquinas de esa red. La ruta por defecto es por donde sacará todo el trafico a ips que no están en sus interfaces. Cuando intentes llegar a una ip que pertenece a una red donde tiene un interfaz automáticamente mandará la petición por esa interfaz.
-
-Si quieres que para una ip o rango concreto valla por una interfaz diferente o que no use la ruta por defecto usas las rutas.
 
 **Testear por telnet la web:**
 
