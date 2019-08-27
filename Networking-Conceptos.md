@@ -128,3 +128,23 @@ Como añadir una ruta estatica:
 %wr
 ```
 
+**BGP y OSPF**
+
+**BGP** -> es el protocolo que hablan los routers en internet. Existe eBGP para internet e iBGP para dentro de la organización.
+**OSPF** -> es otro protocolo de comunicación entre routers que se suele usar dentro de las organizaciones.
+
+Los routers principales  de cada organización anuncian a todos los demás (internet) las rutas de que son responsables. (company 213.139.0.0/16)
+
+En el momento que un switch tiene configurado en un puerto la ip de un rango automáticamente esta a cargo de ese rango:
+
+```
+#sh run int fa1/0/41
+Building configuration...
+
+Current configuration : 401 bytes
+!
+interface FastEthernet1/0/41
+ description COMPANY CORE IP Publica
+ no switchport
+ ip address 213.139.0.57 255.255.255.248
+```
