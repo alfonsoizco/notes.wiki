@@ -210,3 +210,131 @@ end
 
 `sh ip route 62.93.176.10`
 
+**Crear rutas para pasar un rango o una ip a otro switch:**
+
+```
+ip route 213.139.0.201 255.255.255.255 Vlan990 62.93.189.51
+ip route 213.139.6.0 255.255.255.192 Vlan994 213.139.5.244
+ip route 213.139.6.96 255.255.255.240 Vlan994 213.139.5.244
+```
+
+puedes pasar vlans entre los trunks entre los switches (defines un puerto como trunk al otro switch).
+switchport trunk allowed vlan 902,907,910,990-994
+
+Las VPNs se pasan a nivel de switch. Se hace por VRF(mpls)
+
+```
+ar11.ixmad#sh ip vrf mgmt
+  Name                             Default RD          Interfaces
+  mgmt                             4589:34000001       Vl69 
+```
+
+**Crear una VLAN:**
+
+Logas en el router:
+
+`telnet routername (una contraseña)`
+
+Dentro te haces root
+
+`enable (contraseña de root)`
+
+Crear la vlan: 
+Chequeas las vlans que hay creadas:
+
+```
+routername#show vlan brief  
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    Gi0/7, Gi0/13, Gi0/17, Gi0/19, Gi0/24
+2    Backup                           active    Gi0/1, Gi0/2, Gi0/3, Gi0/4, Gi0/5, Gi0/6, Gi0/8, Gi0/9, Gi0/10, Gi0/18
+3    Management                       active    Gi0/11, Gi0/15
+4    Public                           active    Gi0/12, Gi0/14
+69   netmng                           active    
+100  NAS-INTERNAL                     active    
+999  NATIVE-VLAN                      act/lshut 
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 
+```
+
+Eliges un numero que este libre y creas la vlan con ese numero:
+```
+config t
+vlan 69
+```
+
+Le pones una descripción:
+```
+name <nombrevlan>
+exit
+```
+
+Después tienes que pasarla por los trunks a otros switches (donde creas la misma vlan con el mismo numero)
+Para eso tienes que ver que puertos son trunks:
+
+```
+routername#sh int status
+
+Port      Name               Status       Vlan       Duplex  Speed Type
+Gi0/1     NAS_spare.3 BKP    connected    2          a-full a-1000 10/100/1000BaseTX
+Gi0/2     Backup             connected    2            full a-1000 10/100/1000BaseTX
+Gi0/3     BLA_BKP_SW         connected    2          a-full a-1000 10/100/1000BaseTX
+Gi0/4     BLA2_BKP_SW     connected    2            full    100 10/100/1000BaseTX
+Gi0/5     SIM.2 BKP net      connected    2          a-full a-1000 10/100/1000BaseTX
+Gi0/6     MON.2 BKP net   connected    2          a-full a-1000 10/100/1000BaseTX
+Gi0/7     WSH_BKP            notconnect   1            auto   auto 10/100/1000BaseTX
+Gi0/8     USH_BKP            connected    2          a-full a-1000 10/100/1000BaseTX
+Gi0/9     NAS.3 BKP          connected    2          a-full a-1000 10/100/1000BaseTX
+Gi0/10    NAS.4 BKP          connected    2          a-full a-1000 10/100/1000BaseTX
+Gi0/11    HFW0.1 MGMT        connected    3          a-full  a-100 10/100/1000BaseTX
+Gi0/12    HFW Public to cr11 connected    4          a-full  a-100 10/100/1000BaseTX
+Gi0/13    NAS.1              connected    1          a-full a-1000 10/100/1000BaseTX
+Gi0/14    HFW0.0 Pub         connected    4          a-full  a-100 10/100/1000BaseTX
+Gi0/15    MGMT backup1.3     connected    3          a-full a-1000 10/100/1000BaseTX
+Gi0/16    trunk Esvirtual2   connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi0/17    HV0.8 SRV          connected    1          a-full  a-100 10/100/1000BaseTX
+Gi0/18    core BKP Net       connected    2          a-full  a-100 10/100/1000BaseTX
+Gi0/19    HFW0.2 SRV NET     connected    1          a-full  a-100 10/100/1000BaseTX
+Gi0/20    trunk Esvirtual3   connected    trunk      a-full a-1000 10/100/1000BaseTX
+Gi0/21    Trunk to hm4.ixmad connected    trunk      a-full a-1000 1000BaseSX SFP
+Gi0/22    Trunk to hm3.ixmad connected    trunk      a-full a-1000 1000BaseSX SFP
+```
+
+Los tipo Vlan trunk son trunks a otros switches.
+
+Añades la nueva vlan a los trunk:
+
+```
+hm0.ixmad#sh run int Gi0/21
+Building configuration...
+
+Current configuration : 214 bytes
+!
+interface GigabitEthernet0/21
+ description Trunk to hm4.ixmad
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 1-4,69,100
+ switchport mode trunk
+ switchport nonegotiate
+ switchport protected
+end
+```
+
+```
+config t
+switchport trunk allowed vlan 1-4,69,100,<numvlan>
+exit
+exit
+```
+
+O puedes añadir la nueva con esta sentencia:
+
+```
+routername#config t                          
+Enter configuration commands, one per line.  End with CNTL/Z.
+routername(config)#int Gi2/0/4
+routername(config-if)#switchport trunk allowed vlan add 990,991
+```
