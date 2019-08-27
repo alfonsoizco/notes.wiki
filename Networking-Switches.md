@@ -385,3 +385,36 @@ end
 config t
 no vlan 1099
 ```
+
+**Configurar una ACL en el router con access-list**
+
+```
+no ip access-list extended acl-system-public-services
+ip access-list extended acl-system-public-services
+ permit icmp any any echo
+ permit icmp any any traceroute
+ permit tcp any any established
+ permit tcp host 213.139.0.60 host 62.93.189.25 eq 23232  -> del host 0.60 al host .25 en el puerto 23232
+ deny   ip any host 62.93.189.25
+ deny   ip any host 62.93.189.26
+ deny   ip host 195.55.28.17 any
+ permit ip any any
+```
+
+**Ver resumen interfaces de un switch**
+
+`show interfaces description`
+
+**Poner un puerto en modo trunk para pasar varias VLANS por ese puerto**
+
+```
+switchport trunk encapsulation dot1q
+switchport mode trunk               
+
+defines las vlans que quieres que pase ese trunk
+switchport trunk allowed vlan 993,990
+```
+
+**Ver los errores de perdida de paquetes en los puertos de un switch**
+
+`show interfaces | inc CRC `
