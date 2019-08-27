@@ -37,9 +37,10 @@ La disposición de los switches es la siguiente:
 Por lo tanto el nombre de los puertos es:
 GigabitEthernet1/0/1 : GigabitEthernet stack 1 / switch (todos) 0 / puerto en el stack 1 
 
-**ACCEDER Y OPERAR EN EL SWITCH**
+### ACCEDER Y OPERAR EN EL SWITCH
 
 **Entro en el switch desde jumphost:**
+
 ```
 %telnet is1.mad.es
 username: (el de radius si procede)
@@ -47,12 +48,15 @@ passwd:
 ```
 
 **Ver todos los interfaces y que tienen configurado:**
+
 `%show ip int brief`
 
 **Ver las descripciones de los interfaces:**
+
 `%sh int desc`
 
-Pata ver las VLANs configuradas y a que puertos están asignadas:
+**Para ver las VLANs configuradas y a que puertos están asignadas:**
+
 `#show vlan`
 
 ```
@@ -106,27 +110,103 @@ Primary Secondary Type              Ports
 ```
 
 **Para entrar en modo configuración:**
+
 `%config t`
 
 **Eliges el interfaz que quieres configurar:**
+
 `%int Fa2/0/25`
 
 **Para ponerlo en up:**
+
 `%no shut`
 
 **Para añadirle una descripción:**
+
 `%descr loquesea`
 
 **Para salir del interfaz:**
+
 `%exit`
 
 **Para escribir los cambios en el sistema:**
+
 `wr`
 
 **Cambiar un puerto de VLAN:**
+
 ```
 is1.mad#config t
 Enter configuration commands, one per line.  End with CNTL/Z.
 is1.mad(config)#int FastEthernet2/0/45
 is1.mad(config-if)#switchport access vlan 701
 ```
+
+**Como ver una ruta estática:**
+
+`%show run | inc 213.139.0.50 `
+
+inc es el grep de cisco
+
+**Para ver una descripción completa de una ruta o rutas:**
+
+`show running-config | inc 213.139.0`
+
+**Como quitar una ruta estática:**
+
+```
+%config t
+%no ip route 213.139.0.50 255.255.255.255 62.93.189.50
+```
+
+**Como añadir una ruta estática:**
+
+```
+%ip route 213.139.0.50 255.255.255.255 62.93.189.50 
+%exit
+%wr
+```
+
+**Modificar un rango de interfaces a la vez**
+
+Entras en el switch como siempre.
+
+Entras en `config t` y se especifica el rango y el comando a ejecutar:
+
+`int range Fa2/0/25-47 no shut`
+
+**COMPROBAR RUTAS EN LA TABLA ARP**
+
+```
+ar11.ixmad#sh ip arp | inc 62.93.189.44
+Internet  62.93.189.44          122   0006.5bef.7396  ARPA   Vlan990
+ar11.ixmad#sh ip arp | inc 62.93.189.45
+Internet  62.93.189.45            4   0006.5bef.614a  ARPA   Vlan990
+ar11.ixmad#clear arp
+```
+
+**LIMPIAR LA TABLA ARP**
+
+> arp es una tabla donde se cache la relación entre MACs e IPs. Si quieres cambias una ip de tarjeta de red con frecuencia puede que
+> la tabla no se actualice correctamente y no se enrute correctamente. En ese caso limpias la tabla cacheada:
+
+`cs0.ixmad#clear arp-cache`
+
+**Ver la configuración de un interfaz:**
+
+```
+sh run int Gi3/0/9
+Building configuration...
+
+Current configuration : 93 bytes
+!
+interface GigabitEthernet3/0/9
+ description backup server
+ switchport access vlan 991
+end
+```
+
+**Mostrar la configuración a partir de la IP:**
+
+`sh ip route 62.93.176.10`
+
