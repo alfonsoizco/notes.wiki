@@ -42,7 +42,7 @@ GigabitEthernet1/0/1 : GigabitEthernet stack 1 / switch (todos) 0 / puerto en el
 **Entro en el switch desde jumphost:**
 
 ```
-%telnet is1.mad.es
+%telnet routername
 username: (el de radius si procede)
 passwd:
 ```
@@ -136,10 +136,10 @@ Primary Secondary Type              Ports
 **Cambiar un puerto de VLAN:**
 
 ```
-is1.mad#config t
+routername#config t
 Enter configuration commands, one per line.  End with CNTL/Z.
-is1.mad(config)#int FastEthernet2/0/45
-is1.mad(config-if)#switchport access vlan 701
+routername(config)#int FastEthernet2/0/45
+routername(config-if)#switchport access vlan 701
 ```
 
 **Como ver una ruta estática:**
@@ -178,11 +178,11 @@ Entras en `config t` y se especifica el rango y el comando a ejecutar:
 **COMPROBAR RUTAS EN LA TABLA ARP**
 
 ```
-ar11.ixmad#sh ip arp | inc 62.93.189.44
+routername#sh ip arp | inc 62.93.189.44
 Internet  62.93.189.44          122   0006.5bef.7396  ARPA   Vlan990
-ar11.ixmad#sh ip arp | inc 62.93.189.45
+routername#sh ip arp | inc 62.93.189.45
 Internet  62.93.189.45            4   0006.5bef.614a  ARPA   Vlan990
-ar11.ixmad#clear arp
+routername#clear arp
 ```
 
 **LIMPIAR LA TABLA ARP**
@@ -190,7 +190,7 @@ ar11.ixmad#clear arp
 > arp es una tabla donde se cache la relación entre MACs e IPs. Si quieres cambias una ip de tarjeta de red con frecuencia puede que
 > la tabla no se actualice correctamente y no se enrute correctamente. En ese caso limpias la tabla cacheada:
 
-`cs0.ixmad#clear arp-cache`
+`routername#clear arp-cache`
 
 **Ver la configuración de un interfaz:**
 
@@ -224,7 +224,7 @@ switchport trunk allowed vlan 902,907,910,990-994
 Las VPNs se pasan a nivel de switch. Se hace por VRF(mpls)
 
 ```
-ar11.ixmad#sh ip vrf mgmt
+routername#sh ip vrf mgmt
   Name                             Default RD          Interfaces
   mgmt                             4589:34000001       Vl69 
 ```
