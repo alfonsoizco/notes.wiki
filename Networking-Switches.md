@@ -338,3 +338,50 @@ Enter configuration commands, one per line.  End with CNTL/Z.
 routername(config)#int Gi2/0/4
 routername(config-if)#switchport trunk allowed vlan add 990,991
 ```
+
+**Configuracion de un puerto de red con ancho de banda limitado a 2MB de subida y bajada**
+
+```
+interface FastEthernet1/0/26
+description CUSTOMER-HOUSING
+no switchport
+ip address 213.139.1.201 255.255.255.252
+rate-limit output 2000000 375000 750000 conform-action transmit
+exceed-action drop
+speed 100
+duplex full
+storm-control broadcast level 5.00
+storm-control multicast level 5.00
+storm-control action shutdown
+no cdp enable
+spanning-tree portfast disable
+spanning-tree guard root
+service-policy input 2Mbps-in
+end
+```
+
+**Ver los logs del switch**
+
+`show log`
+
+**Ver el estado del stack**
+
+`show switch`
+
+
+**Ver y eliminar un vlan**
+
+```
+Gi3/0/22
+ is1.ixmad#sh run vlan 1099
+Building configuration...
+
+Current configuration:
+!
+vlan 1099
+ name NSA-SLB
+end
+
+config t
+no vlan 1099
+```
