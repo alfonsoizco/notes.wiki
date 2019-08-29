@@ -148,3 +148,14 @@ interface FastEthernet1/0/41
  no switchport
  ip address 213.139.0.57 255.255.255.248
 ```
+
+**Latencia**
+
+Es el tiempo que tarda un paquete para viajar entre dos puntos en la red. Depende de muchos factores físicos y lógicos pero normalmente como es enrutado es lo que mas afecta. Si la ruta esta bien configurada habra pocos hops o saltos (que son switches entre los dos puntos) asi que la ruta es lo mas "recta" posible.
+
+Puedes ver la latencia con PING. Ten en cuenta que algunos equipos de red como firewalls pueden penalizar los paquetes que viajan sobre protocolo ICMP (que usa ping) es bueno también usar MTR. 
+
+< 100 ms -> Bueno 
+> 100 ms -> Lento
+
+Estos valores dependen mucho de si eltrafico es en una LAN o en internet.
