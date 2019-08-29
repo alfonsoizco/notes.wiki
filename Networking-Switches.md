@@ -447,4 +447,70 @@ spanning-tree bpduguard enable
 
 Importante tener en cuenta que si el interfaz pertenece a un PortGroup hay que aplicar dichos cambios sobre ambos puertos.
 
+**PLANTILLAS PUERTOS CATALYST**
 
+```
+interface GigabitEthernet1/0/x
+ description Template for Trunking
+ switchport
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan <range>
+ switchport mode trunk
+ switchport nonegotiate
+!* No necesario pero mejor no en port-fast
+ no spanning-tree portfast
+ spanning-tree portfast disable
+ storm-control broadcast level 5.00
+ storm-control multicast level 5.00
+ no cdp enable
+ mls qos trust dscp
+ udld port
+ no shutdown
+```
+
+```
+interface GigabitEthernet1/0/x
+ description Template for Customer Switch
+ switchport
+ switchport access vlan 999
+ switchport mode access
+ switchport nonegotiate
+!* Proteguer root de bucles, cliente configurar a valor alto de stp
+ no spanning-tree portfast
+ spanning-tree portfast disable
+ spanning-tree guard root
+ storm-control broadcast level 5.00
+ storm-control multicast level 5.00
+ storm-control action shutdown
+ no cdp enable
+ no mls qos trust dscp
+ no shutdown
+```
+
+```
+interface GigabitEthernet1/0/x
+ description Template for Host/Server/Router
+ switchport
+ switchport access vlan 999
+ switchport mode access
+ switchport nonegotiate
+ switchport port-security maximum 5
+ switchport port-security violation restrict
+ switchport port-security aging time 2
+ switchport port-security aging type inactivity
+!*Transicion rapida
+ spanning-tree portfast
+!No necesario pero mejor
+ spanning-tree guard root
+!*Si recibe bpdu lo bloquea
+! spanning-tree bpduguard enable (global)
+!*No envia ni recibe bpdus
+! spanning-tree bpdufilter enable (global)
+ storm-control broadcast level 5.00
+ storm-control multicast level 5.00
+ storm-control action shutdown
+ no cdp enable
+ no mls qos trust dscp
+ no shutdown
+```
