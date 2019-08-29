@@ -574,5 +574,27 @@ policy-map multi-match <nombre-servicio>-internal
 
 ## Balanceador de carga F5
 
+**Activar bash en linea de comando:**
+
+```
+run /util bash
+```
+
+Logs:
+
+```
+/var/log/ltm
+```
+
+**PING simulando un origen distinto:**
+
+```
+# ping tcp 80.76.151.212 22 source 10.12.121.54 453
+Type escape sequence to abort.
+Sending 5 TCP SYN requests to 80.76.151.212 port 22
+from 10.12.121.54 starting port 453, timeout is 2 seconds:
+!!!!!
+```
+
 ### NOTES
 * Cuando hay algun valor entre simbolos '<>' significa que es un nombre aleatorio que deberias reemplazar con el que te venga mejor. 
