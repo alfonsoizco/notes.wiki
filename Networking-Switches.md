@@ -514,3 +514,44 @@ interface GigabitEthernet1/0/x
  no mls qos trust dscp
  no shutdown
 ```
+
+**Ver los detalles de una VLAN:**
+
+```
+#show vlan id 100
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+100  NAS-INTERNAL                     active    Gi0/1, Gi0/8, Gi0/15, Gi0/16, Gi0/23, Po1
+
+VLAN Type  SAID       MTU   Parent RingNo BridgeNo Stp  BrdgMode Trans1 Trans2
+---- ----- ---------- ----- ------ ------ -------- ---- -------- ------ ------
+100  enet  100100     1500  -      -      -        -    -        0      0   
+
+Remote SPAN VLAN
+----------------
+Disabled
+
+Primary Secondary Type              Ports
+------- --------- ----------------- ------------------------------------------
+```
+
+**GUARDAR LA CONFIGURACION DE UN SWITCH**
+
+Necesitas un servidor tftp al que subir la configuracion del switch.
+
+Una vez lo tengas te logas en el switch:
+1. haces una copia de la configuracion que esta en memoria al  al disco de switch: 
+
+`copy running-config startup-config`
+
+2. descargas el fichero que has generado al servidor tftp.
+
+
+LB-CISCO-ACE SESSIONES POR COOKIE
+================================================================================================
+
+sticky http-cookie PHPSESSID isb-p-web-sticky
+  cookie offset 0 length 14
+  serverfarm isb-p-web
+
