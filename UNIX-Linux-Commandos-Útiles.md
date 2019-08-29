@@ -1,0 +1,79 @@
+**Ver si algun programa o usuario esta usando un fichero en un directorio:**
+`lsof`
+
+http://en.wikipedia.org/wiki/Lsof
+
+**Crear un archivo con fecha en el nombre:** 
+`touch archivo.`date +%T``
+
+**Evitar que en un reboot el sistema pase el fsck a una particion (dev):**
+Editas el fichero **/etc/fstab**
+```
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+proc            /proc           proc    defaults        0       0
+/dev/hda        /media/cdrom0   udf,iso9660 user,noauto     0       0
+```
+El ultimo valor (pass) valores 1 y 2 dicen que haga un fsck (y el orden) y 
+0 para que no lo haga 
+
+**Montar una imagen de disco iso como un sistema de ficheros para poder ver su contenido.**
+
+`mount -t iso9660 -o loop tina/file.iso /mnt/iso`
+
+**Este comando te permite controlar las variables del Kernel. **
+Una manera de actuar sobre la configuración del kernel sin modificarlo y re-compilarlo.
+
+`sysctl`
+
+Si haces `ls Ctrl+* ` te lista en una linea todos los ficheros posibles a los que aplicarle el comando ls. 
+(puedes hacerlo con otros comando)
+
+**Bash shortkeys**
+
+* `Ctrl+u` vas al inicio de la linea.
+* `Ctrl+k` al final.
+
+**Converger dos ficheros:**
+
+`msgmerge file1 file2 > filenew`
+
+**Modificar un texto en todos los ficheros de un dir:**
+
+`for i in *.html *php; do cat $i | sed 's/textoviejo/textonuevo/g' > tmp/$i; done`
+
+**Volver al path anterior:**
+
+```
+pushd
+popd
+
+```
+
+
+**Mover todo lo que hay en el dir actual a otro:**
+
+`mv * /dirdestino/`
+
+**Cambiar dueño a un fichero o dir:**
+
+`chown owner file/dir`
+
+
+**Cambiar grupo a un fichero o dir:**
+
+`chgrp group file/dir`
+
+
+Cambiar dueño a todo lo que hay dentro de un dir:
+
+`chown -fR owner dir`
+`chown -fR owner *` A todo lo que hay en el dir actual
+
+**Busca un programa o comando en la maquina pero te devuelve el path a donde esta.**
+
+`which programname`
+
+
+**Coger un fichero desde internet:**
+
+`fetch http://www.url.com/file`
