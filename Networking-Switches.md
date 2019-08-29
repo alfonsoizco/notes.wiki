@@ -418,3 +418,33 @@ switchport trunk allowed vlan 993,990
 **Ver los errores de perdida de paquetes en los puertos de un switch**
 
 `show interfaces | inc CRC `
+
+**STORM CONTROL Y OTROS PARAMETROS**
+
+Parametros para controlar el storm en conexiones a servidores:
+- switchport port-security maximum 5 -> maximo 5 macs admitidas en un puerto.
+- spanning-tree -> desactivar el spanning tree puede ser arriesgado si existe la posibilidad de que haya un bucle al conectar a un sw.
+
+Estos parametros tienen sentido con puertos a los que esta conectado un servidor que sale a internet, pero no para puertos trunk por los que pasan el trafico de muchos equipos.
+
+```
+storm-control broadcast level 5.00
+storm-control multicast level 5.00
+storm-control action shutdown
+```
+
+Ejemplo de la configuración aplicada a uno de los puertos que está conectado como trunk a otro switch:
+
+```
+storm-control broadcast level 5.00
+storm-control multicast level 5.00
+no cdp enable
+channel-group 10 mode on
+spanning-tree portfast disable
+spanning-tree bpdufilter enable
+spanning-tree bpduguard enable
+```
+
+Importante tener en cuenta que si el interfaz pertenece a un PortGroup hay que aplicar dichos cambios sobre ambos puertos.
+
+
