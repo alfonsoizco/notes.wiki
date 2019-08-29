@@ -547,11 +547,32 @@ Una vez lo tengas te logas en el switch:
 
 2. descargas el fichero que has generado al servidor tftp.
 
+## Balanceador de carga CISCO-ACE
 
-**LB-CISCO-ACE SESIONES POR COOKIE**
+**Configurar sesiones web usando cookies:**
 
 ```
 sticky http-cookie PHPSESSID <servername>-sticky
   cookie offset 0 length 14
   serverfarm <servername>
 ```
+
+**Configurar SNAT**
+
+```
+interface vlan 567
+  nat-pool 5 10.7.162.205 10.7.162.205 netmask 255.255.255.255 pat
+service-policy input <nombre-servicio>-internal
+
+policy-map multi-match <nombre-servicio>-internal
+  class <servicio>-vip
+    loadbalance vip inservice
+    loadbalance policy <nombre-servicio>-vip
+    loadbalance vip icmp-reply
+    nat dynamic 5 vlan 567
+```
+
+
+
+### NOTES
+* Cuando hay algun valor entre simbolos '<>' significa que es un nombre aleatorio que deberias reemplazar con el que te venga mejor. 
