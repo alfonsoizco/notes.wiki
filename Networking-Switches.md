@@ -548,10 +548,10 @@ Una vez lo tengas te logas en el switch:
 2. descargas el fichero que has generado al servidor tftp.
 
 
-LB-CISCO-ACE SESSIONES POR COOKIE
-================================================================================================
+**LB-CISCO-ACE SESIONES POR COOKIE**
 
-sticky http-cookie PHPSESSID isb-p-web-sticky
+```
+sticky http-cookie PHPSESSID <servername>-sticky
   cookie offset 0 length 14
-  serverfarm isb-p-web
-
+  serverfarm <servername>
+```
