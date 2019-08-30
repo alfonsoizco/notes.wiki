@@ -238,3 +238,46 @@ echo "find /db/disk1/backup/$INSTANCE/ -name \"*.gz\" $exclude_db -type f -ctime
 
 **Asi sacas el mes actual:**
 `date | cut -c5-7`
+
+### GREP
+
+**Busca en todo el directorio y subdiretorios desde donde estoy un texto y muestra una lista de los ficheros.**
+
+`grep -laR texto *`
+
+**Busca en todo el directorio y subdiretorios desde donde estoy un texto y muestra una lista de los ficheros, localización del fichero e imprime la linea de texto donde está.**
+
+`grep -aR texto *`
+
+**Buscar el numero de coincidencias de una reg-exp (util para sacar estadisticas de logs)**
+
+`grep -c reg-exp`
+
+**Contar el numero de ficheros totales dentro de una jerarquía de dir/files excluyendo lineas vacias y ficheros que empiezan por . :**
+
+`$ ls -R | regrep -v "^./|^$" | wc -l`
+
+* ls -R hace un ls recursivo. Lista dirs y ficheros que haya dentro.
+* egrep -v "^./|^$" muestra todo lo que no sea linea vacía o que empiece con ./
+
+**Para hacer grep que busque varios parámetros bajo condicion OR:**
+
+`egrep '(pattern1|pattern2)'`
+
+**Cojer la linea donde buscas un pattern y la posterior:**
+
+`grep -A 1 pattern file`
+
+**para quedarse con las ip's que hay en un archivo ASCII, una por linea quitando todo lo demás y sin repetir:**
+
+`grep  '[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}\.[0-9]\{1,3\}' archivo_con_ips.txt | tr -s ' ' '\n' |sed  's/[^[:digit:]\|\.]//g' | grep -v ^$ | sort -u`
+
+**Evaluar si encuentra algo(devuelve boolean) en un string:**
+
+```
+echo "texto" | grep -Eq "regexp " 
+if [ $? -ne 0 ]
+then
+    echo "encontrado"
+fi
+```
