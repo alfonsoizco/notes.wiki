@@ -220,5 +220,19 @@ exclude_db=$(printf " -not -name \"%s*\"" "${EXCLUDEDDBB[@]}")
 exclude_db=${exclude_db:1}
 echo "find /db/disk1/backup/$INSTANCE/ -name \"*.gz\" $exclude_db -type f -ctime -1 -exec cp {} $SHARED_VOL \\;" | sh 2>> $LOG
 ```
+### CUT
 
+**Te sacara del fichero los primeros 5 caracteres de cada linea.**
 
+`cut -c1-5 file.txt`
+
+**Te saca cada fila entera excepto los primeros 5 caracteres.**
+
+`cut -c5- file.txt`
+
+**Te saca del carácter 1 al 5 y del 15 al 20 de cada linea.**
+
+`cut -c1-5,15-20 file.txt`
+
+**Asi sacas el mes actual:**
+`date | cut -c5-7`
