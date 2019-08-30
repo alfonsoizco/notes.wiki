@@ -46,6 +46,14 @@ Para sacar todas las ips de conexion hacia tu servicio apache y contar el numero
 % netstat -rn
 ```
 
+**Para añadir el gateway a la tabla:**
+
+`route add default gw <ip> `
+
+Donde esta la configuración de red de mi maquina (ip de gateway, broadcast, address, etc) (Redhat)
+
+`/etc/network/interfaces `
+
 **Testear por telnet la web:**
 
 ```
