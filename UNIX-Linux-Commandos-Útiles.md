@@ -1,13 +1,16 @@
 **Ver si algun programa o usuario esta usando un fichero en un directorio:**
+
 `lsof`
 
 http://en.wikipedia.org/wiki/Lsof
 
 **Crear un archivo con fecha en el nombre:** 
-`touch archivo.`date +%T``
+
+`touch archivo.\`date +%T\``
 
 **Evitar que en un reboot el sistema pase el fsck a una particion (dev):**
 Editas el fichero **/etc/fstab**
+
 ```
 # <file system> <mount point>   <type>  <options>       <dump>  <pass>
 proc            /proc           proc    defaults        0       0
@@ -77,3 +80,48 @@ Cambiar dueño a todo lo que hay dentro de un dir:
 **Coger un fichero desde internet:**
 
 `fetch http://www.url.com/file`
+
+**Ver contenido de ficheros:**
+* cat : muestra el contenido de un fichero, nada mas.
+* head : muestra las primeras lineas de 1 fichero.
+* tail : muestra las ultimas lineas de un fichero
+
+Estos programas se pueden combinar con otros para trabajar sobre 
+ficheros grandes.
+
+Pasar el contenido del fichero con cat al programa wc (word count: cuenta palabras)
+
+`cat file | wc -1`
+
+`cat file | perl -nle \'$_ =~ s/\r//;; print \'`
+
+
+**Contar numero de ficheros en un dir:**
+
+`ls -1 | wc -l`
+
+ls -1 es que ponga la salida en 1 columna. 
+Lo pasas a world count -l para contar lineas.
+
+**Pasar a perfil root pero mantener los datos de tu perfil:**
+
+`su -m `
+
+**Ejecutar un comando como otro usuario:**
+
+`su -l user -c command`
+
+**Ver el nombre de la maquina en la que estoy:**
+
+`hostname`
+
+**Sincronizar dos directorios o ficheros:**
+
+`rsync -avC /path/del/directorio/1/. path/del/directorio/2/.`
+
+-C: Que ignore el dir de CVS.
+
+**Buscar viejos comandos en la shell:**
+
+`Ctrol + r` y escribes el inicio y te lo busca
+
