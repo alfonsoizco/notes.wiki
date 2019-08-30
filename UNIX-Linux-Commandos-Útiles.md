@@ -1,9 +1,9 @@
 **Para espacio ocupado en disco:**
 
-`df -h ` Te da la informacion de espacio de las particiones montadas
-`du -sh /dir/*` Te da el espacio que ocupa lo que tienes dentro de un dir
-`du -sh /dir `  Para un dir
-`du -s * | sort -n` Te da el tamaño de los ficheros ordenados por su tamaño.
+* `df -h ` Te da la informacion de espacio de las particiones montadas
+* `du -sh /dir/*` Te da el espacio que ocupa lo que tienes dentro de un dir
+* `du -sh /dir `  Para un dir
+* `du -s * | sort -n` Te da el tamaño de los ficheros ordenados por su tamaño.
 
 **Ver si algun programa o usuario esta usando un fichero en un directorio:**
 
@@ -150,3 +150,9 @@ Copiar todo lo que hay dentro de una carpeta local a la carpeta otro servidor:
 **Copiar desde tu maquina lo que hay en un servidor:**
 
 `scp -r "server:/dir\ word1\ word2" .`
+
+### FIND
+
+**Busca en /var/log/apache/ todos los ficheros con mas de 7 dias de antigüedad y los comprimes.**
+
+`find /var/log/apache -mtime +7 -exec bzip2 {} \;`
