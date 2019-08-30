@@ -1,3 +1,10 @@
+**Para espacio ocupado en disco:**
+
+`df -h ` Te da la informacion de espacio de las particiones montadas
+`du -sh /dir/*` Te da el espacio que ocupa lo que tienes dentro de un dir
+`du -sh /dir `  Para un dir
+`du -s * | sort -n` Te da el tamaño de los ficheros ordenados por su tamaño.
+
 **Ver si algun programa o usuario esta usando un fichero en un directorio:**
 
 `lsof`
@@ -6,7 +13,7 @@ http://en.wikipedia.org/wiki/Lsof
 
 **Crear un archivo con fecha en el nombre:** 
 
-`touch archivo.\`date +%T\``
+`touch archivo.\`date +%T\` `
 
 **Evitar que en un reboot el sistema pase el fsck a una particion (dev):**
 Editas el fichero **/etc/fstab**
