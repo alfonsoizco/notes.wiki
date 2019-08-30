@@ -125,3 +125,21 @@ Lo pasas a world count -l para contar lineas.
 
 `Ctrol + r` y escribes el inicio y te lo busca
 
+**Copiar todo lo que hay dentro de un dir a otro:**
+
+`cp -rvp dirorigen /dir/destino/`
+
+* v: es view, para mostrar cada fichero que mueve.
+* p: es para mantener la fecha y otros datos.
+* i: interactivo
+
+
+### SCP
+
+Copiar todo lo que hay dentro de una carpeta local a la carpeta otro servidor:
+
+`scp -r folder user@server.name:/folderdestino/`
+
+**Copiar desde tu maquina lo que hay en un servidor:**
+
+`scp -r "server:/dir\ word1\ word2" .`
