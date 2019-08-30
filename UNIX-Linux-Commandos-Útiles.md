@@ -156,3 +156,69 @@ Copiar todo lo que hay dentro de una carpeta local a la carpeta otro servidor:
 **Busca en /var/log/apache/ todos los ficheros con mas de 7 dias de antigüedad y los comprimes.**
 
 `find /var/log/apache -mtime +7 -exec bzip2 {} \;`
+
+**Reemplazar texto en todos los ficheros .php de un sitio:**
+
+`for file in `find . -name "*.php"` ; do mv $file $file.orig ; sed 's/ STRING / REPLACEMENT /' $file.orig > $file ; done`
+
+`find /mail/vhosts -maxdepth 7 -type d -name cur -mtime -180 | wc -l`
+
+* -maxdepth 7 -> numero max de directorios de profundidad en el arbol de dirs de 7 
+* -mtime -180 -> fechas que se hayan modificado en los ultimos 180 dias
+
+`find doms -type f -maxdepth 2 -not -name *.bak* -not -name .tmp | wc -l`
+
+**Now, how can I go about removing these *.old files? One way is to use the -exec switch and have it call the rm command like so:**
+
+`find . -name "*.old" -exec rm {} \;`
+
+**Puedes quitar las " en el nombre cuando uses * si lo escapeas \* **
+
+`find . -name \*.old -delete`
+
+find no sigue enlaces simbolicos salvo que incluyas -follow.
+
+**Buscar por permisos. Busca aquellos ficheros .php que tengan el grupo con permisos escritura:**
+
+`$find /var/www2/ -name "*.php" -type f -perm -g+r -exec ls -l {} \;`
+
+**Buscar todos los directorios de primer nivel en los que el grupo y others no tienen permisos de escritura y ponerle permisos:**
+
+`/bin/find /data/dir/ -maxdepth 1 ! -perm -go+w -type d -exec chmod -R 777 {} \;`
+
+That will recursively search the current directory for symlinks to /particular/folder. Note that it will only find absolute symlinks. 
+
+A similar command can be used to search for all symlinks pointing at objects called "folder":
+
+find . -lname /particular/folder
+
+**Buscar ficheros modificados en la ultima hora:**
+
+`find /var/log/cricket/ -type f -cmin -60 -ls`
+
+**Buscar pero excluyendo un directorio:**
+
+`find  /www/vss_mtgtv/ -maxdepth 3 -name .snapshot -prune -o -name uploads -type d -print`
+
+*  -name .snapshot -prune -o <- excluir .snapshot
+*  -print para imprimir el resultado.
+
+**Forzar find a parar tras el primer encuentro: (cuidado que no parece funcionar muy bien)**
+
+`-quit`
+
+**Buscar los enlaces simbolicos que apuntan a un path:**
+
+`find . -lname /path/dir`
+
+**Excluir en la búsqueda una lista de nombres contenidos en un array.**
+
+```
+EXCLUDEDDBB=("davidb" "db_test" "mysql")
+
+exclude_db=$(printf " -not -name \"%s*\"" "${EXCLUDEDDBB[@]}")
+exclude_db=${exclude_db:1}
+echo "find /db/disk1/backup/$INSTANCE/ -name \"*.gz\" $exclude_db -type f -ctime -1 -exec cp {} $SHARED_VOL \\;" | sh 2>> $LOG
+```
+
+
