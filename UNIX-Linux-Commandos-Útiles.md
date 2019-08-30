@@ -38,10 +38,12 @@ Una manera de actuar sobre la configuración del kernel sin modificarlo y re-com
 Si haces `ls Ctrl+* ` te lista en una linea todos los ficheros posibles a los que aplicarle el comando ls. 
 (puedes hacerlo con otros comando)
 
-**Bash shortkeys**
+### Bash shortkeys
 
 * `Ctrl+u` vas al inicio de la linea.
 * `Ctrl+k` al final.
+* `Ctrl+z` Mandar el proceso proceso actual al background. Desconectas de la salida del comando.
+* `fg` (foreground) Para volver al proceso pausado:
 
 **Converger dos ficheros:**
 
