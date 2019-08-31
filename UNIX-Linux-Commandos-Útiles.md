@@ -38,12 +38,41 @@ Una manera de actuar sobre la configuración del kernel sin modificarlo y re-com
 Si haces `ls Ctrl+* ` te lista en una linea todos los ficheros posibles a los que aplicarle el comando ls. 
 (puedes hacerlo con otros comando)
 
-### Bash shortkeys
+### BASH
+
+#### Aliases
+
+`# ~/.bashrc`: Esto se ejecuta cada vez que el usuario ejecuta bash (puede estar logado de antes)
+
+Aliases son comandos inventados que en realidad ejecutan otro comando o sucesion de comandos y lo defines en los ficheros de configuración de la shell que uses.
+Por ejemplo: 
+
+```
+alias arse='echo culo'
+ $ arse
+culo
+```
+
+Los alias puede estar en `.bashrc` o mejor en su sitio original:
+
+`~/.bash_aliases`
+
+Luego ponemos estos alias para ejecutar comandos mas complejos:
+
+```
+alfonso@maquina:~$ cat .bash_aliases
+alias vpn='sudo vpnc-connect /etc/vpnc/nsa.conf'
+alias vpnoff='sudo vpnc-disconnect'
+```
+
+#### Bash shortkeys
 
 * `Ctrl+u` vas al inicio de la linea.
 * `Ctrl+k` al final.
 * `Ctrl+z` Mandar el proceso proceso actual al background. Desconectas de la salida del comando.
 * `fg` (foreground) Para volver al proceso pausado:
+
+***
 
 **Converger dos ficheros:**
 
