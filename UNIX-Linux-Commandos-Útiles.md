@@ -310,3 +310,67 @@ then
     echo "encontrado"
 fi
 ```
+
+### FICHEROS COMPRIMIDOS (TAR, GZ, BZ)
+
+Ficheros tar: empaquetar y listar
+**Empaquetar todo lo que hay en el dir a un nuevo fichero tar:**
+
+`tar -cf file.tar dir/*`
+
+**Comprimir un fichero:**
+
+`tar -czvf file.tar.gz dir/`
+
+* crea el file.tar.gz en el que empaqueta y comprime el directorio dir/
+
+**Listar todos los ficheros de un fichero tar:**
+
+`tar -tvf file.tar`
+
+* La t es de test. Si lo sustituyes por **x** extrae.
+* -tzvf o -xzvf para extraer- La z es por si esta comprimido. 
+* Como ficheros file.tar.gz
+
+**Extraer y descomprimir:**
+Si es un fichero tar se puede extraer con:
+`tar -x`
+
+**Si es un fichero tgz es "empaquetado" y comprimido**
+
+`tar -xzvf file.tgz`
+
+**Si es un fichero empaquetado y comprimido con bz2:**
+
+`tar -xjvf file.tar.bz2`
+
+**Ver el contenido de un fichero tar.bz2:**
+
+`tar -jtvf file-name.tar.bz2`
+
+**Si es zip:**
+
+`unzip file`
+
+**Crear un fichero tar vacio:**
+
+`tar --create --file=empty-file.tar --files-from=/dev/null`
+
+**Añadir ficheros a un tar existente:**
+
+`tar --append --file=file.tar file-from-add.txt`
+
+**Extraer el contenido de un tar.gz en un directorio especifico:**
+
+`tar -xzvf /path/to/file.tar.gz -C /path/dir`
+
+`Extraer un fichero concreto de un tarball:`
+
+`tar -xvf <tarball.tar> <path/to/file>`
+
+example:
+
+`tar -zxvf config.tar.gz etc/default/sysstat`
+
+* Para preservar los permisos en los ficheros al comprimir y descomprimir tienes que añadir la opcion **"-p"** en compresion y descompresion.
+
