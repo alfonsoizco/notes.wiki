@@ -63,7 +63,7 @@ To make a new LDAP slave server you must import into it the current DB from the 
    2. Add a replica directive for your new slave in slapd.conf on the master, so when you restart the processes they will replicate changes to it.
    3. Run <code>ldbmcat ~[DB_DIR]/id2entry.dbb > very-large.ldif</code> (OpenLDAP1) or <code>slapcat -l very-large.ldif</code> (OpenLDAP2) on the master to get an LDIF of the DB.
    4. Restart slapd and slurpd on the master.
-   5. Copy the very-large.ldif to the new slave. If you're copying from OpenLDAP1 to OpenLDAP2, you will need to convert encoded strings [1]. Also, you might need to create the root <code><b>o=easynet.net</b></code> before you import the data [2]. The slave must also have a copy of the slave slapd.conf and the easynet.schema file. *add bit about updatedn!*
+   5. Copy the very-large.ldif to the new slave. If you're copying from OpenLDAP1 to OpenLDAP2, you will need to convert encoded strings [1]. Also, you might need to create the root <code><b>o=mydomain.net</b></code> before you import the data [2]. The slave must also have a copy of the slave slapd.conf and the mydomain.schema file. *add bit about updatedn!*
    6. Run <code>ldif2ldbm -i very-large.ldif</code> (OpenLDAP1) or <code>slapadd -c -l very-large.ldif</code> on the slave server to import the DB. Before doing this check you have optimized BDB by using a [DB_CONFIG] file in ~[DB_DIR].
    7. Start slapd on the slave server on a different port than usual, like 5389, so you can test it using ldapsearch or GQ and see if it looks OK.
    8. If all is well, stop it and restart on the normal port.
@@ -83,9 +83,9 @@ perl -MUnicode::String -MMIME::Base64 -nle 'if (/^realname:: (.*)$/) {
 [2] Here's some LDIF to set up the root of an OpenLDAP2 LDAP DB:
 
 
-dn: o=easynet.net
+dn: o=mydomain.net
 objectClass: organization
-o: easynet.net
+o: mydomain.net
 
 Restarting slapd when it doesn't want to
 ================================
