@@ -2,21 +2,23 @@
 * slapd es el demonio del servidor ldap.
 * slurp es el demonio que hace la replicacion a los esclavos (replicacion push: el manda los cambios a los esclavos sin que ellos se lo pidan)
 
-comandos:
+### comandos:
+
+```
 ldapsarch
+ldapadd
+ldapmodify
+```
 
 **Buscar todos los usuarios en ldap de hosting compartido unix activos y sacar los uids a un fichero:**
 
 `ldapsearch -W "(&(uid=*@webftp.dominio.es)(webHost=server.dominio.net)(status=active))" | grep '^uid' | awk '{ print  }' > ~/tmp/unix_uids.txt`
 
-ldapadd
-ldapmodify
-
-Hacer backup de la bbdd:
+**Hacer backup de la bbdd:**
 
 `ldapsearch -W -b "domain=mydomain.com,vip=mydomain-virtuals,o=mydomain.net" "(objectclass=*)" > /var/backups/mydomain.com.ldif`
 
-Borrar un dominio y las cuentas:
+**Borrar un dominio y las cuentas:**
 
 `ldapdelete -h ldap1.server.mydomain.net -r -W "domain=domainborrar.com,vip=mydomain-virtuals,o=mydomain.net"`
 
@@ -27,12 +29,14 @@ Backend
 
 types - cache - slapcat/slapadd
 
-DB_CONFIG contains:
-
+Fichero para ajustar parametros (mejora rendimiento. `DB_CONFIG`. 
+Contenidos:
+```
 set_cachesize 0 224288000 0
 set_lg_regionmax 10485760
 set_lg_max 104857600
 set_lg_bsize 20971520
+```
 
 Indices
 ACLs
@@ -41,7 +45,8 @@ Operational Procedures
 Slapd logging
 Checking replication
 
-Slurpd maintains a file with the timestamp of the last replicated update it was able to give to each slave server. This file is located at the following path on the master LDAP server: /var/db/openldap-slurp/replica/slurpd.status. Here's an example:
+
+Slurpd mantiene un fuchero con los timestamp de la ultima actualizacion de la replicacion de datos entre la base datos del master y cada servidor esclavos. El fichero se encuentra en el servidor maestro LDAP en el path `/var/db/openldap-slurp/replica/slurpd.status`. Ejemplo de contenido:
 
 ldap3:0:1169735864:0
 ldap4:0:1169735864:0
@@ -51,7 +56,7 @@ marrento:0:1169735864:0
 cambridge:0:1169735864:0
 guadalquivir:389:1169735864:0
 
-As you can see all timestamps are the same. If any server stops responding to updates (because it's down, or it's up but it's database is corrupt and is unable to process updates) then its timestamp in the file will lag behind the others. There is a Nagios plugin on the main Networks/Services Nagios checking for this, the alarm is called LDAP-REPLICA and goes warning (yellow) if this happens.
+Todos los servidores esclavos tienen el mismo valor. Si alguno de los esclavos para de responder a la replicacion  (por cualquier razon como que el servidor esta caido, la base de datos esta corrupta o el proceso slurpd no esta corriendo) entonces el timestamp de ese servidor en el fichero estara por detras de los otros esclavos en el fichero de los timestamps en el master. Este fichero se puede monitorizar, como por ejemplo con Nagios y el plugin en Networks/Services de Nagios. La alarma se llama LDAP-REPLICA y genera un warning (yellow) si sucede.
 
 To force an update and a change in the status file above, simply do any LDAP change; change a test account's password, realname or services for instance.
 
