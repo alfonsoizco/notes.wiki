@@ -5,6 +5,10 @@
 * `du -sh /dir `  Para un dir
 * `du -s * | sort -n` Te da el tamaño de los ficheros ordenados por su tamaño.
 
+**Sacar el tamaño de cada fichero con una determinada extension y el total de tamaño que suman (-c):**
+
+_du -shc /dir/*.<ext>_
+
 **Ver si algun programa o usuario esta usando un fichero en un directorio:**
 
 `lsof`
