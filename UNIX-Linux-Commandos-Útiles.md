@@ -374,3 +374,12 @@ example:
 
 * Para preservar los permisos en los ficheros al comprimir y descomprimir tienes que añadir la opcion **"-p"** en compresion y descompresion.
 
+Creas un fichero tar y por ssh lo colocas a otra maquina. Con lo que no dejas nada en la maquina local. Dejas el fichero tar creado en la otra maquina:
+```
+tar -cjv -O <directorio> | ssh <user>@<machine> "cat > <directorio>.tar.bz2"
+tar -cjv -O <directorio> | ssh <user>@<machine> "tar -xjv -C tmp"
+```
+
+En vez de a otra maquina a otro sitio del equipo:
+
+`tar -cjv -O <directorio> | tar -xjv -C /tmp`
