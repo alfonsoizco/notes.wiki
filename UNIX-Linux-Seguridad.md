@@ -1,3 +1,13 @@
+### OpenSSL
+
+**Encriptar un fichero tar con openssl**
+
+`$ openssl des3 -salt -in unencrypted-data.tar -out encrypted-data.tar.des3`
+
+El comando encripta el fichero unencrypted-data.tar con la contraseña que elijas. El resultado es el fichero encrypted-data.tar.des3
+
+***
+
 **Paquete para chequear la integridad del sistema (hacking diagnostic)**
 
 `chkrootkit -q`
