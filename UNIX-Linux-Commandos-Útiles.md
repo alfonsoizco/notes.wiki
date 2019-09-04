@@ -175,6 +175,32 @@ Lo pasas a world count -l para contar lineas.
 * p: es para mantener la fecha y otros datos.
 * i: interactivo
 
+### AWK
+
+Hacer un sumatorio con los valores de la columna 5 y dividir el total entre 1024 y 1024:
+
+`ls -lh php*; ls -l php* | awk '{ SUM += } END { print SUM/1024/1024 }'`
+
+Hacer un promedio:
+`cat /export/home/user/report_ps_clam | awk '{ cpu +=  } END { print cpu/NR }'`
+
+`awk '{ total +=  } END { print total/NR }' <yourFile>`
+
+* NR es el numero de filas.
+
+Imprimir todas las columnas excepto la primera columna:
+
+`awk '{for (i=2; i<NF; i++) printf $i " "; print $NF}'`
+
+Imprimir los valores cuando en la primera columna el valor sea superior a 524288000:
+
+`awk  '{ if ( > 524288000)  print " "; }'`
+
+Imprimir la salida en una sola linea en vez de en una lista:
+
+`awk '{print "-p "}' ORS=' '`
+
+* ORS=' ' -> Separado por un espacio.
 
 ### SCP
 
