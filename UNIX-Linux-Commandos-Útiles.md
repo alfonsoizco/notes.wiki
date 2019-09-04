@@ -585,3 +585,9 @@ Y en ese fichero metes los servidores de autentificación:
 <radiusserver2>:1645 arsecret 1 1
 <radiusserver3>:1645 arsecret 1 1
 ```
+
+***
+
+**Matar un proceso que ha estado corriendo mas de una semana:**
+
+`$ find /proc -user myuser -maxdepth 1 -type d -mtime +7 -exec basename {} \; | xargs kill -9`
