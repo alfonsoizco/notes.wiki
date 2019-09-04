@@ -272,6 +272,12 @@ echo "find /db/disk1/backup/$INSTANCE/ -name \"*.gz\" $exclude_db -type f -ctime
 **Asi sacas el mes actual:**
 `date | cut -c5-7`
 
+### SPLIT
+
+Dividir el fichero slapcat.ldif en ficheros de 3 MB con nombre "piece_" ordenados alfabeticamente en 3 letras. ejemplo: piece_aaa, piece_aab, etc
+
+`forsplit -b 3m -a 3 slapcat.ldif piece_`
+
 ### GREP
 
 **Busca en todo el directorio y subdiretorios desde donde estoy un texto y muestra una lista de los ficheros.**
