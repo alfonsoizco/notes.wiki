@@ -395,3 +395,8 @@ En vez de a otra maquina a otro sitio del equipo:
 * `time` -> command para ver cuanto tarda.
 * `cat > </dst/path/dir>.tar.bz2` -> se ejecuta en la maquina de destino y lo que hace es cojer el flujo de info (el fichero comprimido) y lo vuelca en un fichero.
 
+**Leer dentro de un fichero compilado .so o binario**
+
+`strings /usr/local/libexec/apache/libphp4.so`
+
+Extrae los strings de ese fichero (en su mayoria paths de configuración) 
