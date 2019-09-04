@@ -567,3 +567,21 @@ En vez de a otra maquina a otro sitio del equipo:
 `strings /usr/local/libexec/apache/libphp4.so`
 
 Extrae los strings de ese fichero (en su mayoria paths de configuración) 
+
+### AUTENTIFICACION UNIX(PAM) CON LDAP O RADIUS
+
+http://www.linuxhomenetworking.com/wiki/index.php/Quick_HOWTO_:_Ch31_:_Centralized_Logins_Using_LDAP_and_RADIUS
+
+Habilitar esta linea (el resto comentar) en `/etc/pam.d/sshd`
+
+`auth            required        pam_radius.so           try_first_pass conf=/etc/radius.conf`
+
+Y en ese fichero metes los servidores de autentificación:
+
+`less /etc/radius.conf`
+
+```
+<radiusserver1>:1645 arsecret 1 1
+<radiusserver2>:1645 arsecret 1 1
+<radiusserver3>:1645 arsecret 1 1
+```
