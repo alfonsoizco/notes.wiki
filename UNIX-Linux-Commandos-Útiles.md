@@ -212,6 +212,21 @@ Copiar todo lo que hay dentro de una carpeta local a la carpeta otro servidor:
 
 `scp -r "server:/dir\ word1\ word2" .`
 
+
+### DECLARE
+
+Una funcion que declara el tipo de variable convirtiendo su contenido ese tipo.
+```
+declare -i num_quota
+num_quota=$(echo $quota | cut -d":" -f2 | /usr/bin/tr -d '[[:space:]]' | awk '{print int($1+0.5)}')
+```
+
+* -i interger
+* -a array
+
+Mas info en: http://www.linuxconfig.org/Bash_scripting_Tutorial
+
+
 ### FIND
 
 **Busca en /var/log/apache/ todos los ficheros con mas de 7 dias de antigüedad y los comprimes.**
