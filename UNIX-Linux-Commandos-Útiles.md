@@ -591,3 +591,12 @@ Y en ese fichero metes los servidores de autentificación:
 **Matar un proceso que ha estado corriendo mas de una semana:**
 
 `$ find /proc -user myuser -maxdepth 1 -type d -mtime +7 -exec basename {} \; | xargs kill -9`
+
+
+**Convertir un fichero de texto formato windows a UNIX**
+
+Esto es muy util con los saltos de carro de windows:
+
+`dos2unix file.txt`
+
+Tambien te permite convertir a otros formatos (MAC, ISO, etc)
