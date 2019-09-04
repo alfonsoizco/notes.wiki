@@ -130,3 +130,7 @@ If there are disk space issues on the LDAP servers, you can solve this by using 
 ldapserver# cd /var/db/openldap-bdb
 ldapserver# db41_archive                               (lists the unneeded logs)
 ldapserver# db41_archive | xargs rm                    (deletes them)
+
+**Sacar de los los de ldap la lista de ips de servidores desde los que se conectan clientes ldap:**
+
+`tail -f /var/log/ldap/ldap.log |grep ldap3 |grep 192.168.62 |awk '{ print 0 }' |  cut -b4-20 | cut -d":" -f1 > /tmp/list_ldap3_clients`
