@@ -315,6 +315,53 @@ then
 fi
 ```
 
+### SED
+
+http://sed.sourceforge.net/sed1line.txt
+http://main.rtfiber.com.tw/~changyj/sed/
+
+**Para poder ejecutar expresiones regulares (expreg) en un sed utiliza -E:**
+
+`sed -E 's/[^:]+://'`
+
+Busca cualquier cosa que no sea : y termina en : por vacio.
+
+**Remplazar una linea en blanco por "ars"e y una linea en blanco (bloque de texto):**
+```
+sed "s/^$/arse \\
+/"
+```
+
+**Imprimir la ultima linea:**
+
+`sed -n '$p'`
+
+`Eliminar lineas vacias:`
+
+`sed '/^$/d'`
+
+Eliminar saltos de linea y tabulaciones:
+
+`sed -e '/[\t\n\r]*/d`
+
+Convertir saltos de linea en espacios (o comas o lo que sea). Actua como un filtro o puede tener c/l args
+de todos los comandos.
+
+`$ alias nl2space="perl -ne 'push @F, \$_; END { chomp @F; print join(qq{ }, @F) , qq{\n};}' "`
+
+**nueva linea a espacio**
+
+`alias nl2space="perl -ne 'push @F, \$_; END { chomp @F; print join(qq{ }, @F) , qq{\n};}' "`
+
+`Reemplazar algo dentro de un fichero (inline/overwrite)`
+
+`sed -i "s/loquesea//g" file.txt`
+
+**Eliminar las 2 primeras lineas y la ultima de un fichero:**
+
+`sed -i '1,2d;$d' file.txt`
+
+
 ### FICHEROS COMPRIMIDOS (TAR, GZ, BZ)
 
 Ficheros tar: empaquetar y listar
