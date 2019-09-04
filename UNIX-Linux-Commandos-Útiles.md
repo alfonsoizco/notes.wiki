@@ -297,6 +297,13 @@ exclude_db=${exclude_db:1}
 echo "find /db/disk1/backup/$INSTANCE/ -name \"*.gz\" $exclude_db -type f -ctime -1 -exec cp {} $SHARED_VOL \\;" | sh 2>> $LOG
 ```
 
+### SEQ (secuencia)
+
+sumar de 1 + 2 + ... +30:
+
+`seq -s "+" 1  30 | bc`
+
+
 ### DATE
 
 **Pata convertir de UNIX timestamp a un formato legible:**
