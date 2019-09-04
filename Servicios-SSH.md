@@ -60,4 +60,42 @@ Tienes que copiar la cable publica en el mismo sitio en la maquina D.
 (Nota: ssh no funcionara si el dueño de ~/.shh/authorized_keys no es el usuario o alguien 
 a parte de el tiene permiso de escritura.)
 
+### SSH KEY EXCHANGE
+
+Generar una llave rsa en el servidor desde el que te conectaras al otro (iniciar conexion ssh)
+
+`$ ssh-keygen -t rsa`
+
+(acepta los valores por defecto cuando te pregunta)
+
+
+Deberias dejarlo vacio en el pass-phrase.
+
+Copiar la parte publica de la llave desde el sercidor donde has generado las claves a el servidor de destino.
+
+Crear el fichero authorized_keys en el servidor donde quieres logarte:
+
+```
+$ cd .ssh
+$ cp id_rsa.pub authorized_keys
+
+```
+
+Permisos deben ser asi de restricitivos:
+
+```
+$ chmod 755 $HOME $HOME/.ssh
+
+-rw-r--r--    1 abarclay wheel         224 Dec  8 23:35 authorized_keys
+-rw-------    1 abarclay users         668 Feb 13 21:06 id_rsa
+-rw-r--r--    1 abarclay users         606 Feb 13 21:06 id_rsa.pub
+```
+
+Puedes obligar a tu conexión ssh a usar una clave ssh:
+
+`/usr/bin/ssh -i /.ssh/add-webmail_key server `
+
+Y asociar a esa clave la ejecución de un comando en el servidor remoto:
+
+`command="/usr/bin/sudo -u root /home/provisioner/test" ssh-dss AAAAB3NzaC1kc(...)= <usuario>@<server>`
 
