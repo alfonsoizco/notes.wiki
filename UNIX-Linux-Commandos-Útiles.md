@@ -387,3 +387,11 @@ tar -cjv -O <directorio> | ssh <user>@<machine> "tar -xjv -C tmp"
 En vez de a otra maquina a otro sitio del equipo:
 
 `tar -cjv -O <directorio> | tar -xjv -C /tmp`
+
+**Comprimir y enviar el fichero comprimido a otra maquina directamente. Sin comprimirlo primero en tu maquina y luego pasarlo. Asi ahorras espacio en la maquina de origen. **
+
+`time tar -cf - </path/dir> | gzip -c | ssh <user>@<server> "cat > </dst/path/dir>.tar.bz2"`
+
+* `time` -> command para ver cuanto tarda.
+* `cat > </dst/path/dir>.tar.bz2` -> se ejecuta en la maquina de destino y lo que hace es cojer el flujo de info (el fichero comprimido) y lo vuelca en un fichero.
+
