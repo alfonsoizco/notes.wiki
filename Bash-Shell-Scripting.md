@@ -13,3 +13,15 @@ done < "myfile"
 
 echo $value;
 ```
+
+### ECHO 
+
+Imprimir multiples lineas en un echo
+
+`echo -e "\n\ \n"`
+
+```
+echo -e "line1\n\
+line2\n\
+line2\n"
+```
