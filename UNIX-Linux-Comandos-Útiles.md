@@ -435,6 +435,10 @@ then
 fi
 ```
 
+**Leer fichero quitando los comentarios #:**
+
+`grep -v "^#" config | uniq | sed '/^$/d'`
+
 ### SED
 
 http://sed.sourceforge.net/sed1line.txt
