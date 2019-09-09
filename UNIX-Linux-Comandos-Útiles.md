@@ -1,3 +1,6 @@
+##### Indice de contenidos
+[Headers](#headers)  
+
 **Para espacio ocupado en disco:**
 
 * `df -h ` Te da la informacion de espacio de las particiones montadas
