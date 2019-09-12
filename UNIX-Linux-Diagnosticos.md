@@ -1,4 +1,4 @@
-### Procesos
+## Procesos
 
 Para ver los procesos que se están ejecutando y sus forks en arbol:
 
@@ -11,7 +11,7 @@ Para ver los procesos y lo que consumen en tiempo real
 * Una vez dentro hacer Mayus+f y te dice porque quieres ordenar los procesos.
 
 
-### Memoria
+## Memoria
 
 **Como sacar el espacio real ocupado en RAM por cada proceso**
 
@@ -86,8 +86,19 @@ Es decir, mirar lo del -/+ buffers/cache:
 
 * Para limpiar la cache mirar **drop_caches**.
 
+**DROP_CACHES**
 
-### Logs
+Estas instrucciones provocaran que el kernel borre y limpie las caches del sistema, dentries e inodes de la memoria. Liberara mucha memoria aunque puede causar lentitud si muchas applicaciones estan accediendo esa cache. 
+
+**Liberar pagecache:** `echo 1 > /proc/sys/vm/drop_caches`
+**Liberar memoria de dentries e inodes:** `echo 2 > /proc/sys/vm/drop_caches`
+**Liberar pagecache, dentries and inodes:** `echo 3 > /proc/sys/vm/drop_caches`
+
+Antes de recurrir a estas instrucciones es recomendable que los usuarios ejecuten "sync" para estar seguros que todos sus objetos son escritos a disco y eliminados de memoria. 
+
+http://bjdean.id.au/wiki/LinuxMemoryManagement
+
+## Logs
 Para incrementar el nivel de log de cualquier aplicación corriendo:
 
 `kill -USR1 \`cat /var/run/aplicacion.pid\``
