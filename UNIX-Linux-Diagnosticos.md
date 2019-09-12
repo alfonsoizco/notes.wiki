@@ -64,6 +64,29 @@ Address   Kbytes     RSS    Anon  Locked Mode   Mapping
 002f9000       4       -       -       - rw---  ld-2.11.1.so
 ```
 
+**FREE: Ver la memoria usada realmente**
+
+```
+$ free -m
+            total    used   free    shared buffers cached
+Mem:        90      85       4      0       3       34
+-/+ buffers/cache:  46      43
+Swap:       9        0       9
+```
+
+El valor de la columna 'used' (85) casi siempre coinciderá con el valor mostrado en 'total' (90) en fila Mem, puesto que Linux intenta utilizar toda la memoria disponible para cachear el sistema de ficheros'cached'(34).
+
+El valor clave a mirar es la fila 'buffers/cache' valor 'used' (46). Este valor reporesenta cuanto espacio estan usando realmente tus aplicaciones. En terminos de redimiento dis valor deberia ser menor que el total de memoria  Mem: total (90). 
+
+Si quieres ver rapidamente cuanta memoria hay disponible, mira al valor de 'free' en la fila buffers/cache (43). Esta es la memoria total (90) - la memoria en uso (46). (90 - 46 = 44, no 43, esto es por el redondeo)
+
+Es decir, mirar lo del -/+ buffers/cache:
+* **Buffer:** Is something where data is there in memory but yet to be flushed to disk. The data will be flushed to disk by bdflush daemon periodically or we can do it manually by running sync command.
+* **Cache:** On the other hand is program/data which is loaded into memory but is retained in memory so that if is needed again, it will be quickly available. 
+
+* Para limpiar la cache mirar **drop_caches**.
+
+
 ### Logs
 Para incrementar el nivel de log de cualquier aplicación corriendo:
 
