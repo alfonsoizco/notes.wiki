@@ -48,6 +48,21 @@ key        shmid      propietario perms      bytes      nattch     estado
 `ipcs -m –t` -> Muestra la ultima vez que ka memoria compartida fue accedida.
 `ipcs -m –p` -> Muestra los permisos de acceso.
 
+**Te lista los ficheros abiertos, los bloques de memoria ram usados**
+
+`$ pmap -x [pid]`
+
+```
+$ pmap -x 2152
+2152:   /bin/dbus-daemon --fork --print-pid 5 --print-address 9 --session
+Address   Kbytes     RSS    Anon  Locked Mode   Mapping
+00283000      28       -       -       - r-x--  librt-2.11.1.so
+0028a000       4       -       -       - r----  librt-2.11.1.so
+0028b000       4       -       -       - rw---  librt-2.11.1.so
+002dd000     108       -       -       - r-x--  ld-2.11.1.so
+002f8000       4       -       -       - r----  ld-2.11.1.so
+002f9000       4       -       -       - rw---  ld-2.11.1.so
+```
 
 ### Logs
 Para incrementar el nivel de log de cualquier aplicación corriendo:
