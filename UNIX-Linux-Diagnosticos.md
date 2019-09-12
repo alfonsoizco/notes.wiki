@@ -27,9 +27,6 @@ Te da un chorro y al final:
 * **mapped** es lo que ocupa con librerías compartidas
 * **private:** es lo ocupado por ese proceso y las librerías que usa solo para el.
 
-***
-
-
 **Ver el estado de ficheros (quien lo esta abriendo, que proceso etc)**
 
 `fstat -- file status`
