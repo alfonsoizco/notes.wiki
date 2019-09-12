@@ -1,3 +1,5 @@
+# Comandos
+
 **Ver estadísticas de inodos del sistema de ficheros:**
 
 ```
@@ -70,3 +72,217 @@ Montamos y damos permisos:
 $ mount /mnt/webcounter
 $ chown -R www-data:www-data /mnt/webcounter 
 ```
+
+
+# Conceptos
+
+### sector: 
+In computer disk storage, a sector is a subdivision of a track on a magnetic disk or optical disc. Each sector stores a fixed amount of user data. Traditional formatting of these storage media provides space for 512 bytes or 2048 bytes of user-accessible data per sector. Newer hard drives use 4096 byte (4 KB or 4K) Advanced Format sectors.
+
+### inodes: 
+meta-informacion de un fichero, directorio o cualquier otro elemento del fs. Permisos, tamaño,etc y el puntero a la posición del contenido del fichero en los bloques del disco pero no el nombre del fichero. Para cambiarlo tienes que hacer mkfs.ext3 (reformatearlo)
+commands: df -i para ver los inodos, stat, ls
+**Inodes information:**
+* Inode number
+* Mode information to discern file type and also for the stat C function
+* Number of links to the file
+* UID of the owner
+* Group ID (GID) of the owner
+* Size of the file
+* Actual number of blocks that the file uses
+* Time last modified
+* Time last accessed
+
+Los directorios son tablas de nombres fichero - inode number. Directories are simply special kinds of files whose data blocks are tables of name-to-inode mappings.
+
+UNIX/Linux no almacena la fecha de creación de ficheros. 
+
+El inode number de un fichero lo puedes hacer para borrar un fichero con un nombre incorrecto que no te deja tocar el fs.
+
+### Hard Link: 
+nombre fichero apunta al mismo inode. Varios nombres con el mismo fichero. No puede haber hard links a directorios.
+
+### Sim Link: 
+Es un enlace real (path) al otro fichero.
+1. You cannot create a hardlink for a directory.
+2. If you remove the original file of a hardlink, the link will still show you the content of the file.
+3. A symlink can link to a directory.
+4. A symlink, like a Windows shortcut, becomes useless when you remove the original file.
+
+### Block: 
+Es particionar el espacio del disco en bloques de que Xbytes. El tamaño de bloques se hace a nivel FS y determina el numero de ficheros que puedes crear. contra mas grande sea el bloque menos ficheros puedes crear. es malo hacer bloques grandes con ficheros pequeños.
+
+### SATA: 
+(es ub bus adapter, como sas) SATA or Serial ATA stands for Serial Advanced Technology Attachment and is the next generation computer bus interface from the parallel interface ATA. 7200 rpm; half-duplex
+SAS: SAS, or Serial Attached SCSI, is a faster and historically more expensive interface. 5 veces mejor. 15000 rpm; full-duplex
+
+### Tabla de particiones: 
+La tabla de particiones está alojada en el Master Boot Record a partir del byte 446 y ocupa 64 bytes, conteniendo 4 registros de 16 bytes, los cuales definen las particiones primarias. En ellos se almacena toda la información básica sobre la partición: si es arrancable, si no lo es, el formato, el tamaño y el sector de inicio.
+
+### Arranque OS:
+**1. BIOS:** Carga del dispositivo que tenga configurado (boot order/ hard hisk) el primer sector (512 bytes). Ahí reside el MBR (Master Boot Record)
+**2. MBR: **Aqui reside el GRUB. El grub busca por la partición marcada como Bootable. una version ejecutable de una mini-imagen de un kernel (load modules para el hw)
+**3. GRUB: **Una vez que grub es cargado en memoria y ejecutado este lee grub.conf para saber que OS arrancar. Entonces arranca del sistema operativo con  los parámetros de arranque.
+**4. /sbin/init:  **Cuando el Kernel de linux se carga este lanza init. Este arranca los programas especificados en los runlevels (/etc/rc.d/rcX.d)
+/etc/inittab -> opciones de arranque (nivel por defecto, etc)
+   0     /etc/rc.d/rc0.d     Halt
+   1     /etc/rc.d/rc1.d     Single-user mode
+   2     /etc/rc.d/rc2.d     Not used (user-definable)
+   3     /etc/rc.d/rc3.d     Full multi-user mode (no GUI interface)
+   4     /etc/rc.d/rc4.d     Not used (user-definable)
+   5     /etc/rc.d/rc5.d     Full multiuser mode (with GUI interface)
+   6     /etc/rc.d/rc6.d     Reboot
+
+### MOUNT (options)
+* **async: **All I/O to the filesystem should be done asynchronously. (See also the sync option.)
+* **atime: **Do not use noatime feature, then the inode access time is controlled by kernel defaults.
+* noatime: Do not update inode access times on this filesystem (e.g, for faster access on the news spool to speed up news servers).
+* **noauto: **Can only be mounted explicitly (i.e., the -a option will not cause the filesystem to be mounted).
+* **defaults:** Use default options: rw, suid, dev, exec, auto, nouser, and async.
+* **diratime:** Update directory inode access times on this filesystem. This is the default.
+* **nodiratime: **Do not update directory inode access times on this filesystem.
+* **dirsync:** All directory updates within the filesystem should be done synchronously. This affects the following **system calls:** creat, link, unlink, symlink, mkdir, rmdir, mknod and rename.
+* **exec: **Permit execution of binaries.
+* **noexec:** Do not allow direct execution of any binaries on the mounted filesystem.
+* **group: **Allow an ordinary (i.e., non-root) user to mount the filesystem if one of his groups matches the group of the device.
+* **mand: **Allow mandatory locks on this filesystem. See fcntl(2).
+* **nomand:** Do not allow mandatory locks on this filesystem.
+* **relatime:** Update inode access times relative to modify or change time. Access time is only updated if the previous access time was earlier than the current modify or change time.
+* **norelatime:** Do not use relatime feature. See also the strictatime mount option.
+* **suid: **Allow set-user-identifier or set-group-identifier bits to take effect.
+* **nosuid:** Do not allow set-user-identifier or set-group-identifier bits to take effect.
+* **owner:** Allow an ordinary (i.e., non-root) user to mount the filesystem if he is the owner of the device.
+* **remount:** Attempt to remount an already-mounted filesystem. This is commonly used to change the mount flags for a filesystem, especially to make a readonly filesystem writeable. It does not change device or mount point.
+* **rw:** Mount the filesystem read-write.
+* **sync: **All I/O to the filesystem should be done synchronously. In case of media with limited number of write cycles (e.g. some flash drives) "sync" may cause life-cycle shortening.
+* **user:** Allow an ordinary user to mount the filesystem. The name of the mounting user is written to mtab so that he can unmount the filesystem again.
+* **nouser:** Forbid an ordinary (i.e., non-root) user to mount the filesystem. This is the default.
+* **users:** Allow every user to mount and unmount the filesystem. This option implies the options noexec, nosuid, and nodev (unless overridden by subsequent options, as in the option line users,exec,dev,suid).
+
+### LS
+`ls -t `sorts the file by modification time
+`ls -i` inode number of a file
+
+The who part can be:
+* u  (user)
+* g  (group)
+* o  (other)
+* a  (all)
+*    (whatever is allowed by umask (subset of all))
+
+The operator can be  = or - or +
+* = (set bits to bitlist)
+* - (subtract bitlist from current bit
+* + (add bitllist to current bits)
+
+The bitlist can be one of the following letters:
+* r (read permission)
+* w (write permission)
+* x (execute permision)
+* X (conditional execute permision)
+* u (current permissions for user)
+* g (current permissions for group)
+* o (current permissions for others)
+* s (set uid or set gid)
+* t (sticky bit)
+
+### UMASK
+When files are created the program that creates can specify the initial permission setting. You can override that with umask. The umask is a set of prohibiting bits. There is a umask command that allows you to view and change the umask. For example, "umask 022" prohibits group write and other write on newly created files.
+
+### DISK PERFORMANCE
+Estadísticas rendimiento sistema (cpu, mem y disk) en tiempo real
+```
+vmstat 1
+hdparm -tT /dev/hda
+```
+
+### PARITY BITS
+A parity bit is a bit that is added to ensure that the number of bits with the value one in a set of bits is even or odd. Parity bits are used as the simplest form of error detecting code.
+
+```
+7 BITS        EVEN        ODD
+0000000 (0)     00000000 (0)     10000000 (1)
+1010001 (3)     11010001 (4)     01010001 (3)
+1101001 (4)     01101001 (4)     11101001 (5)
+```
+
+There are two variants of parity bits: **even parity** bit and **odd parity** bit. When using **even parity**, the parity bit is set to 1 if the number of ones in a given set of bits (not including the parity bit) is odd, making the number of ones in the entire set of bits (including the parity bit) even.
+
+Parity data is used by some RAID levels to achieve redundancy. If a drive in the array fails, remaining data on the other drives can be combined with the parity data (using the Boolean XOR function) to reconstruct the missing data.
+
+### EXT3
+* Extended attribute blocks and large inodes (EXT3_FEATURE_COMPAT_EXT_ATTR)
+* Online filesystem resize reservations (EXT3_FEATURE_COMPAT_RESIZE_INODE)
+* Hash-indexed directories (EXT3_FEATURE_COMPAT_DIR_INDEX)
+* Journal file/device present (EXT3_FEATURE_COMPAT_HAS_JOURNAL) (note: this feature *must* be set for ext3 to mount the filesystem)
+* File type in directory entries (EXT3_FEATURE_INCOMPAT_FILETYPE)
+* Journal recovery required (EXT3_FEATURE_INCOMPAT_RECOVER)
+* Reduced block group backups (EXT3_FEATURE_INCOMPAT_META_BG)
+* Reduced superblock backups (EXT3_FEATURE_RO_COMPAT_SPARSE_SUPER)
+* Files larger than 2GiB in size (EXT3_FEATURE_RO_COMPAT_LARGE_FILE)
+
+### EXT4
+Extended attribute blocks and large inodes (EXT3_FEATURE_COMPAT_EXT_ATTR)
+* Online filesystem resize reservations (EXT3_FEATURE_COMPAT_RESIZE_INODE)
+* Hash-indexed directories (EXT3_FEATURE_COMPAT_DIR_INDEX)
+* Journal file/device present (EXT3_FEATURE_COMPAT_HAS_JOURNAL) (not required for ext4 to mount the filesystem)
+* File type in directory entries (EXT3_FEATURE_INCOMPAT_FILETYPE)
+* Journal recovery required (EXT3_FEATURE_INCOMPAT_RECOVER)
+* Files allocated with extent format (EXT4_FEATURE_INCOMPAT_EXTENTS)
+* Support for more than 2^32 filesystem blocks (EXT4_FEATURE_INCOMPAT_64BIT)
+* Flexible block group metadata location (EXT4_FEATURE_INCOMPAT_FLEX_BG)
+* Reduced block group backups (EXT3_FEATURE_INCOMPAT_META_BG)
+* Reduced superblock backups (EXT3_FEATURE_RO_COMPAT_SPARSE_SUPER)
+* Files larger than 2GiB in size (EXT3_FEATURE_RO_COMPAT_LARGE_FILE)
+* Group descriptor checksums and sparse inode table (EXT4_FEATURE_RO_COMPAT_GDT_CSUM)
+* Over 32000 subdirectories (EXT4_FEATURE_RO_COMPAT_DIR_NLINK)
+* Nanosecond timestamps and creation time (EXT4_FEATURE_RO_COMPAT_EXTRA_ISIZE)
+* Files larger than 2TiB in size (EXT4_FEATURE_RO_COMPAT_HUGE_FILE)
+
+### Superblock
+Each file system is different and they have type like ext2, ext3 etc. Further each file system has size like 5 GB, 10 GB and status such as mount status. In short each file system has a superblock, which contains information about file system such as:
+* File system type
+* Size
+* Status
+* Information about other metadata structures
+If this information lost, you are in trouble (data loss) so Linux maintains multiple redundant copies of the superblock in every file system. This is very important in many emergency situation, for example you can use backup copies to restore damaged primary super block. Following command displays primary and backup superblock location on /dev/sda3:
+
+`# dumpe2fs /dev/hda3 | grep -i superblock`
+
+Output:
+```
+Primary superblock at 0, Group descriptors at 1-1
+Backup superblock at 32768, Group descriptors at 32769-32769
+Backup superblock at 98304, Group descriptors at 98305-98305
+Backup superblock at 163840, Group descriptors at 163841-163841
+Backup superblock at 229376, Group descriptors at 229377-229377
+Backup superblock at 294912, Group descriptors at 294913-294913
+```
+
+RAID
+RAID0
+RAID1
+RAID10
+RAID5
+RAID6
+
+### DOOR
+The doors subsystem is implemented as a user-space library with some kernel support, and relies heavily on threads. It is designed for low overhead, and the Solaris implementation uses some assembler code for maximum efficiency.
+Doors are created by server processes (which must use threads) and called by client processes. (It is possible for one process to both create and call a door.) When creating a door, the server must specify a server procedure, which will be called by the doors library on behalf of clients. Unlike most Remote procedure call systems, each door has only one server procedure. A server can "attach" a door to a file, enabling clients to connect to that door simply by opening that file. The `ls -l` command will then show the file with a **'type' **of **"D"** (not to be confused with "d" for a directory) — for example:
+`Drw--r--r-- 1 jmorrison dev 876 May 16 9:42 myfile`
+
+As well as representing a procedure, or a group of procedures, a door can represent a stateful data object, making it possible to pass references to such objects between processes. Such a door would typically take a tagged union as input data with each tag value denoting a different method.
+The doors system also provides a way for clients and servers to get information about each other. For example, a server can check the client's user credentials or process ID to decide whether the client is allowed to do something.
+The doors library normally creates and manages a pool of threads in the server process to handle calls, but it is possible to override this behaviour. The doors system does not provide any form of synchronization, but servers can use the normal thread-level synchronization primitives. Doors can be used to synchronize access to shared memory segments, allowing single-copy data transfer.[3]
+
+### DEVICE FILE
+In Unix-like operating systems, a device file or special file is an interface for a device driver that appears in a file system as if it were an ordinary file. There are also special files in MS-DOS and Microsoft Windows. They allow software to interact with a device driver using standard input/output system calls, which simplifies many tasks and unifies user-space I/O mechanisms.
+
+As with other special file types, the computer system accesses device nodes using standard system calls and treats them like regular computer files. Two standard types of device files exist, differentiated by the type of hardware with which they interface and the way the operating system processes input and output operations: character devices and block devices:
+
+**Character devices**
+Character special files or character devices relate to devices through which the system transmits data one character at a time by. (mouse, keyboard, etc)
+
+**Block devices**
+Block special files or block devices correspond with devices that move data in the form of blocks by, for example, fread. These device nodes interface the devices, such as hard disks, CD-ROM drives, flash drives and other addressable regions of memory.
+
