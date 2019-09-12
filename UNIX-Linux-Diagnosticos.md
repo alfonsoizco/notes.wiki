@@ -34,6 +34,24 @@ Te da un chorro y al final:
 
 `fstat -- file status`
 
+**Estado de memoria RAM usado por los procesos**
+
+El _inter-process communication status_ comando, ipcs, muestra la actual memoria compartida alocada asi como los PIDs de procesos que han accedido o alocado memoria.  
+
+```
+ipcs -m
+---- Segmentos memoria compartida ----
+key        shmid      propietario perms      bytes      nattch     estado      
+0x00000000 196608     alfonso    600        393216     2          dest         
+0x00000000 27754497   alfonso    600        393216     2          dest         
+0x00000000 262146     alfonso    600        393216     2          dest         
+0x00000000 294915     alfonso    600        393216     2          dest         
+```
+
+`ipcs -m –t` -> Muestra la ultima vez que ka memoria compartida fue accedida.
+`ipcs -m –p` -> Muestra los permisos de acceso.
+
+
 ### Logs
 Para incrementar el nivel de log de cualquier aplicación corriendo:
 
