@@ -18,6 +18,19 @@ _du -shc /dir/*.<ext>_
 
 http://en.wikipedia.org/wiki/Lsof
 
+**Ver detalles de un fichero**
+
+```
+$ stat migracion_arga
+  File: «migracion_arga»
+  Size: 1890            Blocks: 8          IO Block: 4096   fichero regular
+Device: 301h/769d       Inode: 4235303     Links: 1
+Access: (0644/-rw-r--r--)  Uid: ( 1000/    izco)   Gid: ( 1000/    izco)
+Access: 2008-09-30 10:37:14.000000000 +0200
+Modify: 2008-09-16 17:05:41.000000000 +0200
+Change: 2008-09-16 17:05:41.000000000 +0200
+```
+
 **Crear un archivo con fecha en el nombre:** 
 
 `touch archivo.\`date +%T\` `
