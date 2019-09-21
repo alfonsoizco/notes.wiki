@@ -730,3 +730,14 @@ Tambien te permite convertir a otros formatos (MAC, ISO, etc)
 **Crear un fichero de 10 MB:**
 
 `dd if=/dev/zero of=/home/izco/DOWNLOAD/bigone.txt bs=1M count=10 conv=ascii`
+
+**CONVERTIR UN MENSAJE DE UNIX FORMAT A DOS Y VICEVERSA**
+
+este paquete te permite convertir de un formato a otro.
+
+`aptitude install tofrodos`
+
+para pasar de unix2msdos
+
+`todos -u fichero`
+
