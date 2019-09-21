@@ -593,6 +593,108 @@ Y en ese fichero metes los servidores de autentificación:
 <radiusserver3>:1645 arsecret 1 1
 ```
 
+### CMD PROCESOS
+
+#### PSTREE
+Muestra los procesos en árbol por orden de arranque (siguiendo los runlevels) y en branches los procesos lanzados por procesos (dependientes)
+
+pstree [pid or username]
+* -l: long
+* -p: muestra el PID de los procesos
+* -u: muestra el dueño de los procesos.
+
+ver los procesos del usuario alfonso
+
+`pstree alfonso`
+
+#### PS
+Ver procesos de usuario alfonso con detalle:
+
+`ps -U alfonso -lf`
+
+Ver detalles de 1 proceso:
+
+`ps -p 2991 -lw`
+
+Ver todos los procesos con información extendida:
+
+`ps -elf`
+
+Listar los procesos con unas opciones (columnas) concretas:
+
+`ps -eo pid,tt,user,fname,tmout,f,wchan`
+
+Imprimir los IDs de los procesos del programa syslogd:
+
+`ps -C syslogd -o pid=`
+
+Ver todos los procesos y los threads:
+
+`ps -eLf`
+
+Ver los procesos y threads de la aplicación rhythmbox:
+
+`ps -Lf -C rhythmbox`
+
+#### FUSER
+ver el PID de proceso que esta usando este fichero:
+
+`fuser /tmp/.esd-1000/socket`
+
+Matar el proceso que accede a un fichero:
+
+`fuser -k /tmp/.esd-1000/socket`
+
+Muestra todos los procesos que están accediendo a ese directorio:
+
+`fuser -m /path/mount`
+
+Matar todos los procesos que estan accediendo a la partición montada en /home:
+
+`fuser -km /home`
+
+#### LSOF
+List ficheros abiertos. Por defecto lista todos lod cicheros abiertos por todos los procesos activos. 
+
+Lista solo los ficheros abiertos por un usuario:
+
+`lsof -u username`
+
+Ver unicamente sockets abiertos y los procesos que los han abierto:
+
+`lsof -U`
+
+Listar los sockets abiertos por procesos de alfonso:
+
+`lsof -a -U -u alfonso`
+
+Listar todos los ficheros de red IPv4 (sockets) usados por el proceso con el PID 1234:
+
+`lsof -i 4 -a -p 1234`
+
+#### PMAP
+Detalles del proceso como librerias que esta usando, posición en memoria, variables de ejecucion, etc
+
+`pmap -d <pid>`
+
+### MATAR PROCESOS
+pkill <name proc>
+killall <name proc>
+
+#### PGREP
+Encontrar procesos por nombre de fichero
+
+`pgrep  <name>`
+
+Lista los pids:
+
+`pgrep -l <name>` 
+
+Informacion del proceso a través el fs:
+
+`/proc/<pid>/`
+
+
 ***
 
 **Matar un proceso que ha estado corriendo mas de una semana:**
