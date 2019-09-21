@@ -713,3 +713,7 @@ Tambien te permite convertir a otros formatos (MAC, ISO, etc)
 **Hacer un loop en 3 servidores. Te conectas a cada servidor por ssh (no password porque tienes la cable publica exportada a las maquinas) y haces un exim -bpc (para ver la cantidad de correo enclado por exim)**
 
 `$ while true ; do sleep 5; for i in host1 host2 host3; do ssh $i "hostname; exim -bpc"; done; done`
+
+**Crear un fichero de 10 MB:**
+
+`dd if=/dev/zero of=/home/izco/DOWNLOAD/bigone.txt bs=1M count=10 conv=ascii`
