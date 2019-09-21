@@ -10,9 +10,6 @@ Para ver los procesos y lo que consumen en tiempo real
 
 * Una vez dentro hacer Mayus+f y te dice porque quieres ordenar los procesos.
 
-
-### CMD PROCESOS
-
 #### PSTREE
 Muestra los procesos en árbol por orden de arranque (siguiendo los runlevels) y en branches los procesos lanzados por procesos (dependientes)
 
