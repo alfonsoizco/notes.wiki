@@ -73,6 +73,23 @@ $ mount /mnt/webcounter
 $ chown -R www-data:www-data /mnt/webcounter 
 ```
 
+#### RAID por software - MD
+
+El software que se usa es mdadm. Se usa para crear modificar, monitorizar y chequear el estado de los raid creados.
+Te permite correrlo como demonio y que monitorice el raid. Si pasa algo se puede configurar para que ejecute algun
+programa.
+
+Ver informacion acerca del raid1 de la particion /dev/md0):
+
+`mdadm --misc --query /dev/md0`
+
+Chequear el estado del raid:
+* --test        -t   : exit status 0 if ok, 1 if degrade, 2 if dead, 4 if missing
+
+`mdadm --misc --test /dev/md0`
+
+Mas información sobre como va el sw:
+http://www.linuxmanpages.com/man8/mdadm.8.php
 
 # Conceptos
 
