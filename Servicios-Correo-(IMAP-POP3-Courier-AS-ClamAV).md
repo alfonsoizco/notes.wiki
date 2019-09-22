@@ -77,4 +77,9 @@ sieve
 > quit
 
 ```
+## COMANDOS
+
+#### COMO SACAR EL NUMERO DE CORREO SALIENTE POR HOST DE EXIM:
+
+`grep "<=" /var/log/mail/smtp/outbound/exim-main.log.1 | grep -v "<>" | sed 's/.*H=//' | sed 's/I=.*//' | awk '{ print $NF ","  }' | sort -n | uniq -c | sort -rn | less`
 
