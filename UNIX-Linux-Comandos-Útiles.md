@@ -741,3 +741,9 @@ para pasar de unix2msdos
 
 `todos -u fichero`
 
+#### HTOP
+
+Este comando es un top que te muestra la carga por CPU. Ademas lo hace de forma grafica con lo que resulta mas rapido.
+
+
+
