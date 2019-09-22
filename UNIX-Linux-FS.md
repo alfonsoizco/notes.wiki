@@ -303,3 +303,26 @@ Character special files or character devices relate to devices through which the
 **Block devices**
 Block special files or block devices correspond with devices that move data in the form of blocks by, for example, fread. These device nodes interface the devices, such as hard disks, CD-ROM drives, flash drives and other addressable regions of memory.
 
+### SISTEMAS DE FICHEROS MAYORES DE 2TB. FDISK - GPT
+
+fdisk no permite crear particiones mayores de 2TB. Para hacerlo hay que usar una tipo de particion table llamada GPT. GPT tiene que estar incluido en el kernel.
+
+1. Si esta incluido en el kernel entonces usas el comando parted para formatear el disco:
+
+`parted /dev/sdx`
+
+2. Crear una tabla de particiones GPT disklabel:
+
+`mklabel gpt`
+
+3. Crear particiones de 3TB:
+
+`mkpart primary 0 3001G`
+
+4. Salir y salvar cambios:
+
+`quit`
+
+5. Usa mkfs para formatear el FS de la particion:
+
+`mkfs.ext3 /dev/sdx1`
