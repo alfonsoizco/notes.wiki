@@ -105,9 +105,12 @@ El objetivo es que cuando un usuario con acceso a una maquina no pueda ejecutar 
 Para ellos.
 1. Crea el usuario como siempre (incluyendo password). 
 2. Ejecuta este comando reemplazando 'username' por el usuario real: 
+
 `root@host # usermod -s /usr/lib/sftp-server username`
+
 3. Cambia la terminal del usuario a sftp-server.
 4. El último paso es anadir `/usr/lib/sftp-server` a `/etc/shells` para convertir ese programa en una shell valida:
+
 `root@host # echo '/usr/lib/stfp-server' >> /etc/shells`
 
 Ahora el usuario solo puede acceder a la maquina con SFTP.
