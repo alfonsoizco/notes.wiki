@@ -751,5 +751,16 @@ para pasar de unix2msdos
 
 Este comando es un top que te muestra la carga por CPU. Ademas lo hace de forma grafica con lo que resulta mas rapido.
 
+#### Gestion de librerias. ldd
+
+1. Si instalas un paquete y te dice que no encuentra una libreria localizacala con `locate`.
+
+2. Despues puedes ver si el ejecutable que falla no encuentra la libreria con:
+
+`ldd <pathEjecutable>` - Ahi te lista las librerias que necesita el ejecutable y si no encuentra alguna.
+
+3. Ejecutas este comando para que el OS relinque las librerias que hay en el sistema:
+
+`ldconfig`
 
 
