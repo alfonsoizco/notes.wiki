@@ -29,7 +29,6 @@ En jumphost:
 Una vez hecho esto, configuramos la conexión de mysql-query-browser
 para que se conecte a 127.0.0.1 con el user/pass del servidor de  mysql de la nsa.
 
-
 ### Crear un tunel SSH para salir a internet por un servidor remoto:
 
 `ssh -D 8888 -f -C -q -N user@server`
@@ -99,3 +98,16 @@ Y asociar a esa clave la ejecución de un comando en el servidor remoto:
 
 `command="/usr/bin/sudo -u root /home/provisioner/test" ssh-dss AAAAB3NzaC1kc(...)= <usuario>@<server>`
 
+### Como forzar a los usuarios a usar únicamente SFTP sobre ssh en vez de sh
+
+El objetivo es que cuando un usuario con acceso a una maquina no pueda ejecutar comandos (sh en la terminal).
+
+Para ellos.
+1. Crea el usuario como siempre (incluyendo password). 
+2. Ejecuta este comando reemplazando 'username' por el usuario real: 
+`root@host # usermod -s /usr/lib/sftp-server username`
+3. Cambia la terminal del usuario a sftp-server.
+4. El último paso es anadir `/usr/lib/sftp-server` a `/etc/shells` para convertir ese programa en una shell valida:
+`root@host # echo '/usr/lib/stfp-server' >> /etc/shells`
+
+Ahora el usuario solo puede acceder a la maquina con SFTP.
