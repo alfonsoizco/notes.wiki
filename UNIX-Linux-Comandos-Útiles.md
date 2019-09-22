@@ -582,6 +582,12 @@ En vez de a otra maquina a otro sitio del equipo:
 * `time` -> command para ver cuanto tarda.
 * `cat > </dst/path/dir>.tar.bz2` -> se ejecuta en la maquina de destino y lo que hace es cojer el flujo de info (el fichero comprimido) y lo vuelca en un fichero.
 
+**Exportar un fichero comprimido desde un servidor a otro con ssh**
+
+`tar c /path/file | bzip2 | ssh -p 22 <username>@<host> "cat > file.tar.bz2"`
+
+#### strings
+
 **Leer dentro de un fichero compilado .so o binario**
 
 `strings /usr/local/libexec/apache/libphp4.so`
