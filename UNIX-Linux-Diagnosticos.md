@@ -69,7 +69,8 @@ Matar todos los procesos que estan accediendo a la partición montada en /home:
 `fuser -km /home`
 
 #### LSOF
-List ficheros abiertos. Por defecto lista todos lod cicheros abiertos por todos los procesos activos. 
+
+Listar ficheros abiertos. Por defecto lista todos los ficheros abiertos por todos los procesos activos. 
 
 Lista solo los ficheros abiertos por un usuario:
 
@@ -93,10 +94,13 @@ Detalles del proceso como librerias que esta usando, posición en memoria, varia
 `pmap -d <pid>`
 
 ### MATAR PROCESOS
-pkill <name proc>
-killall <name proc>
+
+`pkill <name proc>`
+
+`killall <name proc>`
 
 #### PGREP
+
 Encontrar procesos por nombre de fichero
 
 `pgrep  <name>`
@@ -208,3 +212,25 @@ Para incrementar el nivel de log de cualquier aplicación corriendo:
 Para bajar el nivel de log:
 
 `kill -USR2 \`cat /var/run/aplicacion.pid\``
+
+#### AJUSTAR Y/O AMPLIAR SWAP
+
+Puedes crear una memoria swap en un fichero o en una partición.
+
+`mkswap /dev/sdx o /path/fichero`
+
+Después tienes que activar la memoria nueva.
+
+`swapon /dev/sdx o /path/fichero`
+
+Puedes crear varios swaps con `swapon -a`
+
+Para usar un fichero como swap no tiene que tener espacios. Lo tienes que crear asi:
+
+`dd if=/dev/zero of=swapfile bs=1024 count=65536`
+
+`/proc/sys/vm/swappiness` (lo puedes poner en **sysctl.conf**)
+El valor es entre **0 (no usar swap)** y **100 (usar mucho la swap)**
+
+http://linux.die.net/man/8/mkswap
+https://www.linux.com/news/software/applications/8208-all-about-linux-swap-space
