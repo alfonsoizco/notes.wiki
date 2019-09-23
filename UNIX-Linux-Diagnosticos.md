@@ -75,19 +75,20 @@ vg0-Home          0.00     0.00    0.02    0.57     1.13     4.54     9.62     0
 vg0-Opt           0.00     0.00    0.01    0.20     0.11     1.58     8.29     0.00    1.87   0.57   0.01
 ```
 
-**%util**: Cuanto tiempo el dispositivo de amacenamiento ha estado ocupando realizando tareas.
-**svctm:** Cuando el dispositivo esta ocupado escribiendo (operartciones IO), como de rápido responde. 
-       Cuanto menos carga tenga el sistema, mayor sera el valor de svctm. (Debido a que hay menos peticiones pendientes, el tiempo promedio, estadisticamente hablando, en responder se incrementa).
-**await:** Como de rapido las peticiones son procesadas. Es un valor promedio, cuanto tiempo le lleva al dispositivo servir una peticion, una vez que la peticion esta en la cola del dispositivo, hasta el final "OK". Bajo = Bueno, Alto = Malo 
-**avgqu-sz:** MUY MUy Muy importante valor! – Cuantas peticiones hay en la cola de peticiones.
-          **Bajo** = O el sistema no tiene carga, o tiene serialized I/O (compartimentado) y no puede utilizar el sistema de almacenamiento adecuadamente.  
-          **Alto** = Tus applicaciones han escalado hasta el punto de cargar el sistema de I/Os. 
-          Si el tamaño de la cola iguala el numero de discos significa que todos los discos estan ocupados. 
-          Si el tamaño de la cola es mayor que el numero de discos significa que el rendimiento de tu sistema se esta viendo afectado en tiempos de respuesta del disco.  
-**avgrq-sz:** Media de tamaño de petición.
-**wsec/s & rsec/s:** Sectors read and written per second. Divide by 2048, and you’ll get megabytes per second.
-**r/s & w/s:** Read and write requests per second. 
-**rrqm/s & wrqm/s:** How many requests were merged by block layer. In ideal world, there should be no merges at I/O level, because applications would have done it ages ago. 
+* **%util**: Cuanto tiempo el dispositivo de almacenamiento ha estado ocupando realizando tareas.
+* **svctm:** Cuando el dispositivo esta ocupado escribiendo (operaciones IO), como de rápido responde. Cuanto menos carga tenga el sistema, mayor sera el valor de svctm. (Debido a que hay menos peticiones pendientes, el tiempo promedio, estadisticamente hablando, en responder se incrementa).
+* **await:** Como de rápido las peticiones son procesadas. Es un valor promedio, cuanto tiempo le lleva al dispositivo servir una petición, una vez que la petición esta en la cola del dispositivo, hasta el final "OK". 
+** Bajo = Bueno
+** Alto = Malo 
+* **avgqu-sz:** MUY MUy Muy importante valor! – Cuantas peticiones hay en la cola de peticiones.
+**         **Bajo** = O el sistema no tiene carga, o tiene serialized I/O (compartimentado) y no puede utilizar el sistema de almacenamiento adecuadamente.  
+**         **Alto** = Tus aplicaciones han escalado hasta el punto de cargar el sistema de I/Os. 
+**          Si el tamaño de la cola iguala el numero de discos significa que todos los discos estan ocupados. 
+**          Si el tamaño de la cola es mayor que el numero de discos significa que el rendimiento de tu sistema se esta viendo afectado en tiempos de respuesta del disco.  
+* **avgrq-sz:** Media de tamaño de petición.
+* **wsec/s & rsec/s:** Sectors read and written per second. Divide by 2048, and you’ll get megabytes per second.
+* **r/s & w/s:** Read and write requests per second. 
+* **rrqm/s & wrqm/s:** How many requests were merged by block layer. In ideal world, there should be no merges at I/O level, because applications would have done it ages ago. 
                  Ideals differ though, for others it is good to have kernel doing this job, so they don’t have to do it inside application. 
                  Quite often there will be way less merges, because applications which tend to write adjacent blocks, also tend to wait after every write 
 
