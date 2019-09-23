@@ -1,3 +1,117 @@
+## IOPs. Acceso a disco
+
+#### MONITORIZAR CARGA IOS SERVIDOR EN TIEMPO REAL: VMSTAT & HDPARM & IOSTAT & IPTOP
+
+##### VMSTAT
+
+Ver la carga de acceso a disco en tiempo real: vmstat
+
+```
+# vmstat
+procs -----------memory---------- ---swap-- -----io---- --system-- -----cpu-----
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st
+ 0  0  22100 684972 232268 2354016    0    0     0     4    2    2  1  1 97  0  0
+```
+
+Los campos mostrados en relación a los a **procesos** son:
+
+* **r**: El número de procesos ejecutables esperando para acceder al CPU.
+* **b**: El número de procesos en un estado dormido continuo.
+
+Los campos relacionados a la **memoria** son:
+
+* **swpd**: La cantidad de memoria utilizada.
+* **free**: La cantidad de memoria libre.
+* **buff**: La cantidad de memoria utilizada por las memorias intermedias.
+* **cache**: La cantidad de memoria utilizada como caché de páginas.
+
+Los campos relacionados a **swap** son:
+
+* **si**: La cantidad de memoria intercambiada desde el disco.
+* **so**: La cantidad de memoria intercambiada hacia el disco.
+
+Los campos relacionados con **E/S** (IOPs) son:
+
+* **bi**: Los bloques enviados a un dispositivo de bloques.
+* **bo**: Los bloques recibidos desde un dispositivo de bloques.
+
+Los campos relacionados al **sistema** son:
+
+* **in**: El número de interrupciones por segundo.
+* **cs**: El número de cambios de contexto por segundo.
+
+Los campos relacionados al **CPU** son:
+
+* **us**: El porcentaje de tiempo que el CPU ejecutó código de nivel del usuario.
+* **sy**: El porcentaje de tiempo que el CPU ejecutó código de nivel del sistema.
+* **id**: El porcentaje de tiempo que el CPU estaba desocupado.
+* **wa**: Esperas de E/S (IOPs).
+
+##### HDPARM
+
+Otra opcion es testear el rendimiento de un disco:
+
+`hdparm -tT /dev/hda`
+
+##### IOSTATS
+
+iostat te da estadísticas de acceso a disco (ios)
+
+```
+# iostat -xN
+Linux 2.6.32-504.8.1.el6.x86_64 (hit-web04.sth.basefarm.net)    04/29/15        _x86_64_        (4 CPU)
+
+avg-cpu:  %user   %nice %system %iowait  %steal   %idle
+          21.99    0.00    2.57    0.03    0.00   75.41
+
+Device:         rrqm/s   wrqm/s     r/s     w/s   rsec/s   wsec/s avgrq-sz avgqu-sz   await  svctm  %util
+sda               0.01    45.62    0.12    2.54     5.45   385.32   146.77     0.01    2.63   0.97   0.26
+vg0-Root          0.00     0.00    0.03    0.08     1.11     0.63    15.82     0.00   12.34   0.84   0.01
+vg0-Swap          0.00     0.00    0.01    0.01     0.05     0.09     8.00     0.00   21.14   0.81   0.00
+vg0-Local         0.00     0.00    0.01    0.00     0.41     0.00    32.91     0.00    2.41   1.71   0.00
+vg0-Var           0.00     0.00    0.01   38.16     0.94   305.27     8.02     0.14    3.62   0.03   0.11
+vg0-VarLog        0.00     0.00    0.02    9.15     1.53    73.20     8.15     0.08    9.25   0.13   0.12
+vg0-Home          0.00     0.00    0.02    0.57     1.13     4.54     9.62     0.08  132.06   0.14   0.01
+vg0-Opt           0.00     0.00    0.01    0.20     0.11     1.58     8.29     0.00    1.87   0.57   0.01
+```
+
+**%util**: Cuanto tiempo el dispositivo de amacenamiento ha estado ocupando realizando tareas.
+**svctm:** Cuando el dispositivo esta ocupado escribiendo (operartciones IO), como de rápido responde. 
+       Cuanto menos carga tenga el sistema, mayor sera el valor de svctm. (Debido a que hay menos peticiones pendientes, el tiempo promedio, estadisticamente hablando, en responder se incrementa).
+**await:** Como de rapido las peticiones son procesadas. Es un valor promedio, cuanto tiempo le lleva al dispositivo servir una peticion, una vez que la peticion esta en la cola del dispositivo, hasta el final "OK". Bajo = Bueno, Alto = Malo 
+**avgqu-sz:** MUY MUy Muy importante valor! – Cuantas peticiones hay en la cola de peticiones.
+          **Bajo** = O el sistema no tiene carga, o tiene serialized I/O (compartimentado) y no puede utilizar el sistema de almacenamiento adecuadamente.  
+          **Alto** = Tus applicaciones han escalado hasta el punto de cargar el sistema de I/Os. 
+          Si el tamaño de la cola iguala el numero de discos significa que todos los discos estan ocupados. 
+          Si el tamaño de la cola es mayor que el numero de discos significa que el rendimiento de tu sistema se esta viendo afectado en tiempos de respuesta del disco.  
+**avgrq-sz:** Media de tamaño de petición.
+**wsec/s & rsec/s:** Sectors read and written per second. Divide by 2048, and you’ll get megabytes per second.
+**r/s & w/s:** Read and write requests per second. 
+**rrqm/s & wrqm/s:** How many requests were merged by block layer. In ideal world, there should be no merges at I/O level, because applications would have done it ages ago. 
+                 Ideals differ though, for others it is good to have kernel doing this job, so they don’t have to do it inside application. 
+                 Quite often there will be way less merges, because applications which tend to write adjacent blocks, also tend to wait after every write 
+
+##### IOTOP
+
+Es un top de los procesos que estan accediendo a disco. Lo mas rapido:
+
+```
+Total DISK READ :       0.00 B/s | Total DISK WRITE :       2.64 M/s
+Actual DISK READ:       0.00 B/s | Actual DISK WRITE:      50.82 M/s
+  TID  PRIO  USER     DISK READ  DISK WRITE  SWAPIN     IO>    COMMAND
+ 3121 be/4 hit-http    0.00 B/s  942.24 K/s  0.00 %  0.78 % java -Dorg.apache.activemq.UseDedicatedTaskRun…
+ 2809 be/4 mongod      0.00 B/s   75.77 K/s  0.00 %  0.03 % mongod -f /etc/mongod.conf
+ 3120 be/4 hit-http    0.00 B/s   72.48 K/s  0.00 %  0.01 % java -Dorg.apache.activemq.UseDedicatedTaskRun…
+ 3003 be/4 apache      0.00 B/s    0.00 B/s  0.00 %  0.00 % java -Dnop -Djava.util.logging.manager=org.apa…
+24940 be/4 mongod      0.00 B/s    3.29 K/s  0.00 %  0.00 % mongod -f /etc/mongod.conf
+```
+
+#### PIDSTAT
+
+Te da estadisticas de un proceso en concreto.
+
+`pidstat -p <pid>`
+
 ## Procesos
 
 Para ver los procesos que se están ejecutando y sus forks en arbol:
