@@ -59,7 +59,7 @@ iostat te da estadísticas de acceso a disco (ios)
 
 ```
 # iostat -xN
-Linux 2.6.32-504.8.1.el6.x86_64 (hit-web04.sth.basefarm.net)    04/29/15        _x86_64_        (4 CPU)
+Linux 2.6.32-504.8.1.el6.x86_64 (hostname)    04/29/15        _x86_64_        (4 CPU)
 
 avg-cpu:  %user   %nice %system %iowait  %steal   %idle
           21.99    0.00    2.57    0.03    0.00   75.41
