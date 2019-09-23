@@ -196,6 +196,10 @@ Antes de recurrir a estas instrucciones es recomendable que los usuarios ejecute
 
 http://bjdean.id.au/wiki/LinuxMemoryManagement
 
+**Listar Procesos que están usando SWAP:**
+
+`for i in `ps axo pid`; do if [ -r /proc/$i/smaps ]; then /bin/awk ' ~ /Swap\:/ {SUM += } END {if(SUM>0) print FILENAME,SUM,"kb"}' /proc/$i/smaps; fi; done`
+
 ## Logs
 Para incrementar el nivel de log de cualquier aplicación corriendo:
 
