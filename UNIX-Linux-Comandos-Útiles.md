@@ -772,5 +772,23 @@ Este comando es un top que te muestra la carga por CPU. Ademas lo hace de forma 
 * `ls -lt` -> Mostrar ficheros ordenados por fecha.
 * `ls -R` -> Hace un ls recursivo. Lista dirs y ficheros que haya dentro.
 
+#### COPIAR Y PEGAR UN FICHERO GRANDE
+
+Lo que haces es comprimir el fichero con gzip y lo pasas a base64 para que sea copiable.
+
+1. `cat ems.html | gzip | base64`
+2. Lo copias.
+3. Despues te vas a donde quieres compiarlo y haces le paso inverso, decodificarlo de base64 a gzip y descomprimirlo. En realidad abres un pipe para copiar el contenido de tu buffer y lo redireccionas al fichero que quieres:
+
+`(base64 -d | gunzip) << EOF > /tmp/ems.html`
+
+4. Pegas el contenido, un salto de liena y pegas EOF.
+
+
+#### DIFF: COMO GENERAR UN FICHERO PATCH Y APLICARLO
+
+Generar el diff:
+
+`diff -cB file.current file.new > file`
 
 
