@@ -326,3 +326,18 @@ fdisk no permite crear particiones mayores de 2TB. Para hacerlo hay que usar una
 5. Usa mkfs para formatear el FS de la particion:
 
 `mkfs.ext3 /dev/sdx1`
+
+### LVM: LOGICAL VOLUMES
+
+Listar todos los phisical volumens y ver a que vg pertenecen:
+
+`pvscan`
+
+Si montas por iscsi o nfs un volumen que tiene configurados LVMs no los reconocera (aunque pvscan si los vea)
+
+Physical Volume (PV) no será reconocido hasta que lo añadas a un Volume Group (VG).
+
+`vgextend recordings /dev/sdg1`
+
+LVM no es un sistema de fs de clusterización, pero tiene opciones para hacerlo clusterizable.
+
