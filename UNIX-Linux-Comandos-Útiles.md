@@ -763,4 +763,14 @@ Este comando es un top que te muestra la carga por CPU. Ademas lo hace de forma 
 
 `ldconfig`
 
+#### LS
+
+* `ls -d */` -> listar únicamente directorios.
+* `ls -1` -> es que ponga la salida en 1 columna. 
+* `ls -l` -> Long.
+* `ls -la` -> te muestra los ficheros ocultos tambien.
+* `ls -lt` -> Mostrar ficheros ordenados por fecha.
+* `ls -R` -> Hace un ls recursivo. Lista dirs y ficheros que haya dentro.
+
+
 
