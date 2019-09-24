@@ -1,3 +1,48 @@
+## Troubleshootingh de Applicación: STRACE
+
+Te permite ver todos los detalles de ejecución de un proceso.
+
+`strace -s1024 -ff -tt -o /tmp/phptrace -p 29431`
+
+* -s es la longitud de cada linea.
+* -t tiempo entre tareas.
+* -T tiempo que tarda cada tarea.
+* -p pid
+* -f fork
+* -o output file
+* -e es para seguir unicamente lo que hace una de las tareas (system call) dentro del proceso. `strace -e trace=stat64 <command>`
+
+`strace -o /tmp/varnish.start -f -t /etc/init.d/varnish start foo`
+
+Puedes ver en una tabla un resumen de lo que hace y el status del proceso. Esto es útil comparando el mismo proceso en un servidor sano y otro enfermo.
+
+`strace -c <command>`
+
+Puedes averiguar que significa cada tarea (system call) con **apropos** o **man 2**:
+
+* `apropos read `
+* `man 2 read`
+* `apropos write`
+* `man 2 write`
+* `apropos etc`
+* `man 2 etc`
+
+http://www.dedoimedo.com/computers/strace.html
+`man strace`
+
+Hacer un strace de todos los procesos de apache a la vez:
+
+`strace -s1024 -ff -tt -o /tmp/httpdtrace $(pidof httpd |sed 's/\([0-9]*\)/\-p \1/g') `
+
+En caso de que el proceso necesite la descripción completa:
+
+`strace -s1024 -ff -tt -o /tmp/httpdtrace $(ps -elf | grep "pool vss-vsp" | grep -v grep | awk '{ print "-p " }' ORS=' ')`
+
+Hacer un strace especificando las llamadas al sys que quieres ver:
+
+`strace -s1024 -ff -tt -e open,poll,select,connect,recvfrom,sendto,read,write -o /tmp/phptrace -p 6959`
+
+
 ## IOPs. Acceso a disco
 
 #### MONITORIZAR CARGA IOS SERVIDOR EN TIEMPO REAL: VMSTAT & HDPARM & IOSTAT & IPTOP
