@@ -791,4 +791,20 @@ Generar el diff:
 
 `diff -cB file.current file.new > file`
 
+#### LESS
 
+Como ir a una linea especifica:
+
+`less +100g bigfile.txt`
+
+Como mostrar el numero de linea:
+
+`less -N fichero`
+
+Como hacer busquedas en case insensitive:
+
+`less -i fichero`
+
+Ir al inicio del documento:
+
+`"Home"`
