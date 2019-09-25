@@ -438,3 +438,40 @@ https://www.linux.com/news/software/applications/8208-all-about-linux-swap-space
 
 * **SIGSEGV: ** segmentation fault -> A segmentation fault (often shortened to segfault), bus error, or access violation is generally an attempt to access memory that the CPU cannot physically address. It occurs when the hardware notifies an operating system about a memory access violation. The OS kernel will in response usually perform some corrective action, such as sending the offending process a signal, terminating it, or causing it to dump core. In some circumstances it is possible for processes to request they be allowed to recover on their own, by installing a custom signal handler.
 
+## PERFORMANCE 
+
+### PROFILING
+
+Puedes ver como se comporta el sistema o una aplicacion en el sistema:
+* `linux-tools-common` en ubuntu 
+* `linux-base` en debian 
+* `perf-utils` en archlinux 
+* `perf` en redhat/fedora
+
+Para sacar estadisticas de un proceso:
+
+`sudo perf stat -p 11902 -r 10`
+
+Para sacar las estadisticas de algo que ejecutas:
+
+`perf stat -B dd if=/dev/zero of=/dev/null count=1000000`
+
+Para ver solo uno de los elementos medidos:
+
+`perf stat -e cycles dd if=/dev/zero of=/dev/null count=100000`
+
+Para sacar eventos que suceden en hardware.
+
+`perf list `
+
+Para grabar datos de procesos y threads:
+
+`perf record <proc>`
+
+Graba los datos en un fichero llamado .data. Con -o puedes definir el fichero.
+
+Ves las estadisiticas del fichero asi:
+
+`perf report -D -i perf.data`
+
+https://perf.wiki.kernel.org/index.php/Tutorial#Live_analysis_with_perf_top
