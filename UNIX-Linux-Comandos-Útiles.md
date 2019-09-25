@@ -418,6 +418,13 @@ Dividir el fichero slapcat.ldif en ficheros de 3 MB con nombre "piece_" ordenado
 
 `forsplit -b 3m -a 3 slapcat.ldif piece_`
 
+Como dividir un fichero con muchas lineas en varios ficheros con 6 lineas en cada fichero:
+
+`split -l6 /tmp/test.lst /tmp/test.lst_`
+
+Generara estos ficheros:
+/tmp/test.lst_aa  /tmp/test.lst_ab  /tmp/test.lst_ac
+
 ### GREP
 
 **Busca en todo el directorio y subdiretorios desde donde estoy un texto y muestra una lista de los ficheros.**
