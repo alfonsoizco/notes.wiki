@@ -318,7 +318,7 @@ key        shmid      propietario perms      bytes      nattch     estado
 0x00000000 294915     alfonso    600        393216     2          dest         
 ```
 
-`ipcs -m –t` -> Muestra la ultima vez que ka memoria compartida fue accedida.
+`ipcs -m –t` -> Muestra la ultima vez que la memoria compartida fue accedida.
 `ipcs -m –p` -> Muestra los permisos de acceso.
 
 **Te lista los ficheros abiertos, los bloques de memoria ram usados**
@@ -374,6 +374,26 @@ http://bjdean.id.au/wiki/LinuxMemoryManagement
 **Listar Procesos que están usando SWAP:**
 
 `for i in `ps axo pid`; do if [ -r /proc/$i/smaps ]; then /bin/awk ' ~ /Swap\:/ {SUM += } END {if(SUM>0) print FILENAME,SUM,"kb"}' /proc/$i/smaps; fi; done`
+
+#### OOM KILLER
+
+Cuando el kernel no puede alocar mas memoria inicia un proceso llamado oom killer que matara procesos para liberar memoria.
+
+Puedes ajustar el kernel para que reinicie la maquina si esta sin memoria:
+```
+sysctl vm.panic_on_oom=1
+sysctl kernel.panic=X (numero de segundos que tiene que esperar antes de rebotar)
+echo "vm.panic_on_oom=1" >> /etc/sysctl.conf
+echo "kernel.panic=X" >> /etc/sysctl.conf
+```
+Puedes deshabilitarlo (no recomendado) con estos parametros:
+```
+sysctl vm.overcommit_memory=2
+echo "vm.overcommit_memory=2" >> /etc/sysctl.conf
+```
+
+http://linux-mm.org/OOM_Killer
+http://www.oracle.com/technetwork/articles/servers-storage-dev/oom-killer-1911807.html
 
 ## Logs
 Para incrementar el nivel de log de cualquier aplicación corriendo:
