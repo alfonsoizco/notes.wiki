@@ -852,4 +852,14 @@ The General Colorizer tool añade color a la salida de cualquier comando para ha
 
 `# cat /proc/cpuinfo | grep -c "^processor"`
 
+#### CHECKSUM
+
+Para averiguar si dos ficheros son iguales.
+
+```
+cksum file1
+cksum file2
+```
+
+Tienen que darte el mismo valor.
 
