@@ -1,3 +1,9 @@
+#### OBTENER LA MEMORIA REAL (RES) OCUPADA POR HTTPD
+
+`for i in `pgrep httpd` ; do pmap -x $i | grep "^total kB" | awk '{ print  }'; done | awk '{s+=} END {print s}'`
+
+* pmap -x para extraer la memoria. Extraes RES y haces un sumatorio con awk.
+
 #### MONITOR IN REAL TIME NUMBER APACHE CONNECTIONS
 
 `netstat -puntal | grep apache2 | awk '{ print  }' | cut -d: -f1 |sort | uniq -c`
