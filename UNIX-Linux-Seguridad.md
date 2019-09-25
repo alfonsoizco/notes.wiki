@@ -232,3 +232,23 @@ chmod 777 datos
 
 concede permisos de lectura, escritura y ejecución sobre 
 el fichero datos, a todos los usuarios. 
+
+### DETECTAR UN DoS
+
+Los hackers establecen un alto numero de conexiones simultaneas contra el puerto hasta alcanzar el máximo numero de conexiones permitidas.
+
+El numero de conexiones esta controlada por un modulo de kernel llamado `ip_conntrack iptables`.
+
+Para diagnosticar estos ataques puedes mirar este fichero que es el contador de conexiones:
+
+`cat /proc/sys/net/ipv4/netfilter/ip_conntrack_count`
+
+Para ver la tabla entera de conexiones (con la info de donde vienen las conexiones)
+
+`cat /proc/net/ip_conntrack`
+
+Para ver la capacidad del máximo numero de conexiones:
+
+`cat /proc/sys/net/ipv4/netfilter/ip_conntrack_max`
+
+http://timanovsky.wordpress.com/2009/04/10/tuning-linux-firewall-connection-tracker-ip_conntrack/
