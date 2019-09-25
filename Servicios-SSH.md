@@ -114,3 +114,12 @@ Para ellos.
 `root@host # echo '/usr/lib/stfp-server' >> /etc/shells`
 
 Ahora el usuario solo puede acceder a la maquina con SFTP.
+
+### Acceder al dir de un grupo de servidores  y ejecutar un comando en cada servidor:
+
+`for i in 01 02 03; do ssh root@host$i "( cd /etc/httpd/dominio.net\:443/ssl/ca/ ; ln -s Thawte-SSL-CA-Bundle.chain dominio )" ; done`
+
+Los comandos van entre "( cd dir ; exec command )"
+
+* _Nota: Necesitas tener la cable publica del usuario exportada a cada servidor._
+* _Asumiendo que cada servidor se llama host01, host02 y host03._
