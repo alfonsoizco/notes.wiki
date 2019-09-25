@@ -405,3 +405,8 @@ El valor es entre **0 (no usar swap)** y **100 (usar mucho la swap)**
 
 http://linux.die.net/man/8/mkswap
 https://www.linux.com/news/software/applications/8208-all-about-linux-swap-space
+
+## SISTEMA DE SEÑALES DE LINUX
+
+* **SIGSEGV: ** segmentation fault -> A segmentation fault (often shortened to segfault), bus error, or access violation is generally an attempt to access memory that the CPU cannot physically address. It occurs when the hardware notifies an operating system about a memory access violation. The OS kernel will in response usually perform some corrective action, such as sending the offending process a signal, terminating it, or causing it to dump core. In some circumstances it is possible for processes to request they be allowed to recover on their own, by installing a custom signal handler.
+
