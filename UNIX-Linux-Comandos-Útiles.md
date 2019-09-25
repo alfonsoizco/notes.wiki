@@ -898,4 +898,6 @@ Mostrar cuantas veces por segundo /testpage.html ha sido accedida, de acuerdo a 
 
 `sudo tail -f /var/log/apache/access.log | grep "/testpage.html" | pv -lr >/dev/null`
 
+#### TRUNCAR UN FICHERO GRANDE A TAMAÑO 0:
 
+`cat /dev/null > largefile.txt`
