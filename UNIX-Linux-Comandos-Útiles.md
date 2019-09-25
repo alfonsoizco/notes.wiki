@@ -87,6 +87,11 @@ alias vpnoff='sudo vpnc-disconnect'
 
 #### Bash shortkeys
 
+* `!!`   = Repetir el ultimo comando.
+* `!!:p` = Mostrar el ultimo comando pero no ejecutarlo. 
+* `!$`   = El ultimo argumento del ultimo comando. (e.g. rm \!$)
+*  `!*`  = Todos los argumentos del ultimo comando.
+
 * `Ctrl+u` vas al inicio de la linea.
 * `Ctrl+k` al final.
 * `Ctrl+z` Mandar el proceso proceso actual al background. Desconectas de la salida del comando.
