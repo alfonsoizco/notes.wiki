@@ -1,5 +1,12 @@
 # Comandos
 
+Ver el tamaño del disco:
+
+```
+# fdisk -l | grep Disk
+Disk /dev/sda: 146.1 GB, 146163105792 bytes
+```
+
 **Ver estadísticas de inodos del sistema de ficheros:**
 
 ```
