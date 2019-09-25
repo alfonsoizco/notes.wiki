@@ -843,3 +843,9 @@ Ir al inicio del documento:
 The General Colorizer tool añade color a la salida de cualquier comando para hacerlo mas facil de leer. 
 
 `grc cat /var/log/syslog`
+
+**VER EL NUMERO DE CPUS**
+
+`# cat /proc/cpuinfo | grep -c "^processor"`
+
+
