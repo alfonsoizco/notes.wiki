@@ -720,6 +720,10 @@ Listar todos los ficheros de red IPv4 (sockets) usados por el proceso con el PID
 
 `lsof -i 4 -a -p 1234`
 
+Ver todos los procesos que estan escribiendo en disco:
+
+`lsof | grep -e "[[:digit:]]\+w"`
+
 #### PMAP
 Detalles del proceso como librerias que esta usando, posición en memoria, variables de ejecucion, etc
 
