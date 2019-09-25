@@ -73,7 +73,15 @@ $ mount /mnt/webcounter
 $ chown -R www-data:www-data /mnt/webcounter 
 ```
 
-#### RAID por software - MD
+### Montar una particion que reside en memoria (RAM)
+
+Anade a /etc/mtab:
+
+`none            /var/spool/httpd/cache      tmpfs   defaults,size=1G        0 0`
+
+Esto es muy útil si quieres configurar apache con una cache en disco pero que en realidad reside en la memoria.
+
+### RAID por software - MD
 
 El software que se usa es mdadm. Se usa para crear modificar, monitorizar y chequear el estado de los raid creados.
 Te permite correrlo como demonio y que monitorice el raid. Si pasa algo se puede configurar para que ejecute algun
