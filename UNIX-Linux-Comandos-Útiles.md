@@ -863,3 +863,8 @@ cksum file2
 
 Tienen que darte el mismo valor.
 
+#### RDESKTOP
+
+Opciones para conectar en una LAN por resktop exportando una carpeta local y habilitando el sonido.
+
+`rdesktop -5 -K -g "1152x864" -r disk:home=/home/alfonso/windows -r sound:on -x l 192.168.100.153`
