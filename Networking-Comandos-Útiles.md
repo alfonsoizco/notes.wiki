@@ -377,7 +377,6 @@ Hping3 is a command-line oriented TCP/IP packet assembler and analyzer that meas
 
 ### Configurar una conexion a traves de proxy en linea de comando (Linux)
 
--->
 Para poder usar un proxy HTTP/HTTPS en linea de comando necesitaras establecer la variable de entorno `http_proxy`. Necesitas usar el nombre completo (FQDN) del proxy seguido del numero de puerto.
 
 `$ http_proxy=proxy.domain.com:8080`
