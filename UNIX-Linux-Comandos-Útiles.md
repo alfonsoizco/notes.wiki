@@ -837,3 +837,9 @@ Como hacer busquedas en case insensitive:
 Ir al inicio del documento:
 
 `"Home"`
+
+#### GRC
+
+The General Colorizer tool añade color a la salida de cualquier comando para hacerlo mas facil de leer. 
+
+`grc cat /var/log/syslog`
