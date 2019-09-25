@@ -155,26 +155,32 @@ popd
 
 `mv * /dirdestino/`
 
+#### PERMISOS (CHMOD/CHOWN/CHGRP)
+
+**Copiar los permisos y dueños (solo permisos y dueños) de un fichero a otro:**
+
+`chmod --reference <reference-file> <target-file>`
+
 **Cambiar dueño a un fichero o dir:**
 
 `chown owner file/dir`
 
-
 **Cambiar grupo a un fichero o dir:**
 
 `chgrp group file/dir`
-
 
 Cambiar dueño a todo lo que hay dentro de un dir:
 
 `chown -fR owner dir`
 `chown -fR owner *` A todo lo que hay en el dir actual
 
+#### WHICH
+
 **Busca un programa o comando en la maquina pero te devuelve el path a donde esta.**
 
 `which programname`
 
-
+#### FETCH
 **Coger un fichero desde internet:**
 
 `fetch http://www.url.com/file`
@@ -193,6 +199,8 @@ Pasar el contenido del fichero con cat al programa wc (word count: cuenta palabr
 
 `cat file | perl -nle \'$_ =~ s/\r//;; print \'`
 
+
+***
 
 **Contar numero de ficheros en un dir:**
 
