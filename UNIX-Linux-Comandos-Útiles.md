@@ -868,3 +868,24 @@ Tienen que darte el mismo valor.
 Opciones para conectar en una LAN por resktop exportando una carpeta local y habilitando el sonido.
 
 `rdesktop -5 -K -g "1152x864" -r disk:home=/home/alfonso/windows -r sound:on -x l 192.168.100.153`
+
+#### PV: PIPE VIEWER
+
+Es un programa que se inserta entre 2 pipes y te muestra informacion sobre la cantidad de 
+datos que pasan a traves de el. Nada mas:
+
+`pv -options input.file | command1 | pv -options > output.file`
+
+Copiar un fichero mostrando el progreso:
+
+`pv file1 > file2`
+
+Pasar un fichero a traves de una conecion con netcat y mostrar el progreso:
+
+`cat backup.iso | pv -b | nc -l 3333`
+
+Mostrar cuantas veces por segundo /testpage.html ha sido accedida, de acuerdo a los access log. 
+
+`sudo tail -f /var/log/apache/access.log | grep "/testpage.html" | pv -lr >/dev/null`
+
+
