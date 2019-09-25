@@ -252,3 +252,13 @@ Para ver la capacidad del máximo numero de conexiones:
 `cat /proc/sys/net/ipv4/netfilter/ip_conntrack_max`
 
 http://timanovsky.wordpress.com/2009/04/10/tuning-linux-firewall-connection-tracker-ip_conntrack/
+
+### SUDO
+
+Poner sudo en debug mode:
+
+`/etc/sudo.conf`
+
+`Debug sudo /var/log/sudo_debug all@warn,plugin@info`
+
+`less /var/log/sudo_debug`
