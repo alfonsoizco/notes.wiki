@@ -266,6 +266,10 @@ Imprimir la salida en una sola linea en vez de en una lista:
 
 * ORS=' ' -> Separado por un espacio.
 
+Dividir un fichero en varios ficheros en base a una cadena de texto:
+
+`awk '/ENDMDL/{i++}{print > "file.pdb."i}' file`
+
 ### SCP
 
 Copiar todo lo que hay dentro de una carpeta local a la carpeta otro servidor:
