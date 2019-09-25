@@ -211,6 +211,13 @@ Ver los procesos y threads de la aplicación rhythmbox:
 
 `ps -Lf -C rhythmbox`
 
+Listar los threads de un proceso. 
+
+`ps -Leo pid,tid,class,rtprio,stat,comm,wchan,etime,time,pcpu,user -p <pid>`
+
+* El **tid** es el id del thread. Lo puedes usar para hacer un strace de ese thread.
+
+
 #### FUSER
 ver el PID de proceso que esta usando este fichero:
 
