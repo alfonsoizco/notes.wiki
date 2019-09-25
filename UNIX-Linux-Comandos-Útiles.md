@@ -376,6 +376,16 @@ sumar de 1 + 2 + ... +30:
 
 `seq -s "+" 1  30 | bc`
 
+Para hacer loops en base a numeros:
+
+`for i in $(seq 5)`
+
+Puedes especificar el numero de inicio y fin:
+
+`seq 5 10`
+
+O que cuente en incremental:
+`seq 5 2 10` -> de 5 a 10 de 2 en 2
 
 ### DATE
 
