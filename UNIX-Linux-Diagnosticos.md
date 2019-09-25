@@ -152,6 +152,10 @@ Actual DISK READ:       0.00 B/s | Actual DISK WRITE:      50.82 M/s
 24940 be/4 mongod      0.00 B/s    3.29 K/s  0.00 %  0.00 % mongod -f /etc/mongod.conf
 ```
 
+###### Ver todos los procesos que estan escribiendo en disco:
+
+`lsof | grep -e "[[:digit:]]\+w"`
+
 #### PIDSTAT
 
 Te da estadisticas de un proceso en concreto.
