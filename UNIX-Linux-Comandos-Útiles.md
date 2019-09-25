@@ -263,6 +263,11 @@ Copiar todo lo que hay dentro de una carpeta local a la carpeta otro servidor:
 
 `scp -r "server:/dir\ word1\ word2" .`
 
+Limitar el ancho de banda:
+
+`scp -l 100`
+
+* El valor es en KB/s.
 
 ### DECLARE
 
