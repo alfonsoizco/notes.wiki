@@ -375,6 +375,14 @@ http://bjdean.id.au/wiki/LinuxMemoryManagement
 
 `for i in `ps axo pid`; do if [ -r /proc/$i/smaps ]; then /bin/awk ' ~ /Swap\:/ {SUM += } END {if(SUM>0) print FILENAME,SUM,"kb"}' /proc/$i/smaps; fi; done`
 
+**OBTENER LA MEMORIA REAL (RES) OCUPADA POR UNA APPLICACION**
+
+En este caso httpd:
+
+`for i in `pgrep httpd` ; do pmap -x $i | grep "^total kB" | awk '{ print  }'; done | awk '{s+=} END {print s}'`
+
+* pmap -x para extraer la memoria. Extraes RES y haces un sumatorio con awk.
+
 #### OOM KILLER
 
 Cuando el kernel no puede alocar mas memoria inicia un proceso llamado oom killer que matara procesos para liberar memoria.
