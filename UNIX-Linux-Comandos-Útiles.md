@@ -132,6 +132,12 @@ alias vpnoff='sudo vpnc-disconnect'
 * Alt + u - Make word uppercase
 * Alt + back-space - Delete backward from cursor
 
+#### EJECUTAR UN COMANDO Y SALIR DE LA TERMINAL SIN QUE SE MUERA EL PROCESO
+
+`nohup <command> &`
+
+nohup - Lanza un comando independiente de la terminal. Salida a non-tty.
+
 ***
 
 **Converger dos ficheros:**
