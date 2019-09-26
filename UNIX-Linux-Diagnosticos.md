@@ -475,3 +475,29 @@ Ves las estadisiticas del fichero asi:
 `perf report -D -i perf.data`
 
 https://perf.wiki.kernel.org/index.php/Tutorial#Live_analysis_with_perf_top
+
+### VER ESTADISTICAS DE PERFORMANCE DEL SISTEMA EN LOGS (SA):
+
+**sa** es un script ejecutado desde crontab. Extrae informacion de performance del sistema:
+
+Los datos que son recolectados se alamacenan en `/var/log/sa` usando la nomenclatura sa1 y sa2 scripts. 
+El programa es marte de `sadc`: System activity data collector tools.
+
+Para leer un fichero:
+
+`sar -f /var/log/sa/sa22`
+
+Ejemplo:
+```
+00:00:02        CPU     %user     %nice   %system   %iowait    %steal     %idle
+00:10:01        all      1.82      0.00      1.50      0.11      0.00     96.56
+00:20:01        all      0.66      0.00      1.16      0.01      0.00     98.18
+00:30:01        all      0.59      0.00      1.07      0.01      0.00     98.33
+00:40:01        all      1.89      0.00      1.57      0.03      0.00     96.51
+00:50:01        all      0.73      0.00      1.09      0.02      0.00     98.16
+01:00:01        all      0.58      0.00      1.00      0.01      0.00     98.41
+01:10:01        all     11.29      0.00      2.41      7.77      0.00     78.53
+```
+
+http://www.cyberciti.biz/tips/howto-write-system-utilization-data-to-file.html
+
