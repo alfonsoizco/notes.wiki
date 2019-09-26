@@ -563,3 +563,19 @@ Use this to integrate sar data with other tools.
 
 http://www.thegeekstuff.com/2011/03/sar-examples/
 
+
+## Hardware y Kernel
+
+#### VER QUE DRIVER ESTA USANDO UN DEVICE
+
+```
+# dmesg |grep eth0
+vmxnet3 0000:0b:00.0: eth0: NIC Link is Up 10000 Mbps
+vmxnet3 0000:0b:00.0: eth0: intr type 3, mode 0, 3 vectors allocated
+vmxnet3 0000:0b:00.0: eth0: NIC Link is Up 10000 Mbps
+eth0: no IPv6 routers present
+```
+
+O usar este comando para listar todos los **modulos cargados**:
+
+`lspci -v`
