@@ -245,6 +245,15 @@ Lo pasas a world count -l para contar lineas.
 * p: es para mantener la fecha y otros datos.
 * i: interactivo
 
+**Copiar en modo backup**
+
+Preservar dueños y atributos de los ficheros:
+
+`cp -rp /var/www/ /path/to/flash/disk/`
+
+* -p - same as --preserve=mode,ownership,timestamps
+* --preserve[=ATTR_LIST] preserve the specified attributes (default: mode,ownership,timestamps), if possible additional attributes: context, links, xattr, all
+
 ### AWK
 
 Hacer un sumatorio con los valores de la columna 5 y dividir el total entre 1024 y 1024:
