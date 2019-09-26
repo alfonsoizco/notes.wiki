@@ -501,3 +501,65 @@ Ejemplo:
 
 http://www.cyberciti.biz/tips/howto-write-system-utilization-data-to-file.html
 
+### UTILIZAR SAR PARA ANALIZAR RENDIMIENTO DEL SISTEMA (SAR)
+
+Sar es parte de las herramientas incluidas en **sysstat**.
+
+Se puede usar para analizar los datos extraidos por sa en los logs.
+
+Ver las estadisticas generales en log sa28 entre las horas 09:30 a 09:59
+
+`sar -p -f /var/log/sa/sa28 -s 09:30:00 -e 09:59:00`
+
+Puedes decirle que te de datos 3 veces cada segundo:
+
+`sar 1 3`
+
+Ver estadisticas de **CPU**:
+
+`sar -u`
+
+Ver estadisticas de **memoria**:
+
+`sar -r -f /var/log/sa/sa10`
+
+Ver estadisticas de **SWAP**:
+
+`sar -S 1 3`
+
+Ver estadisticas de **IO**:
+
+`sar -b`
+
+Estos son los campos mostrados en IO:
+* **tps** – Transactions per second (this includes both read and write)
+* **rtps** – Read transactions per second
+* **wtps** – Write transactions per second
+* **bread/s** – Bytes read per second
+* **bwrtn/s** – Bytes written per second
+
+Ver estadisticas de **red**:
+
+`sar -n KEYWORD` 
+
+* **DEV** – Displays network devices vital statistics for eth0, eth1, etc.,
+* **EDEV** – Display network device failure statistics
+* **NFS** – Displays NFS client activities
+* **NFSD** – Displays NFS server activities
+* **SOCK** – Displays sockets in use for IPv4
+* **IP** – Displays IPv4 network traffic
+* **EIP** – Displays IPv4 network errors
+* **ICMP** – Displays ICMPv4 network traffic
+* **EICMP** – Displays ICMPv4 network errors
+* **TCP** – Displays TCPv4 network traffic
+* **ETCP** – Displays TCPv4 network errors
+* **UDP** – Displays UDPv4 network traffic
+* SOCK6, IP6, EIP6, ICMP6, UDP6 are for IPv6
+* **ALL** – This displays all of the above information. The output will be very long.
+
+Puedes hacer el reporte para excel con:
+**sadf** can generate sar report in CSV, XML, and various other formats. 
+Use this to integrate sar data with other tools.
+
+http://www.thegeekstuff.com/2011/03/sar-examples/
+
