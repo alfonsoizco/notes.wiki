@@ -3,9 +3,13 @@
 Si el disco es parte de LVM primero tienes que borrarlo de LVM.
 
 `# umount  /dev/sdc1`
+
 `umount: /dev/sdc1: not mounted`
+
 `# blockdev --flushbufs /dev/sdc`
+
 `# lsblk`
+
 ```
 NAME                  MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
 sr0                    11:0    1 1024M  0 rom 
@@ -24,7 +28,9 @@ sdc                     8:32   0  200G  0 disk
 ```
 
 `# echo 1 > /sys/block/sdc/device/delete`
+
 `# lsblk`
+
 ```
 NAME                  MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
 sr0                    11:0    1 1024M  0 rom 
