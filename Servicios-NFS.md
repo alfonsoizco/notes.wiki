@@ -31,3 +31,8 @@ Chequea estos ficheros cuando NFS funciona y cuando no:
 `grep . /proc/net/rpc/*/content `
 
 http://stromberg.dnsalias.org/~strombrg/NFS-troubleshooting-2.html
+
+## ESTADÍSTICAS IOS DE NFS
+
+`nfsiostat`
+
