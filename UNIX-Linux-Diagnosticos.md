@@ -619,3 +619,11 @@ eth0: no IPv6 routers present
 O usar este comando para listar todos los **modulos cargados**:
 
 `lspci -v`
+
+## Rendimiento Linux
+
+#### USE METHOD: Lista de chequeos para Linux
+
+[El metodo USE](http://www.brendangregg.com/USEmethod/use-linux.html) provee una estrategia para hacer un chequeo completo de rendimiendo y de estado de salud del sistema. Permite idenficar tipicos cuellos de botella y errores. Para cada recurso del sistema, metricas de utilizacion, saturacion y errores son identificados y testeados. 
+
+http://www.brendangregg.com/USEmethod/use-linux.html 
