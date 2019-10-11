@@ -1,3 +1,39 @@
+### Añadir un disco virtual a una VM en caliente
+
+1. Averigua el numero de bus del host:
+
+`grep mpt /sys/class/scsi_host/host<>/proc_name`
+
+Deberia devolver una linea como esta:
+
+`/sys/class/scsi_host/host0/proc_name:mptspi`
+
+donde host0 es valor importante.
+
+Usa el siguiente comando para forzar un re escaneado del bus:
+
+
+`echo "- - -" > /sys/class/scsi_host/host0/scan`
+
+Los guiones representan, por orden, controller,channel,lun, por lo tanto "– - –" indica todos lo controles, todos los canales y todas las unidades logicas (luns / dispositivos de escritura y lectura) serán escaneados.
+
+`fdisk -l`
+
+`fdisk /dev/sdb`
+
+Crea la partición 1 primaria tipo linux.
+
+```
+partprobe 
+pvcreate /dev/sdb1
+vgextend vg0 /dev/sdb1
+lvextend -L +10G /dev/mapper/vg0-VarLog --resizefs
+```
+
+Comprobar si una maquina es virtual (en este caso vmware) o física
+
+`dmidecode | grep -i vmware`
+
 ### Quitar un disco en caliente de una VM:
 
 Si el disco es parte de LVM primero tienes que borrarlo de LVM.
