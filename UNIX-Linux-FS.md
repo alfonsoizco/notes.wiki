@@ -1,3 +1,38 @@
+# Rendimiento
+
+### Herramienta para chequear rendimiento - Bonnie++
+
+Bonnie++ permite testear el redimiento del sistema de ficheros respecto a:
+* La velocidad de lectura y escritura.
+* El numero de busquedas que se pueden ejecutar por segundo.
+* El numero de operaciones ejecutadas por segundo en ficheros de metainformacion.
+
+```
+# ./bonnie++ -u root
+Using uid:0, gid:0.
+Writing with putc()...done
+Writing intelligently...done
+Rewriting...done
+Reading with getc()...done
+Reading intelligently...done
+start 'em...done...done...done...
+Create files in sequential order...done.
+Stat files in sequential order...done.
+Delete files in sequential order...done.
+Create files in random order...done.
+Stat files in random order...done.
+Delete files in random order...done.
+Version 1.03d       ------Sequential Output------ --Sequential Input- --Random-
+                    -Per Chr- --Block-- -Rewrite- -Per Chr- --Block-- --Seeks—
+Machine        Size K/sec %CP K/sec %CP K/sec %CP K/sec %CP K/sec %CP  /sec %CP
+localhost      300M  6000  40  5913   9  4213  10 10407  86 20664  20  1078  13
+                    ------Sequential Create------ --------Random Create--------
+                    -Create-- --Read--- -Delete-- -Create-- --Read--- -Delete—
+              files  /sec %CP  /sec %CP  /sec %CP  /sec %CP  /sec %CP  /sec %CP
+                 16    10  93 +++++ +++    74  63    17  90 +++++ +++    27  58
+ localhost,300M,6000,40,5913,9,4213,10,10407,86,20664,20,1078.1,13,16,10,93,+++++,+++,74,63,17,90,+++++,+++,27,58
+```
+
 # Comandos
 
 Ver el tamaño del disco:
