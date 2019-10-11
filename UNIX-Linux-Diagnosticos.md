@@ -174,6 +174,17 @@ Para ver los procesos y lo que consumen en tiempo real
 
 * Una vez dentro hacer Mayus+f y te dice porque quieres ordenar los procesos.
 
+#### ATOP
+
+Puedes ver datos historicos de top.
+
+`atop -r /var/log/atop/atop_20160516.1`
+
+* t - move on in time (1 min)
+* T - move back in time (1 min) 
+* M - Ordenar por memoria:
+* ? - help
+
 #### PSTREE
 Muestra los procesos en árbol por orden de arranque (siguiendo los runlevels) y en branches los procesos lanzados por procesos (dependientes)
 
