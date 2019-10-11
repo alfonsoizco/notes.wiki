@@ -81,3 +81,28 @@ sda                     8:0    0   30G  0 disk
 ### Comprobar si una maquina es virtual (en este caso vmware) o física
 
 `dmidecode | grep -i vmware`
+
+### Memoria assignada a una VM y doble chequeo 
+
+`$ grep -i memtotal /proc/meminfo`
+
+`MemTotal: 125466240 kB`
+ 
+Usar el comando dmidecode que muestra la actual cantidad de memoria asignada a la instancia. 
+
+`$ sudo dmidecode --type memory`
+
+```
+# dmidecode 3.0
+Scanning /dev/mem for entry point.
+SMBIOS 2.4 present.
+
+Handle 0x1000, DMI type 16, 15 bytes
+Physical Memory Array
+Location: Other
+Use: System Memory
+Error Correction Type: Multi-bit ECC
+Maximum Capacity: 125000 MB
+Error Information Handle: Not Provided
+Number Of Devices: 8
+```
