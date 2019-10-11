@@ -1,6 +1,6 @@
 ### Añadir un disco virtual a una VM en caliente
 
-1. Averigua el numero de bus del host:
+Averigua el numero de bus del host:
 
 `grep mpt /sys/class/scsi_host/host<>/proc_name`
 
