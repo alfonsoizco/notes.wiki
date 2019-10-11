@@ -30,10 +30,6 @@ vgextend vg0 /dev/sdb1
 lvextend -L +10G /dev/mapper/vg0-VarLog --resizefs
 ```
 
-Comprobar si una maquina es virtual (en este caso vmware) o física
-
-`dmidecode | grep -i vmware`
-
 ### Quitar un disco en caliente de una VM:
 
 Si el disco es parte de LVM primero tienes que borrarlo de LVM.
@@ -81,3 +77,7 @@ sda                     8:0    0   30G  0 disk
   |-vg0-Home (dm-5)   253:5    0    1G  0 lvm  /home
   `-vg0-Opt (dm-6)    253:6    0   13G  0 lvm  /opt
 ```
+
+### Comprobar si una maquina es virtual (en este caso vmware) o física
+
+`dmidecode | grep -i vmware`
