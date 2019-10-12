@@ -1,6 +1,7 @@
 
-
 #### RECORDAR
+
+```
 init=/sysroot/bin/sh 
 nmcli -> ipv4.method manual
 nmcli con reload
@@ -12,38 +13,37 @@ SAMBA: shared dir mount opt: multiuser,sec=ntlmssp
 SAMBA: hosts allow
 getsebool -a
 HTTPD:   require all granted
+```
 
-Registar con rhn.redhat.com el sistema con usuario alfonso.izco (subscription-manager register --auto-attach)
-Installation Number:     fa**********3e3
-Subscription Number:     3*****2
-Install graphical
-yum groupinstall 'Server with GUI'
+##### Registar con rhn.redhat.com el sistema con usuario alfonso.izco (subscription-manager register --auto-attach)
+* Installation Number:     fa**********3e3
+* Subscription Number:     3*****2
+* Install graphical
+* `yum groupinstall 'Server with GUI'`
 
 #### TRUCOS
-• after `semanage -a` ejecuta `restorecon -vvFR`
-• sshd hay que ponerlo en /etc/hosts.allow
-• El hostname se pone en /etc/sysconfig/network y en /etc/hosts
-• Cuando tengas dudas de como configurar algo mira los comandos:
-∘ system-config-* -> hay uno para cada cosa (lenguaje, red, teclado, etc)
-• Para cosas de GRUB tienes comandos que empiezan por grub-
-∘ grub-*
-• Recuerda los modulos de kernel si algo falla en el kernel o es un error grave. (lsmod)
-• instala kernel-doc, nmap y hwbrowser 
-• hwbrowser para ver hardware (grafica)
-• system-config-securitylevel -> para deshabilitar el SELinux?
-• dhclient para renegociar la ip contra el servidor dhcp
-• /etc/services -> tienes los puertos asociados a cada servicio.
-• Si tienes errores al ejecutar algo deshabilita el SELinux con:
+* after `semanage -a` ejecuta `restorecon -vvFR`
+* sshd hay que ponerlo en /etc/hosts.allow
+* El hostname se pone en /etc/sysconfig/network y en /etc/hosts
+* Cuando tengas dudas de como configurar algo mira los comandos:
+* system-config-* -> hay uno para cada cosa (lenguaje, red, teclado, etc)
+* Para cosas de GRUB tienes comandos que empiezan por grub- `grub-*`
+* Recuerda los modulos de kernel si algo falla en el kernel o es un error grave. (lsmod)
+* instala kernel-doc, nmap y hwbrowser 
+* hwbrowser para ver hardware (grafica)
+* system-config-securitylevel -> para deshabilitar el SELinux?
+* dhclient para renegociar la ip contra el servidor dhcp
+* /etc/services -> tienes los puertos asociados a cada servicio.
+* Si tienes errores al ejecutar algo deshabilita el SELinux con:
 `setenforce 0`
-• Forzar un telnet desde otra ip de tu maquina:
- ** telnet -b ip_local maquina_remota puerto
+* Forzar un telnet desde otra ip de tu maquina:
+** telnet -b ip_local maquina_remota puerto
 * Rebuild broken initrd Image: http://linoxide.com/linux-how-to/fixing-broken-initrd-image-linux/
 * Fix corrupted grub (grub2): `sudo grub-install --root-directory=/mnt /dev/sdX` (you have mount /dev/sdX in /mnt)
 
-AYUDA
-=======================================================================================
+## AYUDA
 
-    * man -> Ayuda principal del sistema (MANual). Está dividida en páginas temáticas, siendo las más importantes la 5, la 8 y la 1.
+* **man** -> Ayuda principal del sistema (MANual). Está dividida en páginas temáticas, siendo las más importantes la 5, la 8 y la 1.
           o man man -> Ayuda sobre man.
           o man 5 -> ficheros de configuración (ej. man 5 inittab)
           o man 8 -> /sbin/ comandos de root (ej. man 8 fdisk)
@@ -53,63 +53,66 @@ AYUDA
           o man 3 -> funciones de lenguajes de programación
           o man 4 -> dispositivos (devices)
           o man 6 -> juegos
-    * makewhatis -> genera una base de datos con la primera linea de todas las páginas del Manual, la linea en la que se describe cada comando. Esa base de datos luego es usada por los dos comandos siguientes.
-          o whatis -> busca palabras completas en la base de datos (ej. whatis ls).
-          o apropos -> busca cadenas en la base de datos (ej. apropos ls).
-          o man -k "word" -> busca cadenas en la base de datos (ej. man -k ls).
-    * mandb -> Actualiza la bbdd de man pages.
-    * /usr/share/doc -> tienes documentacion de cada paquete con ejemplos de configuracion.
+* **makewhatis** -> genera una base de datos con la primera linea de todas las páginas del Manual, la linea en la que se describe cada comando. Esa base de datos luego es usada por los dos comandos siguientes.
+** **whatis** -> busca palabras completas en la base de datos (ej. whatis ls).
+** **apropos** -> busca cadenas en la base de datos (ej. apropos ls).
+** **man -k "word"** -> busca cadenas en la base de datos (ej. man -k ls).
+* mandb -> Actualiza la bbdd de man pages.
+* /usr/share/doc -> tienes documentacion de cada paquete con ejemplos de configuracion.
 
 
-PAQUETES (YUM/RPM)
-=======================================================================================
+## PAQUETES (YUM/RPM)
+
 List new repo:
-# yum repolist
+`# yum repolist`
 
-YUM resuelve dependencias y amntiene su propia base de datos pero las operaciones con paquetes se las pasa a rpm (tira de rpm) **
+YUM resuelve dependencias y mantiene su propia base de datos pero las operaciones con paquetes se las pasa a rpm (tira de rpm) **
 
-YUM mantiene una bbdd con el nombre del paquete y un indice de cada paquete que lo usa. Asi, si intentas desinstalar paquete1 mira si otros lo usan y mira si debe hacerlo. Si se elimina un paquete2 que usa el paquete1 mira las dependencias. Si ve que el paquete2 es el unico que usa el paquete1 entonces elimina los dos, si no elimina el paquete2 y quita el id del registro de la bbdd del paquete1 
+YUM mantiene una bbdd con el nombre del paquete y un indice de cada paquete que lo usa. Asi, si intentas desinstalar paquete1 mira si otros lo usan y mira si debe hacerlo. Si se elimina el paquete2 que usa el paquete1 mira las dependencias. Si ve que el paquete2 es el único que usa el paquete1 entonces elimina los dos, si no elimina el paquete2 y quita el id del registro de la bbdd del paquete1 
 
-yum install pkg-version --force (para obligarle a instalar una version anterior a la ultima)
+`yum install pkg-version --force` (para obligarle a instalar una version anterior a la ultima)
+`yum install pkg`
+`yum search pkg`
+`youm list '*irefo*'` -> buscar en todos los pkgs por cadenas
+`yum list installed` -> lista todos los instalados
+`yum list [estado] [pkg]` -> buscas un paquete dentro de un estado de lista (como installed,etc)
+`yum localinstall /local/path/pkg.rpm`
+`yum grouplist` -> lista los metapkgs. QUe son agrupaciones de paquetes por temas
+`yum groupinstall  grouppkg ^`
+`yum update pkg`
+`yum remove pkg`
+`yum info pkg`
+`yum repolist` -> te da lista de los repositorios configurados (con all todos)
+`yum list extras` -> lista los canales a los que esta subscrito.
+`yum whatprovides ejecutable` (te dice el pkg al que pertenece)
+`yum clean dbcache|all` -> limpia la cache del repositorio
+`yum clean all && yum makecache` -> para arreglar errores de yum
+`yum deplist pkg` -> Muestra todas las dependencias del paquete.
+`rpm -q --requires` -> Lo mismo que el anterior
+`rpm -q --whatrequires pkg` -> lo mismo que el anterior
+`rpm --nodeps -e pkg` -> Eliminar un paquete sin eliminar las dependencias
+`/var/lib/rpm`     donde esta la bbdd de rpm
 
-yum install pkg
-yum search pkg
-youm list '*irefo*' -> buscar en todos los pkgs por cadenas
-yum list installed -> lista todos los instalados
-yum list [estado] [pkg] -> buscas un paquete dentro de un estado de lista (como installed,etc)
-yum localinstall /local/path/pkg.rpm
-yum grouplist -> lista los metapkgs. QUe son agrupaciones de paquetes por temas
-yum groupinstall  grouppkg ^
-yum update pkg
-yum remove pkg
-yum info pkg
-yum repolist -> te da lista de los repositorios configurados (con all todos)
-yum list extras -> lista los canales a los que esta subscrito.
-yum whatprovides ejecutable (te dice el pkg al que pertenece)
-yum clean dbcache|all -> limpia la cache del repositorio
-yum clean all && yum makecache -> para arreglar errores de yum
-yum deplist pkg -> Muestra todas las dependencias del paquete.
-rpm -q --requires -> Lo mismo que el anterior
-rpm -q --whatrequires pkg -> lo mismo que el anterior
-rpm --nodeps -e pkg -> Eliminar un paquete sin eliminar las dependencias
-/var/lib/rpm     donde esta la bbdd de rpm
-
-Configurar Repositorio YUM
-/etc/yum.repos.d/*.repo
+#### Configurar Repositorio YUM
+`/etc/yum.repos.d/*.repo`
+```
 [repo-name]
 name=cualquier descripcion
 baseurl=http://servidor.com/path/to/repo (Si quieres desde carpeta file:///mnt)
 enable=1 (0 para que no este habilidado)
 gpgcheck=0 (para que chequee la clave pgp que tienes que bajar de la web del repositorio)
 # gpgkey=file://path/to/repo/pgp/key
+```
 
-yum-config-manager: Lista todos los repos con sus configuraciones.
+**yum-config-manager:** Lista todos los repos con sus configuraciones.
 
-RPM para las operaciones sobre un unico paquete.
-local ddbb en /var/lib/rpm (BDB)
+##### RPM
 
-rpm -V audita un pkg. Te dice si le falta algun fichero. Solucion: reinstalar
-te da un listado de ficheros y que ha cambiado
+**RPM** para las operaciones sobre un unico paquete.
+local ddbb en `/var/lib/rpm `(BDB)
+
+`rpm -V` audita un pkg. Te dice si le falta algun fichero. Solución: reinstalar te da un listado de ficheros y que ha cambiado:
+```
 s.m.5..l.g.t
 s ->tamaño
 m -> permisos
@@ -119,6 +122,7 @@ l -> link simbolico
 u -> owner
 g -> group
 t -> time
+```
 
 rpm -Va -> te lista todo lo que ha cambiado en todos los paquetes.
 rpm -Va --last -> te saca los mismo pero ordenados de nuevos a viejos
