@@ -70,28 +70,28 @@ YUM resuelve dependencias y mantiene su propia base de datos pero las operacione
 
 YUM mantiene una bbdd con el nombre del paquete y un indice de cada paquete que lo usa. Asi, si intentas desinstalar paquete1 mira si otros lo usan y mira si debe hacerlo. Si se elimina el paquete2 que usa el paquete1 mira las dependencias. Si ve que el paquete2 es el único que usa el paquete1 entonces elimina los dos, si no elimina el paquete2 y quita el id del registro de la bbdd del paquete1 
 
-`yum install pkg-version --force` (para obligarle a instalar una version anterior a la ultima)
-`yum install pkg`
-`yum search pkg`
-`youm list '*irefo*'` -> buscar en todos los pkgs por cadenas
-`yum list installed` -> lista todos los instalados
-`yum list [estado] [pkg]` -> buscas un paquete dentro de un estado de lista (como installed,etc)
-`yum localinstall /local/path/pkg.rpm`
-`yum grouplist` -> lista los metapkgs. QUe son agrupaciones de paquetes por temas
-`yum groupinstall  grouppkg ^`
-`yum update pkg`
-`yum remove pkg`
-`yum info pkg`
-`yum repolist` -> te da lista de los repositorios configurados (con all todos)
-`yum list extras` -> lista los canales a los que esta subscrito.
-`yum whatprovides ejecutable` (te dice el pkg al que pertenece)
-`yum clean dbcache|all` -> limpia la cache del repositorio
-`yum clean all && yum makecache` -> para arreglar errores de yum
-`yum deplist pkg` -> Muestra todas las dependencias del paquete.
-`rpm -q --requires` -> Lo mismo que el anterior
-`rpm -q --whatrequires pkg` -> lo mismo que el anterior
-`rpm --nodeps -e pkg` -> Eliminar un paquete sin eliminar las dependencias
-`/var/lib/rpm`     donde esta la bbdd de rpm
+* `yum install pkg-version --force` (para obligarle a instalar una version anterior a la ultima)
+* `yum install pkg`
+* `yum search pkg`
+* `youm list '*irefo*'` -> buscar en todos los pkgs por cadenas
+* `yum list installed` -> lista todos los instalados
+* `yum list [estado] [pkg]` -> buscas un paquete dentro de un estado de lista (como installed,etc)
+* `yum localinstall /local/path/pkg.rpm`
+* `yum grouplist` -> lista los metapkgs. QUe son agrupaciones de paquetes por temas
+* `yum groupinstall  grouppkg ^`
+* `yum update pkg`
+* `yum remove pkg`
+* `yum info pkg`
+* `yum repolist` -> te da lista de los repositorios configurados (con all todos)
+* `yum list extras` -> lista los canales a los que esta subscrito.
+* `yum whatprovides ejecutable` (te dice el pkg al que pertenece)
+* `yum clean dbcache|all` -> limpia la cache del repositorio
+* `yum clean all && yum makecache` -> para arreglar errores de yum
+* `yum deplist pkg` -> Muestra todas las dependencias del paquete.
+* `rpm -q --requires` -> Lo mismo que el anterior
+* `rpm -q --whatrequires pkg` -> lo mismo que el anterior
+* `rpm --nodeps -e pkg` -> Eliminar un paquete sin eliminar las dependencias
+* `/var/lib/rpm`     donde esta la bbdd de rpm
 
 #### Configurar Repositorio YUM
 `/etc/yum.repos.d/*.repo`
@@ -124,27 +124,25 @@ g -> group
 t -> time
 ```
 
-rpm -Va -> te lista todo lo que ha cambiado en todos los paquetes.
-rpm -Va --last -> te saca los mismo pero ordenados de nuevos a viejos
-rpm -i [install] pkg -> instala paquete
-rpm -F [upgrade] pkg -> actualiza un pkg que este instalado. Si no esta no hace nada
-rpm -U [update] pkg -> actualiza un pkg y si no esta instalado lo instala.
-rpm -e [erase] pkg -> desinstala pkg
-rpm -qa [query all] -> lsita todos los pkgs intalados (se puede poner un pkg y te da la version instalada)
-rpm -qa --last -> te muestra todos los instalados pero por orden de antiguedad
-rpm -ql [query list] pkg > lista de ficheros de ese pkg
-rpm -q pkg -> busca pkg y version
-rpm -qf [query file] filename -> pkg que posee el fichero.
-rpm --checksig pkg.rpm -> te muestra la clave pgp con que esta firmado
-rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release -> te bajas la clave publica y la aplicas
-rpm -qf [query file] filename     pkg que posee el fichero.
+* `rpm -Va` -> te lista todo lo que ha cambiado en todos los paquetes.
+* `rpm -Va --last` -> te saca los mismo pero ordenados de nuevos a viejos`
+* `rpm -i [install] pkg` -> instala paquete`
+* `rpm -F [upgrade] pkg` -> actualiza un pkg que este instalado. Si no esta no hace nada`
+* `rpm -U [update] pkg` -> actualiza un pkg y si no esta instalado lo instala.`
+* `rpm -e [erase] pkg` -> desinstala pkg`
+* `rpm -qa [query all]` -> lsita todos los pkgs intalados (se puede poner un pkg y te da la version instalada)`
+* `rpm -qa --last` -> te muestra todos los instalados pero por orden de antiguedad`
+* `rpm -ql [query list] pkg` -> lista de ficheros de ese pkg`
+* `rpm -q pkg` -> busca pkg y version`
+* `rpm -qf [query file] filename` -> pkg que posee el fichero.`
+* `rpm --checksig pkg.rpm` -> te muestra la clave pgp con que esta firmado`
+* `rpm --import /etc/pki/rpm-gpg/RPM-GPG-KEY-redhat-release` -> te bajas la clave publica y la aplicas`
+* `rpm -qf [query file] filename` -> pkg que posee el fichero.
 
-### RHEL5 ###
-Red Hat Network Client (RHN)
-rhn_register -> registra tu sistema en rhn y crea la configuracion para 
-### RHEL5 ###
+#### Red Hat Network Client (RHN)
 
-Subscription manager.
+**rhn_register** -> registra tu sistema en rhn y crea la configuracion para Subscription manager.
+
 If you have a valid license you can register your machine in RHSM (Red Hat Subscription Management)
 subscription-manager register --auto-attach
 
@@ -153,88 +151,109 @@ subscription-manager register --remove-all
 subscription-manager unregister
 
 Para resolver errores por dependencias hacer lo siguiente:
+```
 # yum clean all
 # yum makecache
+```
 
 Si hay problemas con ssl puedes limpiar las caches y forzar que se resincronize con rhn:
+```
 # yum clean all
 # rhn-profile-sync
+```
 
 Dentro de cada repositorio tienes channels. Cada canal es un grupo de sw disponible dentro de eso repo. Puedes 
 subscribir el equipo a los canales que quieras dentro del repo con el rhn portal.
 
 Para ver los canales subscritos:
-rhn-channel -l
+`rhn-channel -l`
 
 Si tienes un paquete dentro de 2 repositorios y deshabilitas el repositorio que contiene el paquete instalado
 puedes pasar el paquete que ha quedado huerfano al otro repositorio con:
-yum reinstall pkg
+
+`yum reinstall pkg`
 ó 
 esperar al siguiente update del paquete.
 
 Si la bbdd de rpm esta corrupta puedes eliminarla localmente y reconstruirla asi:
+```
 rm -f /var/lib/rpm/__db*
 rpm --rebuilddb
 
 yum clean all
 yum update 
+```
 
-Sacar una lista de los ficheros de un packete antes de instalarlo:
-repoquery -l pkg
+Sacar una lista de los ficheros de un paquetes antes de instalarlo:
+`repoquery -l pkg`
 
-LIMPIAR LA CACHE DE YUM (COMPLETAMENTE)
-=======================================================================================
+#### LIMPIAR LA CACHE DE YUM (COMPLETAMENTE)
+
+```
 # rm -fr /var/cache/yum/*
 # yum clean all
 # yum repolist
 # yum check-update
 # yum update
+```
 
-CREATE A LOCAL YUM REPO
-=======================================================================================
-mkdir -p /var/local && cd /var/local
+#### CREATE A LOCAL YUM REPO
 
-Copy pkgs from cd to dir:
+`mkdir -p /var/local && cd /var/local`
+
+copiar los paquetes desde el cd a el dir:
+```
 cp /mnt/Packages/pkg-name* /var/local
 yum install createrepo
-
 createrepo -v /var/local
+```
 
-vi /etc/yum.repos.d/local.repo
+`vi /etc/yum.repos.d/local.repo`
+```
 [local]
 name=local repo
 baseurl=file:///var/local/
 enable=1
 gpgcheck=0
+```
 
-yum clean all
+`yum clean all`
 
-CONFIGURE NETWORK YUM REPOSITORY
-=======================================================================================
+#### CONFIGURAR UN YUM REPO EN LA RED
+
+```
 yum install vsftpd
 mkdir /var/ftp/pub/rhel7
+```
+Copiar en el dir todo el DVD de instalación.
 
-Copy in this dir all installation DVD.
+Habilitar el arranque automático del servicio ftp.
 
+```
 firewall-cmd --permanent --add-service=ftp
 firewall-cmd --reload
 systemctl start vsftpd
 systemctl enable vsftpd
+```
 
-Browse: ftp://192.168.0.100/pub/rhel7
+Verifica el sitio: ftp://192.168.0.100/pub/rhel7
 
-In remote server:
-vi /etc/yum.repos.d/local.repo
+En las maquinas configuras el repo:
+
+`vi /etc/yum.repos.d/local.repo`
+
+```
 [local]
 name=local repo
 baseurl= ftp://192.168.0.100/pub/rhel7
 enable=1
 gpgcheck=0
+```
 
-yum clean all
+`yum clean all`
 
-ARRANQUE DEL SISTEMA
-=======================================================================================
+## ARRANQUE DEL SISTEMA
+
 1. BIOS
 2. MBR -> grub2
 3. kernel
