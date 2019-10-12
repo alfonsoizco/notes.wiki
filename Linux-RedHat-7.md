@@ -262,82 +262,89 @@ gpgcheck=0
 4.2. /etc/rc.d/rc*.d/*
 4.3. /etc/rc.d/.rc.local
 
-MBR (Grub2) Solo puede ser primaria y no puede ser raid (excepto 1 y lvm)
-512 Bytes
-446B -> enlaces a /boot/grub2/ y /boot/grub2/grub.cfg
-64B -> tabla de particiones (las 4 primarias)
+* **MBR** (Grub2) Solo puede ser particion primaria y no puede ser raid (excepto 1 y lvm)
+* 512 Bytes
+* 446B -> enlaces a /boot/grub2/ y /boot/grub2/grub.cfg
+* 64B -> tabla de particiones (las 4 primarias)
 
-/boot/grub2/grub.cfg -> configuracion de grub2
+`/boot/grub2/grub.cfg` -> configuracion de grub2
 
+```
 title        Ubuntu 8.04.1, kernel 2.6.24-18-generic (recovery mode)
 root        (hd0,0)
 linux16    /vmlinuz-3.10.0-123.8.1.el.x86_64 root=/dev/mapper/vg00-root ro single
 initrd16    /initrd.img-3.10.0-123.8.1.el.x86_64.img
+```
 
 En la configuración viene donde encontrar el kernel para arrancar
 
-initrd (de grub.cfg) vuelca a memoria una imagen de arranque minima (/boot/initrd.img-{version}) con los modulos minimos que necesita el kernel para poder cargarse (cosas como modulo de fs para poder acceder al disco, etc). El kernel monta la imagen en read-only como temporal root file system. Cuando el kernel se puede cargar de disco toma el control del arranque y ya carga todo lo demas. Desmonta la imagen de /boot y monta / en read-write.
+**initrd** (de grub.cfg) vuelca a memoria una **imagen de arranque minima** (`/boot/initrd.img-{version}`) con los modulos minimos que necesita el kernel para poder cargarse (cosas como modulo de fs para poder acceder al disco, etc). 
 
-Managing GRUB
-=======================================================================================
-/sbin/grub2-install /dev/hda1 -> para reinstalar el bootloader grub o ejecutando grub Recrea solo el programa de grub. Es decir /boot/grub/. **
-grub-md5-crypt te genera una clave md5 para poner en:
-password --md5 (dentro de grub.conf o en cualqueir otra cosa que requiera una clave md5)
+El kernel monta la imagen en read-only como temporal root file system. Cuando el kernel se puede cargar de disco toma el control del arranque y ya carga todo lo demas. Desmonta la imagen de /boot y monta / en read-write.
 
-/etc/default/grub -> tiene parametros que usa grub. Mira si el /boot/grub/grub.cnf parece estar bien.
-/etc/grub.d/ -> scripts que se usan para generar el grub.
+### Managing GRUB
 
-Regenerar grub.cfg- Necesita acceso a los ficheros antes. Monta /etc
-grub2-mkconfig -o /boot/grub2/grub.cfg 
+* `/sbin/grub2-install /dev/hda1` -> para reinstalar el bootloader grub o ejecutando grub. Recrea solo el programa de grub. Es decir** /boot/grub/. ****
+* **grub-md5-crypt** te genera una clave md5 para poner en:
+* `password --md5` (dentro de grub.conf o en cualquier otra cosa que requiera una clave md5)
 
-chkconfig    -> Para manejar el nivel de init en que arrancan los servicios (tipo update-rc.d)  **
-chkconfig [service] --list     -> te dice en que nivel arranca
+* `/etc/default/grub` -> tiene parametros que usa grub. Mira si el /boot/grub/grub.cnf parece estar bien.
+* `/etc/grub.d/` -> scripts que se usan para generar el grub.
 
-KERNEL
-=======================================================================================
+**Regenerar grub.cfg **
+Necesita acceso a los ficheros antes. Monta `/etc`
+`grub2-mkconfig -o /boot/grub2/grub.cfg `
+
+* `chkconfig`    -> Para manejar el nivel de init en que arrancan los servicios (tipo update-rc.d)  **
+* `chkconfig [service] --list`     -> te dice en que nivel arranca
+
+### KERNEL
+
 Targets are the old init level. Change kernel to start in modo mono-user
 linux16 /vmlinuz-3.10.... systemd.unit=emergency.target
 
-Kernel modules utilities
-ldd ejecutable        -> lista los modulos que usa ese ejecutable
-lsmod             -> lista modulos cargados en memoria  ** /proc/modules
-modprobe -v module    -> carga modulos en meoria y aquellos de los que dependa
-modprobe -r module     -> quita de memoria ese modulo (solo te deja si en ese momento no se esta usando)
-moduleinfo module    -> info del modulo
-depmod -v          -> Escanea el hardware en busca de nuevo hardware y si lo encuentra carga en memoria el module de kernel que necesita (cuando conectas un hardidsk por ejemplo)
+`Kernel modules utilities`
 
-/etc/modprobe.conf -> configuracion de modulos. Como alias para los modulos **
-                      Puedes hacer que ejecute scripts shell en vez de un modulo cuando este se intente cargar (vale tambien para descargar) 
+* `ldd ejecutable` -> lista los modulos que usa ese ejecutable
+*` lsmod` -> lista modulos cargados en memoria  ** /proc/modules
+* `modprobe -v module` -> carga modulos en memoria y aquellos de los que dependa.
+* `modprobe -r module` -> quita de memoria ese modulo (solo te deja si en ese momento no se esta usando)
+* `moduleinfo module` -> info del modulo
+* `depmod -v` -> Escanea el hardware en busca de nuevo hardware y si lo encuentra carga en memoria el module de kernel que necesita (cuando conectas un hardidsk por ejemplo)
+* `/etc/modprobe.conf` -> configuracion de modulos. Como alias para los modulos. Puedes hacer que ejecute scripts shell en vez de un modulo cuando este se intente cargar (vale tambien para descargar) 
 
-initrd
-Kernel en el arranque necesita algunos modulos pero no puede cargarlos porque necesita modulos para acceder a ellos (como ext3). Para ellos esta el initrd (grub.conf) path a un fichero img que contiene todos los modulos necesarios en binario. Este fichero se carga en memoria para el arranque del kernel
+#### initrd
 
-mkinitrd ->con esto reconstruyes los modulos que pone en memoria el arranque (util si falla el kernel por falta de algun modulo) 
-mkinitrd /boot/initrd-2.6.*.img 2.6.* (version del kernel)              <- reconstruye el fichero.
-mkinitrd --with=module /boot/initrd-2.6.*.img 2.6.* (version del kernel) <- reconstruye el fichero y le añade ese modulo
-drakut -v
+Kernel en el arranque necesita algunos modulos pero no puede cargarlos porque necesita modulos para acceder a ellos (como ext3). Para ellos esta el **initrd** (grub.conf) path a un fichero img que contiene todos los modulos necesarios en binario. Este fichero se carga en memoria para el arranque del kernel.
 
-Lo normal es que uses esto en con un sistema con el initrd corrupto. Luego arrancaras con el cd linux rescue. Eso te montara algunas particiones como /boot del sistema de ficheros de tu maquina en /mnt/sysadmin/. necesitas el comando mkinitrd accesible. Si no esta en la imagen del cd tienes que montar /dev/sda2 en /mnt/sysadmin/root/. Para poder ejecutar el comando necesitas ejecutarlo en chroot:
-chroot /mnt/sysadmin/root/ mkinitrd  /boot/initrd-2.6.*.img
+* `mkinitrd` -> con esto reconstruyes los modulos que pone en memoria el arranque (util si falla el kernel por falta de algun modulo) 
+* `mkinitrd /boot/initrd-2.6.*.img 2.6.*` (version del kernel)  <- reconstruye el fichero.
+* `mkinitrd --with=module /boot/initrd-2.6.*.img 2.6.*` (version del kernel) <- reconstruye el fichero y le añade ese modulo
+* drakut -v
 
-hwbrowser -> es como lshw pero grafico
-/proc/sys/ -> puedes tunear el kernel con esos ficheros ó usar
-/etc/sysctl.conf (sy lo cambias despues ejecuta sysctl -p)
-sysctl -w param=x -> para configurar un parametro
-sysctl -a -> te muestra los paremetros de configuracion
+Lo normal es que uses esto en con un sistema con el initrd corrupto. Luego arrancaras con el cd linux rescue. Eso te montara algunas particiones como /boot del sistema de ficheros de tu maquina en /mnt/sysadmin/. necesitas el comando mkinitrd accesible. Si no esta en la imagen del cd tienes que montar /dev/sda2 en `/mnt/sysadmin/root/`. Para poder ejecutar el comando necesitas ejecutarlo en chroot:
 
-UDEV
-=======================================================================================
-es un demonio que controla los devices contectados al sistema y crea el enlace a el en /dev. SI se desconecta lo quita.
+`chroot /mnt/sysadmin/root/ mkinitrd  /boot/initrd-2.6.*.img`
 
-hal-device -> para ver todos los devices conectados. tambien puedes usar:
-lspci
-lsusb
-o usar /proc
+* `hwbrowser` -> es como lshw pero grafico.
+* `/proc/sys/` -> puedes tunear el kernel con esos ficheros ó usar.
+* `/etc/sysctl.conf` (sy lo cambias despues ejecuta sysctl -p)
+* `sysctl -w param=x` -> para configurar un parametro.
+* `sysctl -a` -> te muestra los paremetros de configuracion.
 
-SYSTEMD
-=======================================================================================
-Sustituye a init. Runlevels:
+### UDEV
+
+es un demonio que controla los devices contectados al sistema y crea el enlace a el en **/dev**. SI se desconecta lo quita.
+
+* `hal-device` -> para ver todos los devices conectados. tambien puedes usar:
+* `lspci`
+* `lsusb`
+* o navegar `/proc`
+
+### SYSTEMD
+
+Sustituye a init. Runlevels.
+
 Organiza los runlevels en Targets. Dentro de cada target estan los Units(programas que corren en ese nivel o target) Utiliza Cgroups (Control Groups) para controlar los recursos asignados a las Units.
 
 target                    init runlevel
