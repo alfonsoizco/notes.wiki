@@ -44,22 +44,22 @@ HTTPD:   require all granted
 ## AYUDA
 
 * **man** -> Ayuda principal del sistema (MANual). Está dividida en páginas temáticas, siendo las más importantes la 5, la 8 y la 1.
-          o man man -> Ayuda sobre man.
-          o man 5 -> ficheros de configuración (ej. man 5 inittab)
-          o man 8 -> /sbin/ comandos de root (ej. man 8 fdisk)
-          o man 1 -> /bin/ comandos que puede ejecutar cualquier usuario (ej. man 1 ls)
-          o man 7 -> ayuda genérica (ej. man 7 wireless)
-          o man 2 -> llamadas al sistema
-          o man 3 -> funciones de lenguajes de programación
-          o man 4 -> dispositivos (devices)
-          o man 6 -> juegos
+* man man -> Ayuda sobre man.
+* man 5 -> ficheros de configuración (ej. man 5 inittab)
+* man 8 -> /sbin/ comandos de root (ej. man 8 fdisk)
+* man 1 -> /bin/ comandos que puede ejecutar cualquier usuario (ej. man 1 ls) 
+* man 7 -> ayuda genérica (ej. man 7 wireless) 
+* man 2 -> llamadas al sistema
+* man 3 -> funciones de lenguajes de programación
+* man 4 -> dispositivos (devices) 
+* man 6 -> juegos 
+
 * **makewhatis** -> genera una base de datos con la primera linea de todas las páginas del Manual, la linea en la que se describe cada comando. Esa base de datos luego es usada por los dos comandos siguientes.
 ** **whatis** -> busca palabras completas en la base de datos (ej. whatis ls).
 ** **apropos** -> busca cadenas en la base de datos (ej. apropos ls).
 ** **man -k "word"** -> busca cadenas en la base de datos (ej. man -k ls).
 * mandb -> Actualiza la bbdd de man pages.
 * /usr/share/doc -> tienes documentacion de cada paquete con ejemplos de configuracion.
-
 
 ## PAQUETES (YUM/RPM)
 
@@ -300,10 +300,10 @@ Necesita acceso a los ficheros antes. Monta `/etc`
 
 ### KERNEL
 
-Targets are the old init level. Change kernel to start in modo mono-user
-linux16 /vmlinuz-3.10.... systemd.unit=emergency.target
+Targets are the old init level. Change kernel to start in modo **mono-user**
+`linux16 /vmlinuz-3.10.... systemd.unit=emergency.target`
 
-`Kernel modules utilities`
+#### Kernel modules utilities
 
 * `ldd ejecutable` -> lista los modulos que usa ese ejecutable
 *` lsmod` -> lista modulos cargados en memoria  ** /proc/modules
@@ -347,6 +347,7 @@ Sustituye a init. Runlevels.
 
 Organiza los runlevels en Targets. Dentro de cada target estan los Units(programas que corren en ese nivel o target) Utiliza Cgroups (Control Groups) para controlar los recursos asignados a las Units.
 
+```
 target                    init runlevel
 halt, poweroff, runlevel0, shutdown        0
 rescue, runlevel1                1, s, single
@@ -355,73 +356,80 @@ graphical, runlevel5            5
 reboot, runlevel6                6
 delfault                    3 or 5
 emergency                N/A    Emergency shell. Root fs mounted in read-only
+```
 
-Administrative tasks with systemd
-==================================
+**Administrative tasks with systemd**
+
 List services failed on start:
+```
 systemctl --failed
 systemctl --failed --type=service
+```
 
 Path where are files that define services.
-/usr/lib/systemd/system/
+`/usr/lib/systemd/system/`
 
 Custom service files.
-/etc/systemd/system/
+`/etc/systemd/system/`
 
 List sockets
-systemctl list-units --type=socket --all
+`systemctl list-units --type=socket --all`
 
 Service dependencies tree
-systemctl list-dependencies crond.service
+`systemctl list-dependencies crond.service`
 
 Enable / Disable service (chkconfig)
-systemctl disable  crond.service
+`systemctl disable  crond.service`
 
 Clear systemctl 
-systemctl reset-failed
+`systemctl reset-failed`
 
 Show all possible targets:
-systemctl list-units --type=target --all
+`systemctl list-units --type=target --all`
 
 Show the current default target level (runlevel)
-systemctl get-default
+`systemctl get-default`
 
 Change the default level:
-systemctl set-default multi-user.target
+`systemctl set-default multi-user.target`
 
 Switch from current runlevel to runlevel 3
-systemctl isolate multi-user.target
+`systemctl isolate multi-user.target`
 
-journalctl -> tool to see logs (journald is a daemon that process the logs)
+`journalctl` -> tool to see logs (journald is a daemon that process the logs)
 
-NETWORK
-=======================================================================================
-nm -> network manager
+## NETWORK
 
-nmcli -> new command to create and modify interface config.tab tab show options.
-nmcli dev status -> status of interfaces
-nmcli con show -> netstat -puntal
-ip addr show eth0 -> show config of interfaces (ifconfig)
+* `nm` -> network manager
+* `nmcli` -> new command to create and modify interface config.tab tab show options.
+* `nmcli dev status` -> status of interfaces
+* `nmcli con show` -> `netstat -puntal`
+* `ip addr show eth0` -> show config of interfaces (ifconfig)
 
-Create config in interface static-eth0 (/etc/sysconfig/network-scripts/ifcfg-static-eth0) with static files.
+Create config in interface **static-eth0** (`/etc/sysconfig/network-scripts/ifcfg-static-eth0`) with static files.
+
+```
 nmcli con add con-name static-eth0 type ethernet ifname static-eth0  ip4 10.0.2.5/24 gw4 10.0.2.1
 nmcli con modify static-eth0 ipv4.method manual (method: manual|auto|dhcp)
 nmcli con down static-eth0 ; nmcli con up static-eth0
+```
 
+```
 nmcli con modify static-eth0 ipv4.dns 10.0.2.4
 nmcli con modify static-eth0 +ipv4.dns 8.8.8.8 -> add another dns entry.
 nmcli con reload -> read the config
 nmcli con up static-eth0 -> para aplicar la configuracion
 nmcli dev dis eth0 -> deactivate interface
+```
 
-ip route -> show routes
-ip -6 route -> show routes ipv6
-ping6 hostname
+* `ip route` -> show routes
+* `ip -6 route` -> show routes ipv6
+* `ping6 hostname`
 
-hostnamectl set-hostname demo.example.com -> change permanently the hostname.
+* `hostnamectl set-hostname demo.example.com` -> change permanently the hostname.
 
-NETWORK TEAMING
-========================================
+### NETWORK TEAMING
+
 You pass the team parameters into a json. {“runner”: {“name”:”loadbalancer”}} 
 It can be: loadbalancer, roundrobin,activebackup
 
