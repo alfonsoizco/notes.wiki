@@ -267,7 +267,7 @@ Generar graficas a partir del fichero dump.
 
 **Hacer rsync sobre ssh a traves de un puerto diferente a una maquina remota (mismo directorio de destino):**
 
-`rsync -avz -e 'ssh -p 23232' /var/www/magento/* 10.34.0.193:/var/www/magento/.`
+`rsync -avz -e 'ssh -p 23232 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null' /var/www/magento/* 10.34.0.193:/var/www/magento/.`
 
 Para ficheros grandes usa la opcion: 
 
