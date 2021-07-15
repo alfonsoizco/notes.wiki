@@ -1,3 +1,9 @@
+** Herramienta para hacer test the load (DDoS)**
+`wrk -t12 -c400 -d30s http://127.0.0.1:8080/index.html`
+This runs a benchmark for 30 seconds, using 12 threads, and keeping 400 HTTP connections open.
+
+https://github.com/wg/wrk
+
 **Capturar todo el trafico del puerto 25 en una ip de la maquina:**
 
 `$ tcpdump -i bge0 tcp port 25 host servername`
