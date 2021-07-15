@@ -1,6 +1,24 @@
+**Tool to add latency tp nest network**
+
+My average latency to google.com is 23.6ms in order to get 120ms of latency I need to add 96.6ms, for ease of use I will round-up to 97.
+
+`$ tc qdisc add dev eth0 root netem delay 97ms`
+
+To verify the command set the rule run tc -s.
+
+```
+$ tc -s qdisc
+qdisc netem 8002: dev eth0 root refcnt 2 limit 1000 delay 97.0ms
+```
+
+As you can see the 97ms delay rule has been added to netem, now we test with another ping.
+
+https://bencane.com/2012/07/16/tc-adding-simulated-network-latency-to-your-linux-server/
+
 **Herramienta para hacer test the load (DDoS)**
 
 `wrk -t12 -c400 -d30s http://127.0.0.1:8080/index.html`
+
 This runs a benchmark for 30 seconds, using 12 threads, and keeping 400 HTTP connections open.
 
 https://github.com/wg/wrk
