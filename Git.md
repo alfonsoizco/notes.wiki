@@ -10,3 +10,6 @@ This removes the filename from the index, without touching your working tree.
 
 ### How to see all the branches locally and remotely?
 `git branch -vva`
+
+### How create a new branch
+`git branch <new-branch>`
