@@ -12,19 +12,20 @@ This removes the filename from the index, without touching your working tree.
 `git branch -vva`
 
 ### How create a new local branch
-`git branch <new-branch>`
+`git checkout -b <branch>`
 
-Used for:
-* creating new local branches
-* deleting existing local or remote branches
-* listing local and/or remote branches
-* listing branches that e.g. haven't been merged yet
-https://www.git-tower.com/learn/git/faq/create-branch/
+If branch already exists you need to edit index git fila and change .git/HEAD by the branch name.
+- or -
+`git switch <existing_branch>`
 
-### Switch default repo to my branch:
-
+Check it with `git branch`:
 ### Push the new branch to the remote:
 `git push -u origin new-branch`
 
-### Change the branch name
-`git branch -m master default`
+### Push changes to branch
+```
+git status
+git commit -m "message"
+git add .
+git push -u origin localBranch:remoteBranch
+```
