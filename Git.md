@@ -35,3 +35,9 @@ git push -u origin localBranch:remoteBranch
 
 ### Diff a local file with remote version in Git 
 `git diff origin/master -- [local-path]`
+
+### Delete local copy of file and download remote file from repo
+```
+rm includes/configuracion/alter-configuracion-activation.php
+git checkout alfonso includes/configuracion/alter-configuracion-activation.php
+```
