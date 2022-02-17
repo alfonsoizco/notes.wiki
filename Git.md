@@ -32,3 +32,6 @@ git push -u origin localBranch:remoteBranch
 
 ### Cancel commits not pushed in current branch
 `git reset --soft HEAD^`
+
+### Diff a local file with remote version in Git 
+`git diff origin/master -- [local-path]`
