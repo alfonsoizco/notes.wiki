@@ -29,3 +29,6 @@ git commit -m "message"
 git add .
 git push -u origin localBranch:remoteBranch
 ```
+
+### Cancel commits not pushed in current branch
+`git reset --soft HEAD^`
