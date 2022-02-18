@@ -424,6 +424,11 @@ Su función es la de gestionar la presencia de bucles en topologías de red debi
 
 Cuando existen bucles en la topología de red, los dispositivos de interconexión de nivel de enlace de datos reenvían indefinidamente las tramas Broadcast y multicast creando un bucle infinito que consume tanto ancho de banda en la red como CPU de los dispositivos de enrutamiento. Esto provoca que la red degrade en muy poco tiempo pudiéndose quedar inutilizable. Al no existir un campo TTL (Time To Live, Tiempo de Vida) en las tramas de capa 2 se quedan atrapadas indefinidamente hasta que un administrador de sistemas rompe el bucle.
 
+### SSL
+
+https://docs.oracle.com/cd/E19424-01/820-4811/gbfkr/index.html
+
+### HTTPS
 # Sistema de Ficheros UNIX/Linux
 
 ### sector: 
