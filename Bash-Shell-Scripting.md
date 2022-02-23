@@ -1,4 +1,17 @@
 
+### UNTIL
+```
+#!/bin/bash
+
+counter=0
+
+until [ $counter -gt 5 ]
+do
+  echo Counter: $counter
+  ((counter++))
+done
+```
+
 ### WHILE
 
 Leer un fichero linea a linea e imprimir el numero de linea con el total de lineas al final:
