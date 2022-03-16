@@ -272,4 +272,6 @@ In electronics and telecommunications, jitter is the deviation from true periodi
 Jitter can be quantified in the same terms as all time-varying signals, e.g., root mean square (RMS), or peak-to-peak displacement. Jitter period is the interval between two times of maximum effect (or minimum effect) of a signal characteristic that varies regularly with time. 
 Jitter may be caused by electromagnetic interference and crosstalk with carriers of other signals. Jitter can cause a display monitor to flicker, affect the performance of processors in personal computers, introduce clicks or other undesired effects in audio signals, and cause loss of transmitted data between network devices. The amount of tolerable jitter depends on the affected application.
 
+Ref: https://en.wikipedia.org/wiki/Jitter
+
 
