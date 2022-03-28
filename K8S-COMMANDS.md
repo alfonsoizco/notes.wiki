@@ -1,20 +1,27 @@
 Switch to the appropriate context with kubectl:
+
 `$ kubectl config use-context acgk8s`
 
 Count the number of nodes ready to run a normal workload:
+
 `$ kubectl get nodes`
 
 Check that the worker nodes can run normal workloads:
+
 `$ kubectl describe node  acgk8s-worker1`
 
 Obtain error messages from a container's log:
+
 `$ kubectl logs -n backend data-handler -c proc`
 
 Return only the error messages:
+
 `$ kubectl logs -n backend data-handler -c proc | grep ERROR`
 
 Locate which Pod in the web namespace with the label app=auth is using the most CPU (In some cases, other pods may show as consuming more cpu):
+
 `$ kubectl top pod -n web --sort-by cpu --selector app=auth`
 
 Open an interactive shell to the netshoot container:
+
 `$ kubectl exec --stdin --tty netshoot -- /bin/sh`
