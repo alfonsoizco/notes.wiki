@@ -37,3 +37,10 @@ Attach a label to Node:
 Scale a Deployment:
 
 `$ kubectl scale deployment.v1.apps/<my-deployment> --replicas=X`
+
+List all Container images in all namespaces
+
+`$ kubectl get pods --all-namespaces -o jsonpath="{.items[*].spec.containers[*].image}"`
+
+Ref: https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/#list-all-container-images-in-all-namespaces
+
