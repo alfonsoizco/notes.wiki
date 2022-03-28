@@ -25,3 +25,11 @@ Locate which Pod in the web namespace with the label app=auth is using the most 
 Open an interactive shell to the netshoot container:
 
 `$ kubectl exec --stdin --tty netshoot -- /bin/sh`
+
+Attach a label to Node:
+
+`$ kubectl label nodes <node-name> <label_key>=<label_value>`
+
+Scale a Deployment:
+
+`$ kubectl scale deployment.v1.apps/<my-deployment> --replicas=X`
