@@ -10,6 +10,10 @@ Check that the worker nodes can run normal workloads:
 
 `$ kubectl describe node  acgk8s-worker1`
 
+Obtain logs messages from a pod:
+
+`$ kubectl logs -n <namespace> <pod>`
+
 Obtain error messages from a container's log:
 
 `$ kubectl logs -n backend data-handler -c proc`
