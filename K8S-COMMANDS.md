@@ -44,3 +44,24 @@ List all Container images in all namespaces
 
 Ref: https://kubernetes.io/docs/tasks/access-application-cluster/list-all-running-container-images/#list-all-container-images-in-all-namespaces
 
+### Rollback a Deployment
+Ref: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment 
+
+Verify it by checking the rollout status:
+`$ kubectl rollout status deployment/<your-deployment>`
+
+Se number of replicas and status:
+`$ kubectl get rs`
+
+check the revisions of this Deployment:
+`$ kubectl rollout history deployment/<your-deployment>`
+
+See the details of each revision, run:
+`$ kubectl rollout history deployment/<your-deployment> --revision=2`
+
+Rolling Back to a Previous Revision
+`$ kubectl rollout undo deployment/<your-deployment>`
+
+Rollback to a specific revision by specifying it with --to-revision:
+`$ kubectl rollout undo deployment/nginx-deployment --to-revision=2`
+
