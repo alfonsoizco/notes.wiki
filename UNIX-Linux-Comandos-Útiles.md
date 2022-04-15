@@ -1,6 +1,12 @@
 ##### Indice de contenidos
 [Headers](#headers)  
 
+### SYSTEMD
+
+#### How to read live-tail logs of multiple services with journalctl - Tail logs of multiple services
+
+`$ sudo journalctl --follow _SYSTEMD_UNIT=docker.service + _SYSTEMD_UNIT=apache2.service`
+
 **Para espacio ocupado en disco:**
 
 * `df -h ` Te da la informacion de espacio de las particiones montadas
