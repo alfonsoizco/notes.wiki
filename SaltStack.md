@@ -6,6 +6,12 @@
 * It is also a CMDB. Uses push for sending config to minions and supports YAML and Jinja config templates. 
 * Support multiple masters, 10k minions, 
 
+### Grains and Pillars
+Key-value stores of data about the minions. 
+
+Grains: Static data describing a minion. 
+Pillars: Same as grains but are more dynamic and secure. 
+
 ### Salt Bootstrap
 
 `curl -L https://bootstrap.saltstack.com/ -o install_salt.sh`
@@ -116,4 +122,67 @@ Mach a list of minions:
 
 `sudo salt -L 'myminion, yourminion,theirminion' test.ping`
 
-Grain and pillar matching
+### Grain and pillar matching
+
+### Using grains
+
+Find OS family (Debian, redhat, etc) of all minions:
+
+`sudo salt '*' grains.item os_family`
+
+Find OS/distro:
+
+`sudo salt '*' grains.item os`
+
+Target some minions based on grains (--grain o -G) to exec a command:
+
+```
+sudo salt -G 'os_family:RedHat' test.ping
+sudo salt -G 'os:ubun*' test.ping
+```
+
+See a minion's whole list of grain data:
+
+`sudo salt '*' grains.items`
+
+Set your own custom grains:
+
+`sudo salt '*' grains.setval foo bar`
+
+Or use JSON
+
+`sudo salt '*' grains.setval bar '["larry", "mos", "curly"]'`
+
+Delete a grain
+Delete the value:
+
+`sudo salt '*' grains.delval bar` 
+
+Delete key and value:
+
+`sudo salt '*' grains.delval bar destructive=True`
+
+### Using Pillars (-I or --pillar)
+
+### Compound matching (-C)
+
+`sudo salt -C '*minion and G@os:Ubuntu and not L@yourminion,theirminion' test.ping`
+
+Options for filtering:
+
+G@os:Ubuntu - grain
+L@yourminion,theirminion - list
+E@web\d+\.(dev|qa|prod)\.loc - PCRE minion ID
+P@os:(RedHat|Fedora|CentOS) - Grains PCRE
+I@pdata:foobar - Pillar Glob
+S@192.168.1.0/24 or S@192.168.1.100 - Subnet/Ip address
+R@%foo.bar - Range cluster
+
+Logic:
+and, or, not
+
+
+
+
+sudo salt '*' 
+```
