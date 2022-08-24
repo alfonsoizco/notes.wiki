@@ -1,0 +1,98 @@
+### Notes
+* Uses ZeroMQ for communication between master and minions.
+* Salt allows executing commands in groups of servers in parallel. 
+* Mater-Minion architecture. 
+* Salt uses keys to auth communication between master and minions. It can also use Salt SSH which allows exec commands in minions without agent.
+* It is also a CMDB. Uses push for sending config to minions and supports YAML and Jinja config templates. 
+* Support multiple masters, 10k minions, 
+
+### Salt Bootstrap
+`curl -L https://bootstrap.saltstack.com/ -o install_salt.sh`
+`sudo sh install_salt.sh -h`
+
+It will only install minion. If you want to install master also:
+`sudo sh install_salt.sh -M -P`
+
+### Firewall
+Master listen TCP on ports 4505 and 4506.
+
+### DNS
+salt must resolv to master ip. 
+
+### Config
+Minion: /etc/salt/minion
+```
+master: salt
+id: myminion
+```
+```
+sudo service salt-minion restart
+sudo service salt-master restart
+```
+
+### Minions Keys management
+
+View all keys status in master:
+`sudo salt-key`
+
+Verify the key finger print matches the minion key. 
+`sudo salt-key -f myminion`
+
+use salt-call to execute a command to get the key fingerprint in the minion directly (in the minion console):
+`sudo salt-call --local key.finger`
+
+Accept minion key:
+`sudo salt-key -a myminion`
+
+Run a ping test in all minions:
+`sudo salt '*' test.ping`
+
+Get a functions list of module test:
+`sudo salt 'myminion' sys.list_functions test`
+
+View documentation/description of a function:
+`sudo salt '*' sys.doc test.fib`
+
+Use sys module to get useful info:
+`sudo salt '*' sys.list_functions sys`
+
+Help:
+`sudo salt --help`
+
+Get details of command execution:
+`sudo salt --verbose '*' test.sleep 2`
+
+Run shell echo command in all minions:
+`sudo salt '*' cmd.run_all 'echo HELLO'`
+
+Run salt command and set output format
+`sudo salt --out=raw '*' cmd.run_all 'echo HELLO'`
+--out=[raw|json|yaml|quiet]
+
+### Other options of salt commmand:
+--versions-report -  show salt's versions.
+-t TIMEOUT - try to run the command until timeout. 
+--async - run commands through minions without wait for responses. Only return the job id. 
+-v - verbose
+--show-timeout - shows which minions timeout on a given command. 
+
+### Targeting strings
+Uses regexps.
+
+```
+sudo salt '*' test.ping
+sudo salt 'my*' test.ping
+sudo salt 'my*min*' test.ping
+sudo salt '[a-m]yminion' test.ping
+sudo salt '??minion' test.ping
+```
+Perl compatible:
+```
+sudo salt -E '(my)?minion' test.ping
+sudo salt -E '^myminion$' test.ping
+sudo salt -E '((my)|(your))minion' test.ping
+```
+Mach a list of minions:
+sudo salt -L 'myminion, yourminion,theirminion' test.ping
+
+Grain and pillar matching
