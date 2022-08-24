@@ -10,6 +10,7 @@
 Key-value stores of data about the minions. 
 
 Grains: Static data describing a minion. 
+
 Pillars: Same as grains but are more dynamic and secure. 
 
 ### Salt Bootstrap
@@ -170,16 +171,27 @@ Delete key and value:
 
 Options for filtering:
 
-G@os:Ubuntu - grain
-L@yourminion,theirminion - list
-E@web\d+\.(dev|qa|prod)\.loc - PCRE minion ID
-P@os:(RedHat|Fedora|CentOS) - Grains PCRE
-I@pdata:foobar - Pillar Glob
-S@192.168.1.0/24 or S@192.168.1.100 - Subnet/Ip address
-R@%foo.bar - Range cluster
+* G@os:Ubuntu - grain
+
+* L@yourminion,theirminion - list
+
+* E@web\d+\.(dev|qa|prod)\.loc - PCRE minion ID
+
+* P@os:(RedHat|Fedora|CentOS) - Grains PCRE
+
+* I@pdata:foobar - Pillar Glob
+
+* S@192.168.1.0/24 or S@192.168.1.100 - Subnet/Ip address
+
+* R@%foo.bar - Range cluster
 
 Logic:
-and, or, not
+
+* and
+
+* or
+
+* not
 
 
 
