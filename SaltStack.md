@@ -85,10 +85,15 @@ Run salt command and set output format
 --out=[raw|json|yaml|quiet]
 
 ### Other options of salt commmand:
+
 --versions-report -  show salt's versions.
+
 -t TIMEOUT - try to run the command until timeout. 
+
 --async - run commands through minions without wait for responses. Only return the job id. 
+
 -v - verbose
+
 --show-timeout - shows which minions timeout on a given command. 
 
 ### Targeting strings
