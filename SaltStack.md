@@ -193,6 +193,14 @@ Logic:
 
 * not
 
+### Remote execution modules and functions
+
+See all [available execution modules](https://docs.saltproject.io/en/latest/py-modindex.html):
+
+`sudo salt '*' sys.list_modules`
+
+### Adding users
+
 
 
 
