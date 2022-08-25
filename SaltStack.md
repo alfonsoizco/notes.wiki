@@ -201,7 +201,84 @@ See all [available execution modules](https://docs.saltproject.io/en/latest/py-m
 
 ### Adding users
 
+Help page:
 
+`sudo salt '*' sys.doc user.add`
+
+Create a user and check:
+```
+sudo salt '*' user.add name <uid> <gid> <groups> <home> <shell>
+sudo salt '*' user.add larry
+sudo salt '*' user.info larry
+```
+
+### Install packages:
+
+Help page:
+
+`sudo salt '*' sys.doc pkg.install`
+
+Install a pkg:
+
+`sudo salt '*' pkg.install apache2`
+
+View all installed pkgs:
+
+`sudo salt '*' pkg.list_pkgs`
+
+Check a pkg version:
+
+`sudo salt '*' pkg.version nano`
+
+Remove a pkg:
+
+`sudo salt '*' pkg.remove nano`
+
+### Managing Services
+
+```
+sudo salt '*' service.status apache2
+sudo salt '*' service.stop apache2
+sudo salt '*' service.start apache2
+```
+
+### Monitoring minion states
+
+```
+sudo salt '*' status.diskusage
+sudo salt '*' status.loadavg
+sudo salt '*' status.meminfo
+sudo salt '*' status.uptime
+```
+
+### Running arbitrary commands:
+
+```
+sudo salt '*' cmd.run 'echo Hello'
+sudo salt '*' cmd.run_stdout 'echo Hello'
+sudo salt '*' cmd.run_stderr 'echo Hello'
+sudo salt '*' cmd.run_retcode 'echo Hello' -> 0 or 1
+sudo salt '*' cmd.run_all 'echo Hello' -> full output
+```
+
+### Create your own modules
+
+First a remote execution function in Salt:
+```
+def sleep (length):
+    time.sleep(int(length)) 
+    return True
+```
+
+Format: <module>.<function>
+
+### Cross-calling execution modules:
+
+You can call from your own code (in your module) any Salt function using the dictionary **__salt__**. For example, in a module you could call another salt function like this:
+
+`out = __salt__['cmd.run_stdout'](cmd, output_loglevel='trace')`
+
+### Grains and the __virtual__ function:
 
 
 sudo salt '*' 
