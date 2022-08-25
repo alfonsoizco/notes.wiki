@@ -280,6 +280,22 @@ You can call from your own code (in your module) any Salt function using the dic
 
 ### Grains and the __virtual__ function:
 
+The __virtual__ function is a function Salt looks for when it is loading execution modules. It serves a couple of purposes:
+* It helps Salt decide whether to load the module.
+* It can rename the module if needed.
+
+If __virtual__ functions returns False, Salt will not load any function from the module in question.
+```
+__virtualname__ = 'pkg'
+
+def __virtual__ ():
+    if __grains__.get('os_family', False) != 'Debian':
+        return False
+    return __virtualname__
+```
+
+### The __opts__ and __pillar__ functions
+
 
 sudo salt '*' 
 ```
