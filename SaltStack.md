@@ -270,7 +270,14 @@ def sleep (length):
     return True
 ```
 
-Format: <module>.<function>
+Format: \<module\>.\<function>\ (p.56)
+
+Custom modules live in: `/srv/salt/_modules/`
+
+When you write a custom module in python in this folder you push it to all the minions executing:
+
+`sudo salt '*' saltutil.sync_all`
+
 
 ### Cross-calling execution modules:
 
@@ -295,6 +302,31 @@ def __virtual__ ():
 ```
 
 ### The __opts__ and __pillar__ functions
+
+* __opts__ gives access in our modules to monion config options. Are values stored in the _config_ file. You can add any arbitrary key = value in the config file. 
+* __pillar__ gives access to pillars key value data. 
+
+### States
+
+* Are declarative infra states. Idempotent: only applies one time if the state is not the desired state. 
+* Uses .sls files extension in YAML format. 
+* Placed in `/srv/salt`
+
+Ex.:
+vim /srv/salt/apache.sls
+```
+install_apache:      -> Unique ID for the state.
+  pkg.installed:
+    - name: apache2  -> Function parameters (name)
+```
+Apply to minions:
+
+`sudo salt '*' state.sls apache`
+
+List state functions installed for a module (pkg)
+
+`sudo salt '*' sys.list_state_functions pkg`
+
 
 
 sudo salt '*' 
