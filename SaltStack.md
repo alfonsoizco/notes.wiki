@@ -327,7 +327,78 @@ List state functions installed for a module (pkg)
 
 `sudo salt '*' sys.list_state_functions pkg`
 
+Make sure that a service is always running: (Add to sls file)
 
+vim /srv/salt/apache.sls
+```
+make sure apache is running:      -> Unique ID for the state. It accepts spaces.
+  service.running:
+    - name: apache2  -> Function parameters (name)
+    - enable: True
+```
+
+Apply to minions:
+
+`sudo salt '*' state.sls apache`
+
+### Manage files
+
+Salt allow you to populate files from master to minions.
+
+Documentation:
+
+`sudo salt '*' sys.state_doc file.managed`
+
+Ex.
+File 1: /srv/salt/mod_status.conf
+```
+<Location /server-status>
+    SetHandler server-status
+    Order allow, deny
+    Allow from all
+</Location>
+```
+
+File 2: /srv/salt/mod_status.load
+```
+  LoadModule status_module /usr/lib/apache2/modules/mod_status.so
+```
+
+Add the 2 files to the apache.sls state declaration file. 
+
+```
+sync mod_apache.conf:
+  file.managed:
+    - name: /etc/apache2/mods-enabled/mod_status.conf 
+    - source: salt://mod_status.conf
+    - user: root
+    - group: root
+    - mode: 600
+
+sync mod_apache.load:
+  file.managed:
+    - name: /etc/apache2/mods-enabled/mod_status.load 
+    - source: salt://mod_status.load
+    - user: root
+    - group: root
+    - mode: 600
+```
+
+
+### Dependencies using requisites
+
+States in sls files are executed in order. You can change the order using requisites.
+
+**require** - the state can only be executed if the required state (other state) is successed executed.
+```
+make sure apache is running:
+  service.running:
+    - name: apache2  -> Function parameters (name)
+    - enable: True
+    - require:
+      - pkg: install_apache -> The state that must be executed successfully before this one. 
+```
+watch - 
 
 sudo salt '*' 
 ```
