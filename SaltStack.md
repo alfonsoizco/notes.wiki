@@ -384,12 +384,11 @@ sync mod_apache.load:
     - mode: 600
 ```
 
-
 ### Dependencies using requisites
 
 States in sls files are executed in order. You can change the order using requisites.
 
-**require** - the state can only be executed if the required state (other state) is successed executed.
+* **require** - the state can only be executed if the required state (other state) is successed executed.
 ```
 make sure apache is running:
   service.running:
@@ -398,7 +397,59 @@ make sure apache is running:
     - require:
       - pkg: install_apache -> The state that must be executed successfully before this one. 
 ```
-watch - 
+* **watch** - The watching state only executes if the watched state executes successfully firt. If the watched state changes the watching state can add additional behavior. 
+
+Ex. Restart apache if the files mod_status.* change. 
+
+```
+make sure apache is running:
+  service.running:
+    - name: apache2
+    - enable: True
+    - require:
+      - pkg: install_apache 
+    - watch: -> When this states changes apply the state enable true (restart it).
+      - file: sync mod_status.conf
+      - file: sync mod_status.load 
+```
+* **onfail** - Run an state only if another state fails. Self-healing infra.  
+* **onchanges** - Execute when another state changes. It is different of watch because it does not execute when the other state is created, only when it changes. 
+* **prereq** - Make a test run of an state that will possible make changes (for future states). ??
+* **use** - Allows an state to inherit the arguments of another state. ??
+
+### The _in requisites
+watch_in, require_in, etc. Requisites of this form force other states to depend on the state that contains the requisite. 
+
+Ex.:
+
+vim /srv/salt/apache.sls
+```
+install_apache:
+  pkg.installed:
+    - name: apache2
+
+make sure apache is running:
+  service.running:
+    - name: apache2  -> Function parameters (name)
+    - enable: True
+    - require:
+      - pkg: install_apache
+```
+
+Is equivalent to:
+```
+install_apache:
+  pkg.installed:
+    - name: apache2
+    - require_in:
+      - service: make sure apache is running
+
+make sure apache is running:
+  service.running:
+    - name: apache2  -> Function parameters (name)
+    - enable: True
+```
+
 
 sudo salt '*' 
 ```
