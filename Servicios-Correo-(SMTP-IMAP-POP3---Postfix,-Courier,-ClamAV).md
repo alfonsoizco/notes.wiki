@@ -1,3 +1,16 @@
+## SMTP Postfix
+
+* **MUA** - Mail User Agent. (outlook, mutt, etc). Send mail a MTA using protocol SMTP.
+* **MTA** - Mail Transport Agent. (Postfix, Exim, etc). Receives Mails and route them to correct MTA that owns the address using SMTP.
+* **MDA** - Message Delivery Agent. Is the sw that gets the mail from MTA in the dst server and place the mail in the ´local´ store. 
+
+### Postfix Features
+
+* **Modular design** - Each postfix process is less privileged design, isolated from each other and can be turn off and on if usage requires. 
+* **Shells and Processes** - Most Postfix processes are run by trusted master daemon. There are not child processes. 
+* **Security by Design** - 
+
+
 ## IMAP/POP3 (Courier)
 
 ### Configurar certificado de servidor (IMAP/POP3)
