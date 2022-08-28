@@ -118,7 +118,8 @@ Mails are classified into 4 types:
 
 4.5. **Other messages** - Smtp agent accepts only mails from authorized clients. It attempts to deliver them few times. If it is not possible bounce it back. 
 
-4.6. **Other Delivery Agents** - Postfix allows to configure other delivery agents for specific types of messages (in master.cf). Invoked thorugh class_transport parameter or through an entry in transport table
+4.6. **Other Delivery Agents** - Postfix allows to configure other delivery agents for specific types of messages (in master.cf). Invoked through **_class_transport_** parameter or through an entry in transport table, listed in **_transport_maps_** parameter. 2 common alternative delivery agents:
+
 
 
 ***
