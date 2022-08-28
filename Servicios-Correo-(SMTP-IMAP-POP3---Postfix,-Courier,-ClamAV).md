@@ -138,14 +138,27 @@ Postfix supports 3 database formats; btree, dbm and hash.
 
 `$ postconf default_database_type` 
 
-WHen a parameter value is a lookup table you must specify the type and the path.
+When a parameter value is a lookup table you must specify the type and the path.
 
 `parameter = type:name`
 
 Ex: `canonical_maps = hash:/etc/postfix/canonical`
  
-You can assign multiple lookup tables to one parameter. Search in order. Stops when finds the value. More details about domains and subdomains search (p.35)
+You can assign **multiple lookup tables to one parameter**. Search in order. Stops when finds the value. More details about domains and subdomains search (p.35)
 
+You can also store a **simple list** (no key value) in a lookup table. You need to define LHS keys (Left) and RHS values (Right) for each key, but the value is ignored.
+
+**Regular Expression tables** - By default lookup tables support POSIX regexp. You could use PCRE (perl regexp) but you need to compile the library in postfix. You need to specify you want to use it in your table. Ex>
+
+`body_checks = regexp:/etc/postfix/re_body_checks`
+
+Content:
+
+`/pattern/    value`
+
+Other formats: A tool to test any kind of lookup table. Ex:
+
+`postmap -q hash:/etc/postfix/transport`
 
 **/usr/lib/postfix** -> Postfix Daemons
 
@@ -162,7 +175,8 @@ You can use this command to set the config parameter:
 aliases database must be in the correct format. Use this command to rebuild the index:
 
 `$ newaliases`
- 
+
+**Alias Files ** 
 
 
 
