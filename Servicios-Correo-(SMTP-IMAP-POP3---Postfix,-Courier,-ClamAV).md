@@ -118,7 +118,14 @@ Mails are classified into 4 types:
 
 4.5. **Other messages** - Smtp agent accepts only mails from authorized clients. It attempts to deliver them few times. If it is not possible bounce it back. 
 
-4.6. **Other Delivery Agents** - Postfix allows to configure other delivery agents for specific types of messages (in master.cf). Invoked through **_class_transport_** parameter or through an entry in transport table, listed in **_transport_maps_** parameter. 2 common alternative delivery agents:
+4.6. **Other Delivery Agents** - Postfix allows to configure other delivery agents for specific types of messages (in master.cf). Invoked through **_class_transport_** parameter or through an entry in transport table, listed in **_transport_maps_** parameter. 2 common alternative delivery agents: pipe agents and lmtp agents. 
+
+4.6.1. Delivery via LMTP - Similar to SMTP protocol used to deliver between systems in same network. For example a postfix smtp delivers the mails to a pop3/imap server in the same network. 
+
+4.6.2. Delivery via PIPE - Uses the pipe daemon and send the messages to another program. For example an external content filter daemon.
+
+### General Config and Administration
+
 
 
 
