@@ -68,7 +68,7 @@ Examples:
 
 Each task performed by different programs (Most of them are Daemons). Master is the main program that start and terminate other programs that perform specific tasks. These programs stop or restart after a limit of executions or a timeout limit.  
 
-1. Messages come into Postfix in one of 4 ways.
+1. Messages come into Postfix in one of 4 ways. (IN)
 
 1.1. Message comes into Postfix locally.
 
@@ -90,7 +90,7 @@ Each task performed by different programs (Most of them are Daemons). Master is 
 
 > When dst address points to another address. Postfix resubmitted the msg as a new msg. 
 
-2. The Postfix Queue (Queue Manager):
+2. The Postfix Queue (Queue Manager)(QUEUE):
 
 cleanup daemon -> notifies queue manager when it has placed a new msg into the **incoming mail queue** -> queue manager uses trivial-rewrite to determine: 
 * the routing information
@@ -100,7 +100,29 @@ cleanup daemon -> notifies queue manager when it has placed a new msg into the *
 
 4 queues: incoming, active, deferred, corrupt. 
 
+1. New mails come to incoming queue. 
+2. Queue Manager moves mails from incoming to active queue and call one of the delivery agents to send the msg. 
+3. Queue Manager works with bounce and defer daemons to send notifications or return mails
+
+3. Mail Delivery (OUT)
+
+Mails are classified into 4 types: 
+
+4.1. **Local Delivery** - Users of local system (shell account) in which Postfix is running. Domain names for local delivery are listed in _**mydestination** parameter_. User can have a file in home dir called _.forward_.
+
+4.2. **virtual alias** - Are all forwarded to other addresses. Domains are listed in _**virtual_alias_domains**_ parameter. Users and their real addresses are listed in lookup tables defined in _**virtual_alias_maps**_ parameters. 
+
+4.3. **virtual mailbox** - Virtual delivery agent. This mailboxes are not associated with a local user. Domains are listed in _**virtual_mailbox_domains**_ parameter. Users and their mailbox files are listed in lookup tables defined in _**virtual_mailbox_maps**_ parameters.
+
+4.4. **relay** - Handled by **smtp delivery agent**. Sends the mails to the server that manages that domain. Relay domains are listed in _**relay_domains parameter**_. 
+
+4.5. **Other messages** - Smtp agent accepts only mails from authorized clients. It attempts to deliver them few times. If it is not possible bounce it back. 
+
+4.6. **Other Delivery Agents** - Postfix allows to configure other delivery agents for specific types of messages (in master.cf). Invoked thorugh class_transport parameter or through an entry in transport table
+
+
 ***
+## IMAP/POP3 (Dovecot)
 
 ## IMAP/POP3 (Courier)
 
