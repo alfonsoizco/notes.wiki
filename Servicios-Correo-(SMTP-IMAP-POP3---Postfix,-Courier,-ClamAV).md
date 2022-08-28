@@ -97,7 +97,8 @@ cleanup daemon -> notifies queue manager when it has placed a new msg into the *
 * the transport method to use
 * the next host for delivery 
 * the recipient address.
- 
+
+4 queues: incoming, active, deferred, corrupt. 
 
 ***
 
