@@ -78,11 +78,26 @@ Each task performed by different programs (Most of them are Daemons). Master is 
 
 1.2. Comes over the network.
 
-
+> smtp daemon -> The daemon performs sanity checks -> cleanup daemon -> incoming queue -> queue manager -> Delivery agent to send message to next hop or ultimate dst. 
 
 1.3. A message already into Postfix (accepted before) is resubmitted for forwarding to another address.
 
-1.4. Postfix generates messages itself (notifications)
+1.3.1. Postfix generates messages itself (notifications)
+
+> When a message is deferred or it can't be delivered. defer or bounce daemon -> create a new error message -> cleanup daemon handles the error message.  
+
+1.3.2. Email Forwarding:
+
+> When dst address points to another address. Postfix resubmitted the msg as a new msg. 
+
+2. The Postfix Queue (Queue Manager):
+
+cleanup daemon -> notifies queue manager when it has placed a new msg into the **incoming mail queue** -> queue manager uses trivial-rewrite to determine: 
+* the routing information
+* the transport method to use
+* the next host for delivery 
+* the recipient address.
+ 
 
 ***
 
