@@ -120,11 +120,33 @@ Mails are classified into 4 types:
 
 4.6. **Other Delivery Agents** - Postfix allows to configure other delivery agents for specific types of messages (in master.cf). Invoked through **_class_transport_** parameter or through an entry in transport table, listed in **_transport_maps_** parameter. 2 common alternative delivery agents: pipe agents and lmtp agents. 
 
-4.6.1. Delivery via LMTP - Similar to SMTP protocol used to deliver between systems in same network. For example a postfix smtp delivers the mails to a pop3/imap server in the same network. 
+4.6.1. **Delivery via LMTP** - Similar to SMTP protocol used to deliver between systems in same network. For example a postfix smtp delivers the mails to a pop3/imap server in the same network. 
 
-4.6.2. Delivery via PIPE - Uses the pipe daemon and send the messages to another program. For example an external content filter daemon.
+4.6.2. **Delivery via PIPE** - Uses the **pipe daemon** and send the messages to another program. For example an external content filter daemon.
 
 ### General Config and Administration
+
+**/etc/postfix** -> Config files and lookup tables
+* **master.cf** - Owned by root user. Used by master postfix daemon. `$ postfix reload` 
+* **main.cf** - Most of your config occurs in this file. Sample files are located in `sample_directory`. It can be edited with the postconf command. Space or tab at the beginning of line means it is a break of previous line. Accepts variables, start with $. Parameters accepts multiple values, separated by comma, spaces, tabs or new lines. `$ postfix reload`
+* **Lookup Tables** - 
+ 
+* /usr/lib/postfix    -> Postfix Daemons
+* /var/spool/postfix  -> Queue files
+* /usr/sbin/          -> Postfix commands
+
+Config param **_myhostname_** -> Must be set to Fully Qualified Hostname. Ex: mail.example.com/ Also hostname command should resolv the same full name. 
+
+You can use this command to set the config parameter:
+
+`$ postconf -e myhostname=mail.example.com`
+
+aliases database must be in the correct format. Use this command to rebuild the index:
+
+`$ newaliases`
+ 
+
+
 
 
 
