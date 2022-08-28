@@ -129,11 +129,29 @@ Mails are classified into 4 types:
 **/etc/postfix** -> Config files and lookup tables
 * **master.cf** - Owned by root user. Used by master postfix daemon. `$ postfix reload` 
 * **main.cf** - Most of your config occurs in this file. Sample files are located in `sample_directory`. It can be edited with the postconf command. Space or tab at the beginning of line means it is a break of previous line. Accepts variables, start with $. Parameters accepts multiple values, separated by comma, spaces, tabs or new lines. `$ postfix reload`
-* **Lookup Tables** - 
+* **Lookup Tables** 
+key value tables in Unix database files. They are indexed files. They have a unique key. When you create your file you create the index by executing: 
+
+`$ postmap /etc/postfix/canonical` (example)
+
+Postfix supports 3 database formats; btree, dbm and hash.
+
+`$ postconf default_database_type` 
+
+WHen a parameter value is a lookup table you must specify the type and the path.
+
+`parameter = type:name`
+
+Ex: `canonical_maps = hash:/etc/postfix/canonical`
  
-* /usr/lib/postfix    -> Postfix Daemons
-* /var/spool/postfix  -> Queue files
-* /usr/sbin/          -> Postfix commands
+You can assign multiple lookup tables to one parameter. Search in order. Stops when finds the value. More details about domains and subdomains search (p.35)
+
+
+**/usr/lib/postfix** -> Postfix Daemons
+
+**/var/spool/postfix** -> Queue files
+
+**/usr/sbin/** -> Postfix commands
 
 Config param **_myhostname_** -> Must be set to Fully Qualified Hostname. Ex: mail.example.com/ Also hostname command should resolv the same full name. 
 
