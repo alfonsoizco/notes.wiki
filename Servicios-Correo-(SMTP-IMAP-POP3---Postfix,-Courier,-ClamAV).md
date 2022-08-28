@@ -44,7 +44,7 @@ quit
 ...
 ```
 
-EHLO command instead or HELO for Enhanced SMTP.
+EHLO command instead or HELO for [Extended SMTP](https://www.techtarget.com/whatis/definition/ESMTP-Extended-Simple-Mail-Transfer-Protocol).
 
 ### SMTP response codes
 
@@ -72,7 +72,13 @@ Each task performed by different programs (Most of them are Daemons). Master is 
 
 1.1. Message comes into Postfix locally.
 
+> Local messages are deposited into the **maildrop directory** of the Postfix queue by **postdrop command**. The **pickup daemon** reads the message from the queue and feeds it to the **cleanup daemon**. The **cleanup daemon** works with the trivial-rewrite daemon. This daemon fix missing headers, convers address to canonical format or replace them with values from virtual tables lookup. The cleanup daemon notifies the queue manager after it has placed the message into the incoming queue. The queue manager invokes the appropriate delivery agent to send the message. 
+
+> postdrop program -> maildrop dir/queue -> pickup daemon -> cleanup daemon -> trivial-rewrite daemon -> queue manager -> next hop or ultimate dst. 
+
 1.2. Comes over the network.
+
+
 
 1.3. A message already into Postfix (accepted before) is resubmitted for forwarding to another address.
 
