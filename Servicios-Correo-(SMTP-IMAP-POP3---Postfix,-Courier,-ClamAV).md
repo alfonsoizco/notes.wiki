@@ -8,8 +8,77 @@
 
 * **Modular design** - Each postfix process is less privileged design, isolated from each other and can be turn off and on if usage requires. 
 * **Shells and Processes** - Most Postfix processes are run by trusted master daemon. There are not child processes. 
-* **Security by Design** - 
+* **Security by Design** - Avoid buffer overflow attaches using dynamic buffer size based on data size. It uses chroot dirs for each process. Postfix procs are allowed to use a limited amount of memory. (resilient to DDOS).
 
+### Prerequistes
+
+* Reject vs Bounce
+* Envelope Addresses (SMTP protocol) and Message Headers (message Body)
+
+### Email Message Format (RFC 2822)
+Headers and body, ends with '.'. 
+
+### The SMTP Protocol
+```
+telnet mail.example.com 25
+...
+HELO mail.myserver.com
+...
+MAIL FROM:<me@myserver.com>
+...
+RCPT TO:<him@example.com>
+...
+DATA
+
+Date: Mon, 8 Apr 2003 15:30:55 -0200
+From: <me@myserver.com>
+To: <him@example.com>
+Reply-To: <me@myserver.com>
+Subject: Test
+
+message text.
+.
+
+...
+quit
+...
+```
+
+EHLO command instead or HELO for Enhanced SMTP.
+
+### SMTP response codes
+
+* 2xx - Success
+* 3xx - Command accepted but server waits additional info.
+* 4xx - Error. Temporary error. 
+* 5xx - Error. Permanent error. 
+
+Examples: 
+
+[SMTP Telnet test.](https://mailtrap.io/blog/how-to-test-smtp-server/)
+
+
+## SMTP Diagnostics Tools
+
+* [MX Tool Box.](https://mxtoolbox.com/diagnostic.aspx)
+* [SMTP Test Tool Online.](https://www.wormly.com/test-smtp-server/host/correo.cdmon.com/sendmail/0/id/47RQUziF)
+* [SMTP Relay and Others Test Online.](http://www.test-smtp.com/)
+
+### Postfix Architecture
+
+Each task performed by different programs (Most of them are Daemons). Master is the main program that start and terminate other programs that perform specific tasks. These programs stop or restart after a limit of executions or a timeout limit.  
+
+1. Messages come into Postfix in one of 4 ways.
+
+1.1. Message comes into Postfix locally.
+
+1.2. Comes over the network.
+
+1.3. A message already into Postfix (accepted before) is resubmitted for forwarding to another address.
+
+1.4. Postfix generates messages itself (notifications)
+
+***
 
 ## IMAP/POP3 (Courier)
 
