@@ -176,7 +176,16 @@ aliases database must be in the correct format. Use this command to rebuild the 
 
 `$ newaliases`
 
-**Alias Files ** 
+**Alias Files** 
+
+* Located in /etc
+* Normally you have multiple aliases files for separating mailing lists. 
+* **_alias_maps_** parameter points to your alias files. Ex.: `alias_maps = hash:/etc/aliases` You need also to tell newaliases command where to find the alias database with parameter **_alias_database = hash:/etc/postfix/aliases_**.
+* Build alias database: `postalias /etc/aliases` 
+* `newaliases` command rebuild the database. It uses **_alias_database_** parameter to know where to find the file. 
+
+Alias file format
+
 
 
 
