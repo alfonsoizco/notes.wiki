@@ -1,19 +1,8 @@
-## SMTP Postfix
+# SMTP 
 
 * **MUA** - Mail User Agent. (outlook, mutt, etc). Send mail a MTA using protocol SMTP.
 * **MTA** - Mail Transport Agent. (Postfix, Exim, etc). Receives Mails and route them to correct MTA that owns the address using SMTP.
 * **MDA** - Message Delivery Agent. Is the sw that gets the mail from MTA in the dst server and place the mail in the ´local´ store. 
-
-### Postfix Features
-
-* **Modular design** - Each postfix process is less privileged design, isolated from each other and can be turn off and on if usage requires. 
-* **Shells and Processes** - Most Postfix processes are run by trusted master daemon. There are not child processes. 
-* **Security by Design** - Avoid buffer overflow attaches using dynamic buffer size based on data size. It uses chroot dirs for each process. Postfix procs are allowed to use a limited amount of memory. (resilient to DDOS).
-
-### Prerequistes
-
-* Reject vs Bounce
-* Envelope Addresses (SMTP protocol) and Message Headers (message Body)
 
 ### Email Message Format (RFC 2822)
 Headers and body, ends with '.'. 
@@ -57,12 +46,24 @@ Examples:
 
 [SMTP Telnet test.](https://mailtrap.io/blog/how-to-test-smtp-server/)
 
-
 ## SMTP Diagnostics Tools
 
 * [MX Tool Box.](https://mxtoolbox.com/diagnostic.aspx)
 * [SMTP Test Tool Online.](https://www.wormly.com/test-smtp-server/host/correo.cdmon.com/sendmail/0/id/47RQUziF)
 * [SMTP Relay and Others Test Online.](http://www.test-smtp.com/)
+
+## SMTP: Postfix
+
+### Postfix Features
+
+* **Modular design** - Each postfix process is less privileged design, isolated from each other and can be turn off and on if usage requires. 
+* **Shells and Processes** - Most Postfix processes are run by trusted master daemon. There are not child processes. 
+* **Security by Design** - Avoid buffer overflow attaches using dynamic buffer size based on data size. It uses chroot dirs for each process. Postfix procs are allowed to use a limited amount of memory. (resilient to DDOS).
+
+### Prerequistes
+
+* Reject vs Bounce
+* Envelope Addresses (SMTP protocol) and Message Headers (message Body)
 
 ### Postfix Architecture
 
@@ -98,7 +99,7 @@ cleanup daemon -> notifies queue manager when it has placed a new msg into the *
 * the next host for delivery 
 * the recipient address.
 
-4 queues: incoming, active, deferred, corrupt. 
+**4 queues: incoming, active, deferred, corrupt.** 
 
 1. New mails come to incoming queue. 
 2. Queue Manager moves mails from incoming to active queue and call one of the delivery agents to send the msg. 
@@ -130,7 +131,9 @@ Mails are classified into 4 types:
 * **master.cf** - Owned by root user. Used by master postfix daemon. `$ postfix reload` 
 * **main.cf** - Most of your config occurs in this file. Sample files are located in `sample_directory`. It can be edited with the postconf command. Space or tab at the beginning of line means it is a break of previous line. Accepts variables, start with $. Parameters accepts multiple values, separated by comma, spaces, tabs or new lines. `$ postfix reload`
 * **Lookup Tables** 
-key value tables in Unix database files. They are indexed files. They have a unique key. When you create your file you create the index by executing: 
+key value tables in Unix database files. They are indexed files. They have a unique key. 
+
+When you create your file you create the index by executing: 
 
 `$ postmap /etc/postfix/canonical` (example)
 
@@ -166,13 +169,15 @@ Other formats: A tool to test any kind of lookup table. Ex:
 
 **/usr/sbin/** -> Postfix commands
 
-Config param **_myhostname_** -> Must be set to Fully Qualified Hostname. Ex: mail.example.com/ Also hostname command should resolv the same full name. 
+Config param **_myhostname_** -> Must be set to Fully Qualified Hostname. Ex: mail.example.com 
+
+Also `$ hostname` command should resolv the same full name. 
 
 You can use this command to set the config parameter:
 
 `$ postconf -e myhostname=mail.example.com`
 
-aliases database must be in the correct format. Use this command to rebuild the index:
+**aliases database** must be in the correct format. Use this command to rebuild the index:
 
 `$ newaliases`
 
@@ -184,18 +189,60 @@ aliases database must be in the correct format. Use this command to rebuild the 
 * Build alias database: `postalias /etc/aliases` 
 * `newaliases` command rebuild the database. It uses **_alias_database_** parameter to know where to find the file. 
 
-Alias file format
+### Alias file format
 
+Alias files can have blank lines and comments. An alias definition can be broken onto multiple lines if continuation lines start with whitespace.
 
+Both key and value should be quoted if they contain special characters (#, :, @)
 
+`alias: target1, target2, ...`
 
+**LHS (Key)** is alias a local address (No domain or subdomain)
+**RHS (Value)** can be: 
 
+* Email address. Ex.: `kyle.dent:    kdent, kdent@orelly.com`
+* Filename. Ex.: `info:    /usr/local/mail/info_box`
+* Command. Ex.: `info:    "|/usr/local/bin/autoreply"`
+* :include:. A file that contains a list of additional alias targets. Ex.: `info:    :include:/usr/local/mail/info_list
 
+By default Postfix allow send mails to files and commands contained in alias and .forward files. If you can to disable this option (more secure) set this parameters:
+```
+    allow_mail_to_commands =
+    allow_mail_to_files =
+```
 
+### Config your MTA Identity
+
+4 parameters
+
+**myhostname & mydomain** - _myhostname_ is a fully qualified hostname or a _mydomain_. If mydomain is set, Postfix automatically sets my hostname to the domain name. If you set myhostname to the fully qualified hostname  but not mydomain, postfix will use myhostname without the first part. Ex: myhostname = mail.example.com, then postfix will set mydomain to example.com
+
+**myorigin** - When a user send or receive mail without domain name specified in the envelop or header addresses myorigin will be used to set the value. If myorigin is not set it will use myhostname. Common configuration is to set myorigin to mydomain.
+
+`    myorigin = $mydomain`
+
+**mydestination** - all the domains your system should accept mail for. 
+
+`    mydestination = $myhostname, localhost.$mydomain, $mydomain` 
+
+### Relay Control
+
+**Restricting relay access** - By default postfix only allow incoming mails from IPs in the same subnet. 
+_**mynetworks**_ parameter control from which ips/range accepts mail. Ex. 192.168.100.0/28
+
+SMTP authentication - If your users are in random IPs (Internet) you must use auth. 
+
+Dynamic IP solutions - 
+ 
 ***
-## IMAP/POP3 (Dovecot)
 
-## IMAP/POP3 (Courier)
+# IMAP/POP3
+
+
+## IMAP/POP3: DOVECOT
+
+
+## IMAP/POP3 COURIER
 
 ### Configurar certificado de servidor (IMAP/POP3)
 
