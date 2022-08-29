@@ -334,6 +334,20 @@ local_recipient_maps =
 
 Normally is not needed excepts for postfix very exposed. All processes that are chrooted change their root dir to the dir specified in the **_queue_directory_** param. Chrooted services need some basic OS configuration from the system like /etc/services, /pid, etc.
 
+## Queue Management
+
+**qmgr** is daemon queue manager. All messages (in out bound) must pass through the queue. 
+5 queues. Location defined in param **_queue_directory_**:
+```
+  /var/spool/postfix/active
+  /var/spool/postfix/bounce
+  /var/spool/postfix/corrupt
+  /var/spool/postfix/deferred
+  /var/spool/postfix/hold
+```  
+Commands used to administrate the queues:
+**postsuper**
+**postqueue**
 
 
 ***
