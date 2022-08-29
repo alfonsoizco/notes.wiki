@@ -230,9 +230,49 @@ By default Postfix allow send mails to files and commands contained in alias and
 **Restricting relay access** - By default postfix only allow incoming mails from IPs in the same subnet. 
 _**mynetworks**_ parameter control from which ips/range accepts mail. Ex. 192.168.100.0/28
 
-SMTP authentication - If your users are in random IPs (Internet) you must use auth. 
+**SMTP authentication** - If your users are in random IPs (Internet) you must use SMTP auth: **SASL**. 
 
-Dynamic IP solutions - 
+**Dynamic IP solutions** - Alternatives to SASL.
+pop-before-smtp: Users login on POP and/or IMAP. Then Postfix dynamically update the allowed IPs (relay) with the logged in user IP. Postfix and pop&imap servers must be in same network. 
+DRAC: Dame as pop-before-smtp but supports POP and IMAP being in another network.
+WHOSON: Is a server that offer a protocol that provides an interface between SMTP and POP/IMAP.
+
+**Certificate Authentication** - Client-side certificate authentication.  
+
+### Administration
+
+Postfix command to validate your installation:
+
+`postfix check`
+
+Logging. Postfix uses syslog. Syslog config:
+`mail.*    -/var/log/maillog`
+
+Search for errors:
+`egrep '(reject|warning|error|fatal|panic):' /var/log/maillog`
+
+Starting, stopping and reloading postfix:
+```
+postfix start
+postfix stop
+postfix reload
+```
+
+**master.cf**
+
+Arranged in Columns. A dash (-) in a column means it applies the default value.
+* service name - 
+* transport type - inet (network socket (ip:port)), unix (unix domain socket) or fifo (special file). method of communication for this service. 
+* private - if yes (default) only Postfix can access to it. If no other programs in the system or out (inet) can access to the service.
+* unpriv - The service runs with the less privileges needed to perform the task. If they need root the value is **n**. 
+* chroot - service runs chrooted. The location is defined in parameter **_queue_directory_**.
+* wakeup - _pickup_, _amer_ and _flush_ daemons need to be initiated every certain time interval. 0 means not need to wake-up.
+* maxproc - max number of procs. If not specify it comes from parameter **_default_process_limit_** in main.cf
+* command - the command to exec the service. It is expected to be place in the postfix daemon dir. This path is spec in the parameter **_daemon_directory_**. Default is /usr/libexec/postfix. You can add **-v** to increase verbose of command and -D to enable Debug. You can add **-o** option to override a general parameter from main.cf 
+
+**Receiving limits**
+
+
  
 ***
 
