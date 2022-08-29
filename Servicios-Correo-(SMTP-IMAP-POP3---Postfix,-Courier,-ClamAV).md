@@ -318,7 +318,22 @@ Masquerade is applied to all envelope and headers addresses except the envelop r
 
 ### Relocated Users
 
- 
+relocated_maps points to a lookup table that has a list of addresses or domains that have been moved to another location.  Ex.
+```
+kdent@ora.com    kdent@orelly.com
+@example.com     orelly.com
+```
+
+### Unknown Users
+
+When Postfix received mails from unknown users it rejects the msg. You can configure a parameter to forward all those mail to a local account.  
+luser_relay = catchall
+local_recipient_maps =
+
+### chroot
+
+Normally is not needed excepts for postfix very exposed. All processes that are chrooted change their root dir to the dir specified in the **_queue_directory_** param. Chrooted services need some basic OS configuration from the system like /etc/services, /pid, etc.
+
 
 
 ***
