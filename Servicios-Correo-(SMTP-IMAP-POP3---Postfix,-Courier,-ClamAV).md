@@ -272,8 +272,34 @@ Arranged in Columns. A dash (-) in a column means it applies the default value.
 
 **Receiving limits**
 
+* _**smtpd_recipient_limit**_ parameter (main.cf) - limits the number of recipients for a single message.
+* _**message_size_limit**_ parameter (main.cf) - limits the size of message that system receives. 10MB is the default.
+* _**smtpd_error_sleep_time**_ - Postfix keeps a counter of errors from same client. This parameter sets delays for the user to send messages. The increase on delays is convined with parameters **_smtpd_soft_error_limit_** and **_smtpd_hard_error_limit_**.
 
- 
+**Rewriting Addresses**
+
+**Canonical Addresses** - canonical_maps parameter points to a lookup table that maps weird addresses to canonical ones. Usually used for change from internal format to public one. It affects to envelope and message headers addresses. You can tune it for only recipients or sender using parameters _**sender_canonical_maps**_ and _**recipient_canonical_maps**_.
+
+` canonical_maps = hash:/etc/postfix/canonical`
+
+```
+# postmap /etc/postfix/canonical
+# postfix reload
+```
+
+### Turn Off Address Completion
+
+To prevent Postfix to append the domain in myorigin or mydomain to partial addresses you can set these parameters:
+```
+  append_at_myorigin = no
+  append_dot_mydomain = no
+``` 
+A better solution is to reject messages that do not include a complete email address.
+
+### Masquerading Hostnames
+
+
+
 ***
 
 # IMAP/POP3
