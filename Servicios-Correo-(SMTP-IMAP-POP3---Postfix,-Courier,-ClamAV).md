@@ -298,6 +298,27 @@ A better solution is to reject messages that do not include a complete email add
 
 ### Masquerading Hostnames
 
+You hide the names of internal hosts and make all addresses appear as if they originated from the gateway system itself. 
+`  masquerade_domains = hr.example.com example.com`
+It will make this:
+```  
+user1@server1.example.com -> user1@example.com
+user2@server2.example.com -> user2@example.com
+user3@sys3.hr.example.com -> user3@hr.example.com
+``` 
+If you want to keep a subdomain that would be masqueraded, this way it will not be changed:
+
+`  masquerade_domains = !it.example.com example.com`
+
+You can exclude specific accounts.
+
+`  masquerade_exceptions = admin, root`
+
+Masquerade is applied to all envelope and headers addresses except the envelop recipient addresses. This allow a mail with dst an specify system (host) to get mail from the gw.
+
+### Relocated Users
+
+ 
 
 
 ***
