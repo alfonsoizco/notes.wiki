@@ -346,8 +346,73 @@ Normally is not needed excepts for postfix very exposed. All processes that are 
   /var/spool/postfix/hold
 ```  
 Commands used to administrate the queues:
-**postsuper**
-**postqueue**
+* **postsuper**
+* **postqueue**
+
+How qmgr works
+
+1. qmgr moves mails from incoming queue to active queue. (incoming -> active) 
+1. qmgr invokes the the appropriate delivery agent (smtp, local, virtual or relay)
+1. If it cannot deliver the message in 30s goes to deferred queue. 
+1. Other msgs are rejected are bounced back to sender. 
+1. If there is a permanent error mail is bounce back to sender.
+
+**Deferred mail** - stay in the queue until they are sent successfully or until they are bounced back. When a message fails to be delivered postfix marks it with a timestamp to indicate when the next attempt should happen.  
+
+**Queue Scheduling** - Postfix scan the queue frequently and check the timestamp to make another attempt. More fails double delay of the next attempt. 
+* **_maximal_queue_lifetime_** -> maximum delay. Default is 5d.
+* **_queue_run_delay_** -> Queue scan intervals. Default 1000s.
+* **_minimal_backoff_time_** (1k sec) and **_maximal_backoff_time_** -> Set minimum and maximum time limits on how often Postfix attempts to redeliver deferred messages. Every failed attempt increases the next attempt time but it should not exceed **_exceed_maximal_backoff_time_** (4000 sec). 
+
+**Message Delivery** - Qmgr arranges the deliveries using the delivery agents from the transports available in master.cf. 
+default_process_limit set the maximum delivery processes can run for each delivery agent. 
+**_initial_destination_concurrency limits_** the number of messages initially sent (default is 5). Postfix increases the number of concurrent messages if there are messages waiting for a destination until maximum set in parameter **_default_destination_concurrency_limit_**. (20 by default).
+
+**Queue Tools**
+
+List all messages in your queue:
+
+`$ postqueue -p`
+
+
+Delete a message
+
+`$ postsuper -d XXXXXXX`
+
+
+Delete all messages
+
+`$ postsuper -d ALL`
+
+
+Move a message into the hold queue. These msgs will not be delivered until you put them back for normal queue processing or delete them. Message is listed with a '!' symbol.
+
+`$ postsuper -h XXXXXXX`
+
+
+Move the msg back into the normal queue for regular processing. 
+
+`$ postsuper -H XXXXXXX`
+
+
+Requeuing Messages
+
+`$ postsuper -r XXXXXXX` or ALL for all messages in queue.
+
+
+Displaying Messages
+
+`$ postcat -q XXXXXXX`
+
+
+Flushing Messages
+
+`$ postqueue -f <command>`
+
+If a site is in parameter **_fast_flush_domains = $relay_domains example.com_** you can use this command to flush all messages for that site:
+
+`# postqueue -s example.com`
+
 
 
 ***
