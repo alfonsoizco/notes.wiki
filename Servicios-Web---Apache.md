@@ -29,3 +29,7 @@ See only headers:
 Request ssl url:
 
 `Curl -k -I -h https://url`
+
+Force cURL to use "127.0.0.1" as the IP address when requesting "[www.example.com](http://www.example.com/)" over port 80 (HTTP).
+
+`curl http://www.example.com/ --resolve www.example.com:80:127.0.0.1`
