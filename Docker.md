@@ -27,5 +27,8 @@ List your containers running:
 
 Export a running container to image:
 
-`docker commit <container_name>`
-
+```
+docker commit <container_name>
+docker images -a
+docker tag <image_id> <tag_image>
+```
