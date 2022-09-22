@@ -16,3 +16,16 @@ docker run --name my-container \
            -v /Users/alfotere/MyProjects/AlterParadox/alter-paradox-web-plugin:/var/www/html/wp-content/plugins/myplugin \
            -d my-image 
 ```
+
+Copy a file into a runnig container
+
+`docker cp index.html nginx_base:/usr/share/nginx/html/index.html`
+
+List your containers running:
+
+`docker ps -a`
+
+Export a running container to image:
+
+`docker commit <container_name>`
+
