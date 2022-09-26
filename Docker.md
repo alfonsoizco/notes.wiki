@@ -32,3 +32,12 @@ docker commit <container_name>
 docker images -a
 docker tag <image_id> <tag_image>
 ```
+
+Create your own docker network (mynet123)
+
+`docker network create --subnet=172.18.0.0/16 mynet123`
+
+then, simply run the image (I'll take ubuntu as example)
+
+`docker run --net mynet123 --ip 172.18.0.22 -it ubuntu bash`
+
