@@ -41,3 +41,19 @@ git push -u origin localBranch:remoteBranch
 rm includes/configuracion/alter-configuracion-activation.php
 git checkout alfonso includes/configuracion/alter-configuracion-activation.php
 ```
+
+If a Branch has been merged and deleted in remote you need to delete branch in your local repo:
+
+List all merged branches
+
+Delete all branches that has been removed in origin:
+
+`git remote prune origin`
+
+List all branches merged:
+
+`git branch --merged`
+
+If one local branch conflicts take it from the list and remove it:
+
+`echo <branch_name> | xargs git branch -d`
