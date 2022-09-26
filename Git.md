@@ -42,7 +42,7 @@ rm includes/configuracion/alter-configuracion-activation.php
 git checkout alfonso includes/configuracion/alter-configuracion-activation.php
 ```
 
-If a Branch has been merged and deleted in remote you need to delete branch in your local repo:
+### If a Branch has been merged and deleted in remote you need to delete branch in your local repo:
 
 List all merged branches
 
