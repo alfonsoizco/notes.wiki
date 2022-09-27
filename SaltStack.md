@@ -450,6 +450,21 @@ make sure apache is running:
     - enable: True
 ```
 
+### Hacer un dry-run de una receta de salt:
+
+```
+salt '...' state.apply test=True
+ejemplo: salt '...' state.sls <dir>.<file> test=True
+```
+
+### Ver las recetas/states aplicadas a una maquina:
+
+```
+salt '...' state.show_states
+salt '...' state.show_highstate
+```
+
+https://docs.saltproject.io/en/latest/ref/modules/all/salt.modules.state.html
 
 sudo salt '*' 
 ```
