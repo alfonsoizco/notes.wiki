@@ -39,7 +39,15 @@ sudo service salt-minion restart
 sudo service salt-master restart
 ```
 
+### Logs
+
+In minion: `/var/logs/salt/minion`
+In master: `/var/logs/salt/master`
+
 ### Minions Keys management
+
+In minion: `/etc/salt/pki/minion`
+In master: `/etc/salt/pki/master`
 
 View all keys status in master:
 
