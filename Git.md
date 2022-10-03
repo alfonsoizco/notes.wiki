@@ -57,3 +57,9 @@ List all branches merged:
 If one local branch conflicts take it from the list and remove it:
 
 `echo <branch_name> | xargs git branch -d`
+
+### RESET
+
+You want to revert the changes that you just made and go back to the files that you had. This technique is called “reset to HEAD” and it is quite a powerful tool for developers to use.
+
+https://devconnected.com/how-to-git-reset-to-head/#:~:text=To%20hard%20reset%20files%20to,option%20and%20specify%20the%20HEAD.&text=The%20purpose%20of%20the%20%E2%80%9Cgit,before%20HEAD%20and%20so%20on).
