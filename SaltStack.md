@@ -474,5 +474,76 @@ salt '...' state.show_highstate
 
 https://docs.saltproject.io/en/latest/ref/modules/all/salt.modules.state.html
 
-sudo salt '*' 
+See minions linked to a master:
+
+`salt-key -L`
+
+### Enable/Disable highstate. Stop applying minions. 
+
+`salt 'minions*' state.enable highstate`
+
+### Check salt grains in a minion
+
+`sudo salt-call --local grains.items`
+
+### Aplly recipe in a minion:
+
+`salt-call state.sls web.apache`
+
+Howto deploy salt recipe prograsivelly:
+
+### Set this around the section you want to change.
+
 ```
+{% if salt['grains.get']('feature_XXXX',False) -%}
+New config
+{% else %}
+Old config
+{% endif %}
+```
+
+### Add the grain to a set of servers:
+
+`salt-call grains.set feature_XXXX True`
+
+### Apply the recipe again:
+```
+salt-call state.sls web.apache
+                    [dir].[file]
+```
+
+Grains are store in minions in /etc/salt/grains 
+
+Grains are defined by the minion which they are specific to, while pillars are defined on the master. 
+
+Grains are generally used to provide data that is unlikely to change, at least without restarting the minion, while pillars tend to be more dynamic.
+
+Grains are loaded when the minion process starts up, and then cached in memory. 
+
+### Limpiar la cache de los pillars en el master.
+```
+rm /var/cache/salt/master/pillar_cache/*
+salt-run cache.clear_all '*'
+```
+
+### Limpiar la cache de los pillars en el minion.
+
+`salt '<node>' saltutil.refresh_pillar`
+
+### See all grains set in a minion:
+
+`salt myminion grains.items`
+
+### Hacer un dry-run de una receta de salt:
+
+`salt '...' state.apply test=True`
+
+ejemplo: salt '...' state.sls base.<state> test=True
+
+### Ver las recetas/states aplicadas a una maquina:
+```
+salt '...' state.show_states
+salt '...' state.show_highstate
+```
+https://docs.saltproject.io/en/latest/ref/modules/all/salt.modules.state.html
+
