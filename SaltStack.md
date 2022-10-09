@@ -547,3 +547,8 @@ salt '...' state.show_highstate
 ```
 https://docs.saltproject.io/en/latest/ref/modules/all/salt.modules.state.html
 
+### Salt Troubleshooting
+
+`salt-call -l trace --local state.highstat`e
+
+https://docs.saltproject.io/en/latest/topics/troubleshooting/master.html#running-states-locally
