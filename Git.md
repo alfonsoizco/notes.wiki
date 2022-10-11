@@ -63,3 +63,13 @@ If one local branch conflicts take it from the list and remove it:
 You want to revert the changes that you just made and go back to the files that you had. This technique is called “reset to HEAD” and it is quite a powerful tool for developers to use.
 
 https://devconnected.com/how-to-git-reset-to-head/#:~:text=To%20hard%20reset%20files%20to,option%20and%20specify%20the%20HEAD.&text=The%20purpose%20of%20the%20%E2%80%9Cgit,before%20HEAD%20and%20so%20on).
+
+### Reverting a merge commit
+
+Reverting a merge commit has been exhaustively covered in [other questions.](https://stackoverflow.com/questions/2389361/git-undo-a-merge) When you do a fast-forward merge, the second one you describe, you can use git reset to get back to the previous state:
+
+`git reset --hard <commit_before_merge>`
+
+You can find the <commit_before_merge> with git reflog, git log, or, if you're feeling the moxy (and haven't done anything else): 
+
+`git reset --hard HEAD@{1}`
