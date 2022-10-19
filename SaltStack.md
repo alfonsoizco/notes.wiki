@@ -424,6 +424,8 @@ Add to the state call 'test=true'
 _It adds a key order that is used to determine the order in which will execute each task. Thr default is from the top to the bottom. _
 
 4. **State compiler** is executing the dictionary rendered and store the results in a dictionary and send back to the master when it ends. And that is what is displayed.
+
+Ref: [https://docs.saltproject.io/en/latest/ref/renderers/all/index.html](https://docs.saltproject.io/en/latest/ref/renderers/all/index.html)
  
 ### Dependencies using requisites
 
