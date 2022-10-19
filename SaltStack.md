@@ -314,38 +314,51 @@ def __virtual__ ():
 * __opts__ gives access in our modules to monion config options. Are values stored in the _config_ file. You can add any arbitrary key = value in the config file. 
 * __pillar__ gives access to pillars key value data. 
 
-### States
+## States
 
 * Are declarative infra states. Idempotent: only applies one time if the state is not the desired state. 
 * Uses .sls files extension in YAML format. 
 * Placed in `/srv/salt`
+* States is a Salt 0module with a huge collection of functions.
+* States are sent to the minions, and they are compiled and executed in the minion. state files are stored in the minion:
+`/var/cache/salt/minion/files/base/*.sls`
+
+Full list of states functions:
+https://docs.saltproject.io/en/latest/ref/states/all/index.html
 
 Ex.:
 vim /srv/salt/apache.sls
 ```
 install_apache:      -> Unique ID for the state.
-  pkg.installed:
+  pkg.installed:     -> Function name
     - name: apache2  -> Function parameters (name)
 ```
-Apply to minions:
+
+### The states retuns always these structure:
+
+* Result
+* Changes
+* Comment
+
+### Apply to minions:
 
 `sudo salt '*' state.sls apache`
 
-List state functions installed for a module (pkg)
+### List state functions installed for a module (pkg)
 
 `sudo salt '*' sys.list_state_functions pkg`
 
-Make sure that a service is always running: (Add to sls file)
+### Make sure that a service is always running: (Add to sls file)
 
 vim /srv/salt/apache.sls
 ```
 make sure apache is running:      -> Unique ID for the state. It accepts spaces.
-  service.running:
-    - name: apache2  -> Function parameters (name)
+  service.running:   
+    - name: apache2  -> Function parameters (name, enable, etc)
     - enable: True
 ```
 
-Apply to minions:
+### Apply to minions:
 
 `sudo salt '*' state.sls apache`
 
@@ -353,7 +366,7 @@ Apply to minions:
 
 Salt allow you to populate files from master to minions.
 
-Documentation:
+### Documentation:
 
 `sudo salt '*' sys.state_doc file.managed`
 
@@ -392,6 +405,27 @@ sync mod_apache.load:
     - mode: 600
 ```
 
+### States Dry-run
+
+Add to the state call 'test=true'
+
+`sudo salt '*' state.sls apache test=true`
+
+### Execution flow of the State Run:
+
+1. The **execution module state** that has the last execution module is invoked that gets broadcast to the minions that minion's Trent requested in files from the master.
+
+2. So any files are transferred to the minions and cached as necessary.
+`/var/cache/salt/minion/files/base/*.sls`
+
+3. The **render system** kicks off that is handed to the **state compiler** the state module invocation happens. One by one and then the running dictionary is returned. You can see the full list of task will do (**Running Dictionary:** a dictionary data structure) the state with:
+
+`sudo salt '*' state.show_sls apache`
+
+_It adds a key order that is used to determine the order in which will execute each task. Thr default is from the top to the bottom. _
+
+4. **State compiler** is executing the dictionary rendered and store the results in a dictionary and send back to the master when it ends. And that is what is displayed.
+ 
 ### Dependencies using requisites
 
 States in sls files are executed in order. You can change the order using requisites.
