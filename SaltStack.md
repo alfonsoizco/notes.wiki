@@ -1,4 +1,4 @@
-### Notes
+## Notes
 * Uses ZeroMQ for communication between master and minions.
 * Salt allows executing commands in groups of servers in parallel. 
 * Mater-Minion architecture. 
@@ -6,7 +6,7 @@
 * It is also a CMDB. Uses push for sending config to minions and supports YAML and Jinja config templates. 
 * Support multiple masters, 10k minions, 
 
-### Grains and Pillars
+## Grains and Pillars
 Key-value stores of data about the minions. 
 
 Grains: Static data describing a minion. 
@@ -38,7 +38,6 @@ id: myminion
 sudo service salt-minion restart
 sudo service salt-master restart
 ```
-
 ### Logs
 
 In minion: `/var/logs/salt/minion`
@@ -49,51 +48,51 @@ In master: `/var/logs/salt/master`
 In minion: `/etc/salt/pki/minion`
 In master: `/etc/salt/pki/master`
 
-View all keys status in master:
+### View all keys status in master:
 
 `sudo salt-key`
 
-Verify the key finger print matches the minion key. 
+### Verify the key finger print matches the minion key. 
 
 `sudo salt-key -f myminion`
 
-use salt-call to execute a command to get the key fingerprint in the minion directly (in the minion console):
+### Use salt-call to execute a command to get the key fingerprint in the minion directly (in the minion console):
 
 `sudo salt-call --local key.finger`
 
-Accept minion key:
+### Accept minion key:
 
 `sudo salt-key -a myminion`
 
-Run a ping test in all minions:
+### Run a ping test in all minions:
 
 `sudo salt '*' test.ping`
 
-Get a functions list of module test:
+### Get a functions list of module test:
 
 `sudo salt 'myminion' sys.list_functions test`
 
-View documentation/description of a function:
+### View documentation/description of a function:
 
 `sudo salt '*' sys.doc test.fib`
 
-Use sys module to get useful info:
+### Use sys module to get useful info:
 
 `sudo salt '*' sys.list_functions sys`
 
-Help:
+### Help:
 
 `sudo salt --help`
 
-Get details of command execution:
+### Get details of command execution:
 
 `sudo salt --verbose '*' test.sleep 2`
 
-Run shell echo command in all minions:
+### Run shell echo command in all minions:
 
 `sudo salt '*' cmd.run_all 'echo HELLO'`
 
-Run salt command and set output format
+### Run salt command and set output format
 
 `sudo salt --out=raw '*' cmd.run_all 'echo HELLO'`
 
@@ -127,30 +126,30 @@ sudo salt -E '(my)?minion' test.ping
 sudo salt -E '^myminion$' test.ping
 sudo salt -E '((my)|(your))minion' test.ping
 ```
-Mach a list of minions:
+### Mach a list of minions:
 
 `sudo salt -L 'myminion, yourminion,theirminion' test.ping`
 
-### Grain and pillar matching
+## Grain and pillar matching
 
-### Using grains
+## Using grains
 
-Find OS family (Debian, redhat, etc) of all minions:
+### Find OS family (Debian, redhat, etc) of all minions:
 
 `sudo salt '*' grains.item os_family`
 
-Find OS/distro:
+### Find OS/distro:
 
 `sudo salt '*' grains.item os`
 
-Target some minions based on grains (--grain o -G) to exec a command:
+### Target some minions based on grains (--grain o -G) to exec a command:
 
 ```
 sudo salt -G 'os_family:RedHat' test.ping
 sudo salt -G 'os:ubun*' test.ping
 ```
 
-See a minion's whole list of grain data:
+### See a minion's whole list of grain data:
 
 `sudo salt '*' grains.items`
 
