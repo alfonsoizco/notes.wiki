@@ -614,7 +614,7 @@ mod_{{ conf }}: <- Variable from the loop
 {% endfor %}
 ```
 
-Use jinja variables in states to simplify code
+### Use jinja variables in states to simplify code
 ```
 # Manage Apache <- Comments in states, in jinja they are ignored, you need to use are {# 
 {% if salt.gets.grains('os_family') == 'Debian' %}
