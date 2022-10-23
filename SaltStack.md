@@ -595,3 +595,21 @@ https://docs.saltproject.io/en/latest/topics/troubleshooting/master.html#running
 ### Get network conections information
 
 `salt-call network.netstat`
+
+### State with reusable variables in a Loop
+```
+{% for conf in ['status', 'info'] %}
+
+mod_{{ conf }}: <- Variable from the loop
+    file_manager: 
+      - name: /etc/apache2/conf-available/mod_{{ conf }}.conf
+      - contents: | 
+          <Location "/{{ conf }}">
+              SetHandler server-{{ conf }}
+          </Location>
+    cmd.run:
+      - name: a2enmod {{ conf }} && a2enconf mod_{{ conf }}
+      - creates: /etc/apache2/conf-available/mod_{{ conf }}.conf <- Only executes if the file does not exist.
+
+{% endfor %}
+```
