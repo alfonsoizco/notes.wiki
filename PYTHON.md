@@ -10,3 +10,10 @@ print(sys.path)
 [Decode the bytes object](https://docs.python.org/3/library/stdtypes.html#bytes.decode) to produce a string:
 
 `>>> b"abcde".decode("utf-8")`
+
+### Creating virtual environments
+Install virtualenv in Debian:
+`apt-get install python3.5-venv`
+
+Creation of [virtual environments](https://docs.python.org/3/library/venv.html#venv-def) is done by executing the command venv:
+`python3 -m venv /path/to/new/virtual/environment`
