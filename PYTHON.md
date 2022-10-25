@@ -17,3 +17,11 @@ Install virtualenv in Debian:
 
 Creation of [virtual environments](https://docs.python.org/3/library/venv.html#venv-def) is done by executing the command venv:
 `python3 -m venv /path/to/new/virtual/environment`
+
+### OS.POPEN store result for calling later
+When you read it from os.popen it gets removed from the call. You need to store it 
+```
+ss_grain = os.popen("salt-call grains.get BLAH | grep -c True | tr -d '\n'")
+ss_grain_value = ss_grain.read()
+ss_grain.close()
+```
