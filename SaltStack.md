@@ -515,7 +515,7 @@ See minions linked to a master:
 
 ### Enable/Disable highstate. Stop applying minions. 
 
-`salt 'minions*' state.enable highstate`
+`salt 'minions*' state.[enable|disable] highstate`
 
 ### Check salt grains in a minion
 
