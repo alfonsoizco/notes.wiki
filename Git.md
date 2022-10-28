@@ -8,6 +8,9 @@ git push origin master
 ```
 This removes the filename from the index, without touching your working tree.
 
+### How to get details about the repo:
+`git remote show origin`
+
 ### How to see all the branches locally and remotely?
 `git branch -vva`
 
