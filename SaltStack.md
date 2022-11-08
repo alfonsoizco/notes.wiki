@@ -9,9 +9,26 @@
 ## Grains and Pillars
 Key-value stores of data about the minions. 
 
-Grains: Static data describing a minion. 
+Grains: 
+* Static data describing a minion. 
 
-Pillars: Same as grains but are more dynamic and secure. 
+Pillars: 
+* Same as grains but are more dynamic and secure. Encrypted. 
+* Pillars are stored in the master only and requested by the minions.
+* Then master compiles the pillars from the cache or files and generate a large dictionary that sends to the minions. This dict is in minions cache. 
+* Pillars are in sls files. They need a top.sls file in the dir that specifies to which minions it applies the pillars sls file. 
+* Refresh pillars in the minions (uses the top.sls file to know which minions refresh):
+
+`salt '*' saltutil.refresh_pillar`
+
+* You can overwrite pillars on commandline to test pillars on states on a minion. Ex:
+
+`salt '*' state.sls apache.welcome pillar='{name: test}'`
+
+^ It supports YAML format if it is contained in '{}'
+
+* There is functions in test module to check that a pillar is already defined, and interrupt state execution if it is not there. 
+* You can use jinja dictionaries to populate data into pillars in your state files. 
 
 ### Salt Bootstrap
 
