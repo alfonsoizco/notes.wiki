@@ -645,6 +645,12 @@ install_apache:
     - name: {{ apache_pkg }} 
 ```
 
+### See what states applied to a minion:
+`salt 'minion' cp.list_states`
+
+### See all state files available to the minion from its master:
+`salt 'minion' cp.list_master`
+
 ### Tips about YAML (YAML idiosyncrasies)
 It interpretes yes/no, on/off as true/false. You need to put them in 'on' or 'yes', etc 
 
@@ -655,3 +661,10 @@ It interpretes yes/no, on/off as true/false. You need to put them in 'on' or 'ye
 * Some are public available.
 
 https://github.com/saltstack-formulas
+
+### Debug Jinja
+
+`salt-call state.show_sls <state_name>` -l debug
+
+It shows the rendered state file before execute it in the minion. That means you can see all the pillars and jinjas logic already applied and the generated sls file. 
+
