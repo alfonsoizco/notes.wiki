@@ -9,10 +9,10 @@
 ## Grains and Pillars
 Key-value stores of data about the minions. 
 
-Grains: 
+### Grains: 
 * Static data describing a minion. 
 
-Pillars: 
+### Pillars: 
 * Same as grains but are more dynamic and secure. Encrypted. 
 * Pillars are stored in the master only and requested by the minions.
 * Then master compiles the pillars from the cache or files and generate a large dictionary that sends to the minions. This dict is in minions cache. 
@@ -647,3 +647,11 @@ install_apache:
 
 ### Tips about YAML (YAML idiosyncrasies)
 It interpretes yes/no, on/off as true/false. You need to put them in 'on' or 'yes', etc 
+
+### Salt Formulas
+
+* Collection of related state files that configures a topic (example apache).
+* Uses pillars for configuring.
+* Some are public available.
+
+https://github.com/saltstack-formulas
