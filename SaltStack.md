@@ -627,4 +627,6 @@ install_apache:
   pkg.installed:
     - name: {{ apache_pkg }} 
 ```
- 
+
+### Tips about YAML (YAML idiosyncrasies)
+It interpretes yes/no, on/off as true/false. You need to put them in 'on' or 'yes', etc 
