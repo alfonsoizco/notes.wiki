@@ -668,3 +668,26 @@ https://github.com/saltstack-formulas
 
 It shows the rendered state file before execute it in the minion. That means you can see all the pillars and jinjas logic already applied and the generated sls file. 
 
+## State files structure
+You can include an state file inside another state file. It will be executed in order. That means it will execute the included state if it is at the beginning of the file. 
+
+In file welcome.sls: 
+```
+include:
+    - apache
+```
+
+**top.sls** files are used to glue multiple sls files.
+Example:
+```
+base:
+  '*':        -> target
+    - apache  -> states to apply
+```
+
+With top.sls files you run all the states with highstate:
+
+`salt 'minion' state.highstate`
+
+Top and states files are processed in the minions. You can use jinja or python in the top files.
+
