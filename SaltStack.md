@@ -664,7 +664,7 @@ https://github.com/saltstack-formulas
 
 ### Debug Jinja
 
-`salt-call state.show_sls <state_name>` -l debug
+`salt-call state.show_sls <state_name> -l debug`
 
 It shows the rendered state file before execute it in the minion. That means you can see all the pillars and jinjas logic already applied and the generated sls file. 
 
