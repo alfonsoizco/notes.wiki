@@ -695,9 +695,31 @@ Top and states files are processed in the minions. You can use jinja or python i
 There are 2 buses of events. One for master another for minions.
 
 You can see the events:
+
 On the master:
+
 `salt-run state.event pretty=true`
+
 On the minion:
+
 `salt-call state.event`
 
 They are prepared to combine with shell scripts. That allows to make many things. 
+
+### Send custom events from minion:
+
+`salt-call event.send mycompany/mytag foo=Foo bar=true`
+
+It will send the event an dnclude the values in the data section (you see the event coming to the master). The company and tag is used as namespace to classify the event. 
+
+You can pass grains in the event:
+
+`salt-call event.send mycompany/mytag with_grains=true`
+
+Or choose specific grains
+
+`salt-call event.send mycompany/mytag with_grains='[os_family]'`
+
+It works with pillars to. 
+
+Usefull to integrate with other tools. 
