@@ -691,3 +691,13 @@ With top.sls files you run all the states with highstate:
 
 Top and states files are processed in the minions. You can use jinja or python in the top files.
 
+Events
+There are 2 buses of events. One for master another for minions.
+
+You can see the events:
+On the master:
+`salt-run state.event pretty=true`
+On the minion:
+`salt-call state.event`
+
+They are prepared to combine with shell scripts. That allows to make many things. 
