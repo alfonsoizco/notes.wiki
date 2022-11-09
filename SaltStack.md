@@ -474,7 +474,7 @@ make sure apache is running:
 ```
 * **onfail** - Run an state only if another state fails. Self-healing infra.  
 * **onchanges** - Execute when another state changes. It is different of watch because it does not execute when the other state is created, only when it changes. 
-* **prereq** - Make a test run of an state that will possible make changes (for future states). ??
+* **prereq** - Make a test run  (dry-run) of another state referenced in this parameter. If it would make changes (changes+TRUE) it will apply this state and later run the other state that depends on. For example, drain apache only if the website code (git defined in another state) would change. If that the case it will drain the apache before make a git pull of the website. 
 * **use** - Allows an state to inherit the arguments of another state. ??
 
 ### The _in requisites
