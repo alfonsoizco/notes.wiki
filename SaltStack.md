@@ -691,7 +691,7 @@ With top.sls files you run all the states with highstate:
 
 Top and states files are processed in the minions. You can use jinja or python in the top files.
 
-Events
+### Events
 There are 2 buses of events. One for master another for minions.
 
 You can see the events:
