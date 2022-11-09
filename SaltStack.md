@@ -723,3 +723,7 @@ Or choose specific grains
 It works with pillars to. 
 
 Usefull to integrate with other tools. 
+
+### Listen to events and trigger actions with Reactor
+
+
