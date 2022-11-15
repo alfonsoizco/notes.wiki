@@ -726,4 +726,50 @@ Usefull to integrate with other tools.
 
 ### Listen to events and trigger actions with Reactor
 
+It is a daemon that listens to events from custom or salt events and apply state files, run modules or commands in minions. 
+It is good idea to place the sls files triggered by reactor in a separate dir (/srv/reactor/reactor). It is safer and syntax is slightly different from common salt recipes. 
 
+In master config:
+```
+reactor:
+- 'mycompany/myevent/*':
+  - /srv/reactor/highstate.sls
+```
+
+When the event arrives reactor will render the sls file. If it is slow it will delay the other actions that reactor needs to trigger.
+
+### Beacon Models
+
+Other way to send events. It is a salt module that executes light functions every second. They can: 
+
+* tail a file 
+* watch changes in FS
+* Watch system logs
+* etc
+
+And then send a salt event to the master. 
+You can configure this with reactor to make corrective actions when something happpens in the minions.
+
+## Debug
+
+### Start salt master with debug level enabled.
+
+`salt-master -l debug`
+
+Reactor logs 'gathering reactions for... '
+
+## Salt REST API
+
+salt.netaopi is a module that starts the api in a port. There are 3 apis available:
+* **rest_cherrypy:** Recommended. Most mature. 
+* **rest_tornado:** Supports concurrency.
+* **rest_wsgi:** very verbose
+
+## Others
+
+**salt.eventsd** project allows to send salt events to brokers like slack.
+
+**Thorium** is an extension. 
+
+* Complex decision engine. 
+* It is time-aware and tracks contexts.
