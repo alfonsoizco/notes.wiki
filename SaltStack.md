@@ -779,9 +779,10 @@ salt.netaopi is a module that starts the api in a port. There are 3 apis availab
 ### Set a jinja variable with a default value if varible is not set. 
 
 Extract the default value from pillar. 
-{%- set num_filtres =  salt['grains.get']('num_filtres',pillar['filter_in']['default_num_filtres']) -%}
 
-set var = salt['grains.get']('grain_name',default_value)
+`{%- set num_filtres =  salt['grains.get']('num_filtres',pillar['filter_in']['default_num_filtres']) -%}`
+
+`set var = salt['grains.get']('grain_name',default_value)`
 
 ### Call a grain from jinja:
 
