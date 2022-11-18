@@ -782,6 +782,8 @@ Extract the default value from pillar.
 
 `{%- set num_filtres =  salt['grains.get']('num_filtres',pillar['filter_in']['default_num_filtres']) -%}`
 
+> **Logic:** If grain num_filtres exists, assign it to jinja variable num_filtres. If it grain does not exist (Attention! NOT EXISTS, 'None' means it exists but it is empty) set default value, in this case pillar filtres_in.default_num_filtres. 
+
 `set var = salt['grains.get']('grain_name',default_value)`
 
 ### Call a grain from jinja:
