@@ -801,3 +801,16 @@ Jinja writes an empty line if a variable or value in an if statement is empty. I
 `{%- -%}`
 
 Salt will never touch a config file if it does not change the final file result after apply sls recipe and jinja. 
+
+### Best practices to make a default config value in an state and overwrite it based on a grain:
+```
+   file.managed:
+     - source: salt://postfix/files/master.cf.jinja
+     - defaults:  <- Default values (Dict).
+         num_filtres: 5
+       {% set num_filtres = salt['grains.get']('num_filtres') %}
+       {% if num_filtres %}
+     - context:   <- value that overwrite default value.
+         num_filtres: {{ num_filtres }}
+       {% endif %}
+ ```
