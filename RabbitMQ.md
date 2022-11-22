@@ -47,9 +47,9 @@ The consumer needs to ack that has consumed the message. If not RabbitMQ keeps t
 * Binding-keys will be the queue name
 * Usefull for simple applicacions
 
-* Name
-* Durability
-* Auto-delete
+#### Name
+#### Durability
+#### Auto-delete
 
 ### Msg Attributes: 
 Used by exchange and bindings to route the msgs to the right queue. 
