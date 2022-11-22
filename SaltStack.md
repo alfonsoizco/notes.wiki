@@ -813,5 +813,19 @@ Salt will never touch a config file if it does not change the final file result 
      - context:   <- value that overwrite default value.
          num_filtres: {{ num_filtres }}
        {% endif %}
- ```
+```
 Ref: https://docs.saltproject.io/en/latest/ref/states/all/salt.states.file.html
+
+### Recipe to create dir and make symlink if dir exists:
+```
+/usr/home/sys/mailman:
+  file.directory:
+    - makedirs: True
+
+{% if not salt['file.directory_exists']('/var/lib/mailman') %}
+/var/lib/mailman_symlink:
+  file.symlink:
+    - name: /var/lib/mailman
+    - target: /usr/home/sys/mailman
+{% endif %}
+```
