@@ -28,3 +28,8 @@ Advance Message Queue Protocol. Protocol used by RabbitMQ. It supports other pro
 Exchange
 Binding
 Queue
+
+`Publisher -- send msg --> Exchanger --> Binding tells which queue send msg --> Queue <--> Consumer`
+
+The msg is sent with attributes that are used by RabbitMQ and consummer. 
+The consumer needs to ack that has consumed the message. If not RabbitMQ keeps the message.
