@@ -35,17 +35,18 @@ The msg is sent with attributes that are used by RabbitMQ and consummer.
 The consumer needs to ack that has consumed the message. If not RabbitMQ keeps the message.
 
 ### Exchange Attributes:
-* Type
-** Default Exchange
-*** Does not have a name
-*** Automatic binding with every queue
-*** Binding-keys will be the queue name
-*** Usefull for simple applicacions
-** Direct Exchange
-*** Does not have a name
-*** Automatic binding with every queue
-*** Binding-keys will be the queue name
-*** Usefull for simple applicacions
+#### Types:
+**1. Default Exchange**
+* Does not have a name
+* Automatic binding with every queue
+* Binding-keys will be the queue name
+* Usefull for simple applicacions
+**2. Direct Exchange**
+* Does not have a name
+* Automatic binding with every queue
+* Binding-keys will be the queue name
+* Usefull for simple applicacions
+
 * Name
 * Durability
 * Auto-delete
