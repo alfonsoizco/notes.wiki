@@ -41,11 +41,24 @@ The consumer needs to ack that has consumed the message. If not RabbitMQ keeps t
 * Automatic binding with every queue
 * Binding-keys will be the queue name
 * Usefull for simple applicacions
+
 **2. Direct Exchange**
 * Does not have a name
-* Automatic binding with every queue
-* Binding-keys will be the queue name
-* Usefull for simple applicacions
+* NO Automatic binding with every queue. It needs to be configured.
+
+**3. Fanout Exchange**
+* Routing key has not effect.
+* Route a message to all queues (Broadcast)
+(image)
+
+**4. Topic Exchange**
+* Similar to Direct Exchange.
+* Routing key is compared with Binding Pattern insteand of Binding Key. It means it supports wildcard/matching regexp strings to match the binding with the key. 
+
+**5. Header Exchange**
+* Msg header is used to route the msg.
+* Checks matches between headers and Binding Header.
+
 
 #### Name
 #### Durability
