@@ -71,3 +71,77 @@ Used by exchange and bindings to route the msgs to the right queue.
 * Header
 
 The exchange uses the routing-key to choose the right binding-key. The Binging pass the msg, based on the binding-key, to the correct queue.
+
+### RabbitMQ has a web interface for managing the service in plugins
+
+### Managing users and vhosts
+
+Command line in /usr/lib/rabbitmq/bin
+#### Add user:
+`rabbitmqctl add_user <user> <passwd>`
+
+#### Give a user a tag (used for assign roles):
+`rabbitmqctl set_user_tags <user> <tag>`
+
+
+#### Give a user permissions:
+`rabbitmqctl set_permissions -p / <user> ".*" ".*" ".*"`
+
+/ - Vhost. 
+**".*"**
+1. Read 
+1. Write 
+1. Configure
+
+Now you can access the management console with that user.
+
+### Vhost
+Allow you to segment your queues in different envs. 
+
+### Policies
+* Allow to control the behaviour of users on queues and exchanges.
+* The policy is applied on a vhost and inside you choose queues and/or exchanges based on pattern (regexp).
+* **Priority** is used when policies conflict. Higher prio will be applied. 
+
+### Limits
+* Apply to Vhosts.
+* You can set max num of connections. 
+
+### RabbitMQ Env Vars
+RABBITMQ_*: Variables. Check them to see configuration and location. 
+
+### RabbitMQ config file
+
+It uses Erland program language.
+
+```
+[
+
+{rabbit,
+  [
+   
+   {tcp_listeners, [{"127.0.0.1", 56728},
+                    {"::1",       56728}]},
+					
+   {num_tcp_acceptors, 100},
+   ]
+   
+}
+   
+{rabbitmq_shovel,
+    [ {shovels, [{killer_push,
+      [{sources,
+        [{brokers,"amqp://vh1_user:vh1_user@52.35.147.127:5672/vh1_test"}]},
+       {destinations,
+        [{broker, "amqp://vh2_user:vh2_user@52.35.147.127:5672/vh2_test"}]},
+       {queue, <<"hello3">>},
+       {ack_mode, on_confirm},
+       {reconnect_delay, 5}
+      ]}
+     ]
+   }]
+}
+
+
+].
+```
