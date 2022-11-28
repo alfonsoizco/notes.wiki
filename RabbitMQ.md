@@ -150,3 +150,42 @@ It uses Erland program language.
 #### [Consumer.py](https://github.com/alfonsoizco/notes/blob/master/comsumer.py)
 #### [Published.py](https://github.com/alfonsoizco/notes/blob/master/publisher.py)
 
+## RabbitMQ Clusters
+### Types of Nodes
+* RAM Node - Faster. Risk of loose data. 
+* Disk Node
+
+Good practice to combine some Disk nodes and RAM nodes in the cluster.  
+
+### Create a cluster
+* There must be a master node in the cluster. 
+* Add this env variable to bashrc and restart the service to make a node to resgiter with master.
+* In order to allow running (slaves) nodes to communicate with master node they need a cookie. 
+`/var/lib/rabbitmq/.erland.cookie`. They need to have the same cookie in master and running nodes. 
+
+Check which host is master and slave nodes:
+ 
+`rabbitmqctl cluster_status`
+
+#### Howto add a running node to a cluster:
+
+`RABBITMQ_NODENAME="rabbit@masternode"`
+
+`masternode` hostname must resolv to host ip. 
+
+Stop rabbitmq:
+```
+rabbitmqctl stop_app
+service rabbitmq/server stop 
+```
+
+Start rabbitmq:
+```
+service rabbitmq/server start
+rabbitmqctl start_app
+```
+
+Join the cluster:
+```
+rabbitmqctl join_cluster rabbit@masternode [-ram]
+```
