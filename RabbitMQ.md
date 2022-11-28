@@ -179,13 +179,14 @@ rabbitmqctl stop_app
 service rabbitmq/server stop 
 ```
 
+Join the cluster:
+```
+rabbitmqctl join_cluster rabbit@masternode [-ram]
+```
+
 Start rabbitmq:
 ```
 service rabbitmq/server start
 rabbitmqctl start_app
 ```
 
-Join the cluster:
-```
-rabbitmqctl join_cluster rabbit@masternode [-ram]
-```
