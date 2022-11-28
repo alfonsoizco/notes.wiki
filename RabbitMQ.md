@@ -145,3 +145,8 @@ It uses Erland program language.
 
 ].
 ```
+
+### Consumer and Published writthen in Python/Pika library
+#### [Consumer.py](https://github.com/alfonsoizco/notes/blob/master/comsumer.py)
+#### [Published.py](https://github.com/alfonsoizco/notes/blob/master/publisher.py)
+
