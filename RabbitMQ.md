@@ -190,3 +190,8 @@ service rabbitmq/server start
 rabbitmqctl start_app
 ```
 
+### Resoruces sharing in a cluster:
+Any new user or virtualhost created in any cluster node it will be replicated to the other cluster members automatically.
+
+A queue is in a node but all nodes are aware in which node is the queue and they will route any msg to that queue automatically. Queues are transparent in the cluster. 
+
