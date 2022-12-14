@@ -195,3 +195,16 @@ Any new user or virtualhost created in any cluster node it will be replicated to
 
 A queue is in a node but all nodes are aware in which node is the queue and they will route any msg to that queue automatically. Queues are transparent in the cluster. 
 
+### Federation:
+#### What is it?
+#### What is used for?
+
+Upstream and Downstream. The messages travel from upstream to downstream. They can be exchanges or queues in both sides. It is away to send messages from a rabbit producer (exchange or queue) to another producer (exchange or queue), this way messages can be distributed to larger amounts of cunsumers or treated differently. 
+
+`Upstream server -> Upstream Broker -> Downstream Server -> Downstream Broker [policy that says how to route the messages]`
+
+There is not limmit of downstreams or upstreams. 
+
+#### Types
+Federated Exchanges
+Federated Queues
