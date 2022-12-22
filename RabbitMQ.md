@@ -208,3 +208,10 @@ There is not limmit of downstreams or upstreams.
 #### Types
 Federated Exchanges
 Federated Queues
+
+### Shovels
+
+Allow you to redirect messages from one queue to another. The queue in which shovel is defined has a rule to forward certain messages to another queue. It changes the route and send the message back to the exchange with the new route to the other queue. There are **dynamic** and **static** shovels. 
+
+* Dynamic is configured dynamically through command or web interface and it does not need restart the service. 
+* Static is configured in config file. 
