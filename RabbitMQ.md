@@ -215,3 +215,19 @@ Allow you to redirect messages from one queue to another. The queue in which sho
 
 * Dynamic is configured dynamically through command or web interface and it does not need restart the service. 
 * Static is configured in config file. 
+
+### HA
+Only availble on clusters with LAN
+There is a muster and slaves.
+There are 3 types of configurations:
+
+HA MODE | HA Params     | Functionality
+---------------------------------------
+  All   | Not required  | All nodes in the cluster are mirrored.
+Exactly |      N        | Exactly N nodes are mirrored.
+ Nodes  |  nodenames    | Only Node names configured are mirrored. 
+---------------------------------------
+
+Another parameter is **ha-sync-mode**. If it is manually it will start to sync the queues to new nodes slaves when you trigger it. If it is automatic it will sync all content when the new node becomes available. 
+
+It will copy/sync only the new messages from the moment the new node is added to the queue. It will not copy the existing messages from the queue. 
