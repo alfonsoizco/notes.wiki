@@ -70,3 +70,15 @@ netstat -a
 `Get-ChildItem env:  
 
 `Test-NetConnection -TraceRoute "destination"`
+
+### Make loop to execute command and export to file
+
+```
+$List = "google.com","pdq.com","yahoo.com"
+
+$output = ForEach ($Destination in $List){
+    Test-NetConnection -ComputerName $Destination -TraceRoute
+    }
+$output | Out-File -FilePath "C:\Logs\trace_route.txt"
+```
+
