@@ -1,5 +1,8 @@
 # Powershell
 
+### grep -liR "bla"
+`dir -recurse *.* | sls -pattern "bla" | select -unique path`
+
 ### Curl a URL:
 `Invoke-WebRequest -URI http://url`
 
