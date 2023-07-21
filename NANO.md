@@ -3,7 +3,9 @@
 * Ctrl+W - Buscar. Otra vez repite la misma busqueda.
 * Ctrl+ - 
 * Ctrl+ - 
-* Alt + / - Saltar a ultima linea.
+* Alt+/ - Saltar a ultima linea.
+* Alt+6 - Copy selected text.
+* Ctrl+u - Paste.
 
 Cut and Paste a block of lines:
 1. Move the cursor to the first line of the text you want to cut.
