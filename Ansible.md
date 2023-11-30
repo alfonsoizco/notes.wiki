@@ -1,11 +1,17 @@
 ### REFERENCES
 Starting 	- https://docs.ansible.com/ansible/latest/getting_started/index.html
+
 Setup		- https://docs.ansible.com/ansible/latest/reference_appendices/config.html
+
 Create Users	- https://adamtheautomator.com/ansible-create-user/
+
 Plabooks 	- https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html
+
          	- https://www.digitalocean.com/community/tutorials/configuration-management-101-writing-ansible-playbooks
 
+
 Install posix module:
+
 `ansible-galaxy collection install ansible.posix`
 
 https://galaxy.ansible.com/ansible/posix
@@ -31,6 +37,7 @@ Clear the module cache by running the following command:
 https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-ansible-on-debian-11
 
 About recipes
+
 https://www.digitalocean.com/community/tutorials/configuration-management-101-writing-ansible-playbooks
 
 
