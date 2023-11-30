@@ -109,5 +109,5 @@ ansible MYHOST -m debug -a "var=hostvars[inventory_hostname]"
 #### DEBUG: Check variables loaded for a host
 
 ```bash
-ansible ESSRVVPNAPJUM01 -m debug -a "var=hostvars[inventory_hostname]"
+ansible MYHOST -m debug -a "var=hostvars[inventory_hostname]"
 ```
