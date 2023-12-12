@@ -13,3 +13,7 @@ https://www.mssqltips.com/sqlservertip/6681/smtp-test-from-powershell/#:~:text=T
 #### Tracert
 
 `tracert <hostname/ip address>`
+
+In powershell
+
+`Test-NetConnection -TraceRoute "destination"`
