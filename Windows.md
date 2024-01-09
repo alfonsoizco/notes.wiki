@@ -17,3 +17,7 @@ https://www.mssqltips.com/sqlservertip/6681/smtp-test-from-powershell/#:~:text=T
 In powershell
 
 `Test-NetConnection -TraceRoute "destination"`
+
+#### Check host details and domain policies applied
+
+`gpresult /R`
