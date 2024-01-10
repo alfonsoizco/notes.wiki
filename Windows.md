@@ -21,3 +21,15 @@ In powershell
 #### Check host details and domain policies applied
 
 `gpresult /R`
+
+
+## AD
+
+#### Admin Security Groups
+
+open the groups:
+* **Domain Admin**
+* **Enterprise Admin **
+* **Schema Admin groups **
+
+Opening these groups up will let you select a tab called Members to truly see how many people are in each group. The three I named (domain admin, enterprise admin, and schema admin) are the most important and allow the most control over your domain/forest so you want to make sure that only you as a sysadmin and maybe a select FEW others that are either admins themselves or that you trust have these rights. I'd say only you, 
