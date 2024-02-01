@@ -46,3 +46,7 @@ Group Managed service accounts provides the same functionalities as managed serv
 ### References:
 * [ad-read-only-account-for-authentication](https://serverfault.com/questions/591612/ad-read-only-account-for-authentication)
 * [managed-service-accounts-and-group](http://sysadmindoc.blogspot.com/2019/12/managed-service-accounts-and-group.html)
+
+#### See logins from a user
+
+`Get-EventLog -LogName Security -InstanceId 4672 | Where-Object {$_.Message -like '*username*'} | Select-Object -First 20  ` 
