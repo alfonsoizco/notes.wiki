@@ -118,3 +118,11 @@ ansible MYHOST -m debug -a "var=hostvars[inventory_hostname]"
 ```bash
 ansible MYHOST -m debug -a "var=hostvars[inventory_hostname]"
 ```
+
+#### Execute commands remotelly in hosts
+
+By default, Ansible uses only five simultaneous processes. If you have more hosts than the value set for the fork count, it can increase the time it takes for Ansible to communicate with the hosts. To reboot the [atlanta] servers with 10 parallel forks:
+
+```bash
+$ ansible atlanta -a "/sbin/reboot" -f 10
+```
