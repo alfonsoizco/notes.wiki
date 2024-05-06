@@ -1,3 +1,6 @@
+### Clone a repository over https ignoring self-signed certificate
+`sudo git -c http.sslVerify=false clone https://repo.git`
+
 ### How to delete a file in remote repository ONLY?
 
 ```
