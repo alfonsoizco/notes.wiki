@@ -3,6 +3,9 @@
 ### grep -liR "bla"
 `dir -recurse *.* | sls -pattern "bla" | select -unique path`
 
+### grep -liR "bla" c/inetpub/wwwroot
+`Get-ChildItem -Recurse -Path "C:/inetpub/wwwroot/*" | Select-String -Pattern "bla" -List | ForEach-Object { $_.Path }`
+
 ### Curl a URL:
 `Invoke-WebRequest -URI http://url`
 
